@@ -179,7 +179,7 @@ export const mediaAppearances = [
   { src: "/img/media/tariq-masood.webp", title: "Podcast with Mufti Tariq Masood Speeches" },
   { src: "/img/media/zeeshan-usmani.webp", title: "Meeting with Zeeshan Usmani" },
   { src: "/img/media/tbt.webp", title: "Are universities producing unproductive corporate slaves?" },
-  { src: "/img/media/gift-interview.webp", title: "Interview: Rector, GIFT University Gujranwala" },
+  { src: "/img/media/gift-interview.webp", title: "Interview: Vice Chancellor, GIFT University Gujranwala" },
   { src: "/img/media/future-podcast.webp", title: "Future Podcast Ep #15" },
 ];
 

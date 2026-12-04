@@ -148,7 +148,7 @@ export const site = {
     bio: null as string | null,
     credentials: [
       "PhD in Entrepreneurship, TU Berlin, Germany",
-      "Rector, GIFT University, Gujranwala",
+      "Vice Chancellor, GIFT University, Gujranwala",
       "Professor & Director, IBA Centre for Entrepreneurial Development (2010 to 2022)",
       "Led Global Entrepreneurship Monitor (GEM) research in Pakistan",
       "Babson Fellow in Entrepreneurship",
