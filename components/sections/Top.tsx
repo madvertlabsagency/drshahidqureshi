@@ -5,6 +5,7 @@ import { Counter } from "@/components/ui/Counter";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { YouTube } from "@/components/ui/YouTube";
+import { Vsl } from "@/components/ui/Vsl";
 import { Principles } from "./Interactive";
 import { LogoMark } from "@/components/ui/Logo";
 import { HeroTrust, MediaWall } from "./Authority";
@@ -51,20 +52,17 @@ export function Hero() {
           </p>
         </Reveal>
         <Reveal delay={0.3}>
-          <YouTube
+          <Vsl
             variant="vsl"
-            id={v.youtubeId}
-            title={v.title}
-            label={`Watch ${v.label.charAt(0).toLowerCase()}${v.label.slice(1)}`}
-            poster="/img/site/dsq-stage.webp"
-            eyebrow="GCE · BATCH 10 · A PERSONAL INTRODUCTION"
+            label={`Watch ${v.label} · ${v.duration}`}
+            eyebrow="GCE · BATCH 10 · A PERSONAL INVITATION"
             headline={
               <>
-                Discover the
+                Business
                 <br />
-                <em>Entrepreneurial</em>
+                <em>Without Money?</em>
                 <br />
-                Mindset.
+                Yes, It&apos;s Possible.
               </>
             }
           />

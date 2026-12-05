@@ -5,3 +5,8 @@ out
 .env
 *.tsbuildinfo
 next-env.d.ts
+
+# Never commit video files (host on YouTube/CDN)
+*.mp4
+*.mov
+*.webm

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Shell } from "@/components/ui/Shell";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { YouTube } from "@/components/ui/YouTube";
+import { Vsl } from "@/components/ui/Vsl";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = { title: "You're registered", robots: { index: false } };
@@ -16,7 +16,7 @@ export default function Confirmed() {
     <Shell eyebrow="Registration confirmed" title="You're Registered!" lead="Check your email and WhatsApp for joining details. Meanwhile, here's a personal welcome.">
       <div className="card narrow center">
         <div className="success-ring"><Icon name="check" /></div>
-        <YouTube id={site.videos.vsl.youtubeId} title="Welcome message from Dr. Shahid" />
+        <Vsl title="Welcome message from Dr. Shahid" />
         <div className="cta-row center" style={{ marginTop: 24 }}>
           {cal && <Button href={cal} external arrow={false}>Add to Calendar</Button>}
           <Button href="/#pricing" variant="ghost">Already sure? See enrollment options</Button>

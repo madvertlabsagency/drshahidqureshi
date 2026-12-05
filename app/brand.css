@@ -964,3 +964,13 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 .flag-count.big{top:0;right:calc(50% - 62px);min-width:36px;height:36px;font-size:1rem}
 .iess-note{max-width:760px;margin:26px auto 0;text-align:center;font-size:.95rem;color:rgba(250,250,247,.82)}
 .iess-note b{color:var(--gold)}
+
+/* VSL language switch */
+.vsl-wrap{position:relative}
+.vsl-lang{display:flex;justify-content:center;gap:6px;margin:0 auto 14px;padding:5px;width:max-content;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line-light,rgba(255,255,255,.14));backdrop-filter:blur(6px)}
+.vsl-lang button{appearance:none;border:0;cursor:pointer;padding:8px 18px;border-radius:999px;background:transparent;color:rgba(250,250,247,.8);font-family:var(--font-head);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;transition:background .25s,color .25s}
+.vsl-lang button.on{background:var(--gold);color:var(--emerald)}
+.card .vsl-lang,.narrow .vsl-lang{background:rgba(0,61,43,.06);border-color:rgba(0,61,43,.14)}
+.card .vsl-lang button:not(.on),.narrow .vsl-lang button:not(.on){color:var(--emerald)}
+.yt-poster:disabled{cursor:default}
+@media (max-width:640px){.vsl .play{left:74%}.vsl:hover .play{transform:translate(-50%,-50%)}}

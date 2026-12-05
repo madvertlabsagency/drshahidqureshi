@@ -35,6 +35,12 @@ export interface VideoItem {
   label: string;
 }
 
+/** One language version of the main VSL. Fill youtubeId (unlisted YouTube) OR mp4 (direct CDN URL). Never commit video files. */
+export interface VslSource {
+  youtubeId: string | null;
+  mp4: string | null;
+}
+
 export const site = {
   brand: {
     school: "Dr. Shahid Qureshi",
@@ -78,7 +84,17 @@ export const site = {
   },
 
   videos: {
-    vsl: { youtubeId: "9tqbIQwOtCw", title: "Discover the Entrepreneurial Mindset", label: "Dr. Shahid's personal introduction to GCE" } as VideoItem,
+    /** Main VSL (5:27), Urdu with English captions + English captioned version. */
+    vsl: {
+      title: "Business Without Money? Yes, It's Possible.",
+      label: "Dr. Shahid's personal invitation to GCE Batch 10",
+      duration: "5:27",
+      defaultLang: "ur" as "ur" | "en",
+      sources: {
+        ur: { youtubeId: null, mp4: null } as VslSource,
+        en: { youtubeId: null, mp4: null } as VslSource,
+      },
+    },
     podcasts: [
       { youtubeId: "QOBrZEC6meI", title: "Why Mindset, Not Money, Is the Real Starting Capital", label: "Podcast · Dr. Shahid Qureshi" },
       { youtubeId: "vU6QQ97yPFg", title: "People Are the Purpose. Business Is the Tool.", label: "Podcast · Dr. Shahid Qureshi" },

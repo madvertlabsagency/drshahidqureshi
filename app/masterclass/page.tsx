@@ -3,7 +3,7 @@ import { Shell, SideSummary } from "@/components/ui/Shell";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { Icon } from "@/components/ui/Icon";
 import { Val } from "@/components/ui/Ph";
-import { YouTube } from "@/components/ui/YouTube";
+import { Vsl } from "@/components/ui/Vsl";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function Masterclass() {
     <Shell eyebrow="Free masterclass with Dr. Shahid Qureshi" title={m.title} lead="Discover how entrepreneurial opportunities can begin with the knowledge, relationships and resources you already have.">
       <div className="form-shell">
         <div className="card">
-          <YouTube id={site.videos.vsl.youtubeId} title="A personal invitation from Dr. Shahid" />
+          <Vsl title="A personal invitation from Dr. Shahid" />
           <h2 style={{ fontSize: "1.5rem", marginTop: 28 }}>In this free session you&apos;ll discover</h2>
           <ul className="outcomes">
             <li><Icon name="check" />Why entrepreneurial thinking is about far more than having a business idea.</li>
