@@ -129,10 +129,12 @@ export const site = {
     /** Dr. Shahid's own clips (podcasts, TV, class). Same hosting as the wall. */
     sirClips: [
       { id: "s-tariq", drive: "12xv28F17LDICazp8LKa3aXvE_sEq6JnM", name: "Podcast with Mufti Tariq Masood", role: "Dr. Shahid Qureshi", quote: "Ninety nine percent of education is about this: helping something that is already moving, move further.", shape: "wide" },
+      { id: "s-tv", drive: "1JWQMC4OY0Xbf8rbdIKKL6UnaVukn3-58", name: "TV interview", role: "Dr. Shahid Qureshi", quote: "An entrepreneurial mindset and business demand action. It is the name of action and creativity.", shape: "wide" },
       { id: "s-baithak", drive: "1i3lYE3NxhDGdlQpWb_xIRgHjamwe3oh_", name: "Meri Baithak podcast", role: "Dr. Shahid Qureshi", quote: "We are told work begins once resources arrive. Resources are scattered all around you. You need the eye to see them.", shape: "wide" },
       { id: "s-javed", drive: "1F_N7jZaPFA-ftk-AsHAHmBobyfcTjlLR", name: "In conversation with Dr. Javed Iqbal", role: "Dr. Shahid Qureshi", quote: "My bachelors, masters and PhD taught the reverse. They ask for resources. They ask for funding.", shape: "wide" },
       { id: "s-bird", drive: "1ObX63iCcKefiTow38QY6JSixSkUqOBuw", name: "Bird in Hand", role: "Dr. Shahid Qureshi", quote: "Everyone you meet brings their own bird in hand with them.", shape: "wide" },
       { id: "s-shoro", drive: "1D7F5ytJDKRpT-JefmPY9CTtbTl_pftU6", name: "Learning is for anybody", role: "Dr. Shahid Qureshi", quote: "These schools and colleges are meant for anybody. We have to move towards lifelong learning.", shape: "wide" },
+      { id: "g-nano-c", drive: "10eMMsPD0J23UWsDvjDYWRmPV7Z25TMxR", name: "Classroom highlights", role: "GCE class", quote: "Moments from a live GCE class.", shape: "wide" },
       { id: "g-nano-d", drive: "1vDGL6tkMle8D0229WVzl4J7UhLjSmlTL", name: "Inside a GCE class", role: "Class highlights", quote: "Teaching, discussion and participants presenting their ideas.", shape: "tall" },
     ] as WallClip[],
     /** Student video testimonials, add YouTube IDs once approved. */
