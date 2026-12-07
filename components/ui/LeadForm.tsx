@@ -5,16 +5,18 @@ import { countries, professionalBackgrounds, site, formatPKR, type PathwayId } f
 import { getAttribution, hasConsent, newEventId, track } from "@/lib/tracking";
 import { Icon } from "./Icon";
 
-type Kind = "enroll" | "masterclass" | "consultation" | "resource";
+type Kind = "enroll" | "apply" | "masterclass" | "consultation" | "resource";
 
 const ENDPOINT: Record<Kind, string> = {
   enroll: "/api/lead",
+  apply: "/api/apply",
   masterclass: "/api/masterclass",
   consultation: "/api/consultation",
   resource: "/api/resource",
 };
 const EVENT: Record<Kind, string> = {
   enroll: "generate_lead",
+  apply: "registration_complete",
   masterclass: "masterclass_register",
   consultation: "consultation_request",
   resource: "resource_download",
@@ -25,8 +27,11 @@ export function LeadForm({
   submitLabel,
   defaultPathway,
   resource,
+  onDone,
 }: {
   kind: Kind;
+  /** Called instead of navigating when the API answers without a next URL (popup success state). */
+  onDone?: () => void;
   submitLabel: string;
   defaultPathway?: PathwayId | "guidance";
   resource?: string;
@@ -59,7 +64,8 @@ export function LeadForm({
         return;
       }
       track(EVENT[kind], { pathway: String(payload.pathway || ""), country: String(payload.country || ""), resource: resource || "" }, eventId);
-      router.push(json.next);
+      if (json.next) router.push(json.next);
+      else onDone?.();
     } catch {
       setMsg("Something went wrong. Please try again or contact us on WhatsApp.");
       setBusy(false);
@@ -99,6 +105,22 @@ export function LeadForm({
         </select>
         {err("country")}
       </div>
+
+      {kind === "apply" && (
+        <>
+          {defaultPathway && <input type="hidden" name="pathway" value={defaultPathway} />}
+          <div className={f("background")}>
+            <label htmlFor="background">Professional background</label>
+            <select id="background" name="background" required defaultValue="">
+              <option value="" disabled>Select your background</option>
+              {professionalBackgrounds.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+            {err("background")}
+          </div>
+        </>
+      )}
 
       {kind === "enroll" && (
         <>
@@ -160,7 +182,7 @@ export function LeadForm({
         </>
       )}
 
-      {kind === "enroll" && (
+      {(kind === "enroll" || kind === "apply") && (
         <label className="check">
           <input type="checkbox" name="acceptTerms" />
           <span>
@@ -170,7 +192,7 @@ export function LeadForm({
       )}
       {err("acceptTerms")}
       <label className="check">
-        <input type="checkbox" name="marketingConsent" defaultChecked={kind !== "enroll"} />
+        <input type="checkbox" name="marketingConsent" defaultChecked={kind !== "enroll" && kind !== "apply"} />
         <span>Send me course updates and educational resources by email and WhatsApp. Unsubscribe anytime.</span>
       </label>
 

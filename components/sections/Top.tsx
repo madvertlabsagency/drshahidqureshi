@@ -39,36 +39,37 @@ export function Hero() {
           <i>Batch 10</i> Global Certificate in Entrepreneurship
         </Reveal>
         <Reveal delay={0.1}>
+          <span className="hero-eyebrow">Think you need capital before you can start?</span>
           <h1 id="hero-title">
-            You Don&apos;t Need More Resources to Begin.
+            Business Without Money?
             <br />
-            <span className="gold-text">You Need a Different Way of Thinking.</span>
+            <span className="gold-text">Yes, It&apos;s Possible.</span>
           </h1>
         </Reveal>
         <Reveal delay={0.2}>
           <p className="lead">
-            The internationally recognised entrepreneurship program that has reshaped how {site.stats.participants.toLocaleString()}+ founders, professionals and business owners
-            across {site.stats.countries} countries see opportunity, starting with what they <em>already</em> have.
+            Discover the effectuation method that has helped {site.stats.participants.toLocaleString()}+ founders, professionals and business owners across {site.stats.countries} countries
+            start and grow with what they <em>already</em> have. Even if you have no capital, no business background, or no idea where to begin.
           </p>
         </Reveal>
         <Reveal delay={0.3}>
           <Vsl
             variant="vsl"
             label={`Watch ${v.label} · ${v.duration}`}
-            eyebrow="GCE · BATCH 10 · A PERSONAL INVITATION"
+            eyebrow="WATCH FIRST · 5 MINUTES WITH DR. SHAHID"
             headline={
               <>
-                Business
+                Start With
                 <br />
-                <em>Without Money?</em>
+                <em>What You</em>
                 <br />
-                Yes, It&apos;s Possible.
+                Already Have.
               </>
             }
           />
         </Reveal>
         <Reveal delay={0.4} className="cta-row center">
-          <Button href="/enroll" size="lg" trackId="hero_get_enrolled">Get Enrolled in GCE Batch 10</Button>
+          <Button href="/enroll" size="lg" trackId="hero_apply">Apply Now for GCE Batch 10</Button>
           <Button href="#about" variant="ghost" trackId="hero_secondary">See Why This Works</Button>
         </Reveal>
         <div className="tagline">

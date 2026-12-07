@@ -35,6 +35,7 @@ export function sha256(v: string) {
 
 export type CrmEvent =
   | "lead.created"
+  | "application.submitted"
   | "enrollment.form_submitted"
   | "checkout.started"
   | "checkout.incomplete"

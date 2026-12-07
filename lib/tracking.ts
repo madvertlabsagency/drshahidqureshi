@@ -47,6 +47,8 @@ const META_MAP: Record<string, string> = {
   generate_lead: "Lead",
   begin_checkout: "InitiateCheckout",
   masterclass_register: "CompleteRegistration",
+  /** Apply Now popup: the main lead capture of the funnel. */
+  registration_complete: "CompleteRegistration",
   consultation_request: "Contact",
   view_pricing: "ViewContent",
 };

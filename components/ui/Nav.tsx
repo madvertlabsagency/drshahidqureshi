@@ -33,7 +33,7 @@ export function Nav({ minimal = false }: { minimal?: boolean }) {
               ))}
             </ul>
             <a href="/enroll" className="btn btn-primary" data-cta="header_get_enrolled">
-              Get Enrolled <Icon name="arrow" />
+              Apply Now <Icon name="arrow" />
             </a>
           </>
         )}
@@ -52,14 +52,9 @@ export function StickyCta() {
   useEffect(() => {
     const on = () => {
       const hero = document.querySelector(".hero") as HTMLElement | null;
-      const pricing = document.getElementById("pricing");
-      const past = hero ? window.scrollY > hero.offsetTop + hero.offsetHeight - 120 : window.scrollY > 600;
-      let atPricing = false;
-      if (pricing) {
-        const r = pricing.getBoundingClientRect();
-        atPricing = r.top < window.innerHeight * 0.6 && r.bottom > 0;
-      }
-      setShow(past && !atPricing);
+      // Follows the reader from the end of the hero all the way down (desktop and mobile).
+      const past = hero ? window.scrollY > hero.offsetTop + hero.offsetHeight * 0.6 : window.scrollY > 500;
+      setShow(past);
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
@@ -69,10 +64,10 @@ export function StickyCta() {
     <div className={`sticky-cta${show ? " show" : ""}`} aria-hidden={!show}>
       <div>
         <b>GCE Batch 10</b>
-        <small>Explore pathways</small>
+        <small>Starts Saturday, 9 January 2027</small>
       </div>
-      <a href="/enroll" className="btn btn-primary" data-cta="mobile_sticky" tabIndex={show ? 0 : -1}>
-        Get Enrolled
+      <a href="/enroll" className="btn btn-primary" data-cta="sticky_apply" tabIndex={show ? 0 : -1}>
+        Apply Now
       </a>
     </div>
   );

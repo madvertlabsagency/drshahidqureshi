@@ -35,6 +35,17 @@ export interface VideoItem {
   label: string;
 }
 
+export interface WallClip {
+  id: string;
+  /** Google Drive file id (public link) */
+  drive: string;
+  name: string;
+  role: string;
+  quote: string;
+  featured?: boolean;
+  shape: "wide" | "tall";
+}
+
 /** One language version of the main VSL. Fill youtubeId (unlisted YouTube) OR mp4 (direct CDN URL). Never commit video files. */
 export interface VslSource {
   youtubeId: string | null;
@@ -91,7 +102,7 @@ export const site = {
       duration: "5:27",
       defaultLang: "ur" as "ur" | "en",
       sources: {
-        ur: { youtubeId: null, mp4: null } as VslSource,
+        ur: { youtubeId: "Bo7g6Fq--rY", mp4: null } as VslSource,
         en: { youtubeId: null, mp4: null } as VslSource,
       },
     },
@@ -99,6 +110,31 @@ export const site = {
       { youtubeId: "QOBrZEC6meI", title: "Why Mindset, Not Money, Is the Real Starting Capital", label: "Podcast · Dr. Shahid Qureshi" },
       { youtubeId: "vU6QQ97yPFg", title: "People Are the Purpose. Business Is the Tool.", label: "Podcast · Dr. Shahid Qureshi" },
     ] as VideoItem[],
+    /**
+     * Video wall. Clips are cut from the team's own Drive folder and hosted in Google Drive
+     * ("DSQ Funnel Clips (website)", must be shared as Anyone with the link: Viewer).
+     * Quotes are short English renderings of what each person actually says in the clip.
+     */
+    wall: [
+      { id: "t-kfc", drive: "1fSJGOKpvH9xB05mlfYQeuln-IwCi9j6P", name: "Humayun Sajid", role: "Chief Operating Officer, KFC Pakistan", quote: "It could be a life changing program for sure. You are in very, very safe hands.", featured: true, shape: "wide" },
+      { id: "t-salman", drive: "1woJWxlS0WL0wq6qqQfhNvJCseBnAHNc1", name: "Salman Sheikh", role: "GCE participant", quote: "Your effectuation theory changed my life five or six years ago. I used it to improve the business I already had.", shape: "tall" },
+      { id: "t-farooq", drive: "18OjGh_xUCGskq1vgAeFrQrPuQ6XVZGt2", name: "Muhammad Farooq", role: "GCE participant, Germany", quote: "Alhamdulillah, I believe my life has changed a lot. Above all, our trust in Allah grew stronger.", shape: "tall" },
+      { id: "t-javed", drive: "14H9T06-JLsaNDEIYRv03cqAKOgtlskxI", name: "Dr. Javed Iqbal", role: "On Dr. Shahid's way of teaching", quote: "Allah gave him the ability to build a system of learning that brings out the creativity conventional education suppresses.", shape: "wide" },
+      { id: "t-rashid", drive: "1-RWtvW16eASVY2_vdl243aFHwpW8x8Jl", name: "Rashid Mehmood", role: "GCE participant", quote: "A very thought provoking course. It pushes you to think outside the box.", shape: "tall" },
+      { id: "t-umair", drive: "1sgmibVcLunTQlTgPA2gY6_9RKalPAnZf", name: "Muhammad Umair", role: "GCE participant", quote: "I thought entrepreneurship only meant making money. I learned it is in line with the Islamic way of life.", shape: "tall" },
+      { id: "t-voices", drive: "1AcFaWVYoDeHf0A_m_pcQNolKpb3aN_yi", name: "Voices from the class", role: "GCE participants, live session", quote: "Would you recommend Dr. Shahid? InshaAllah, absolutely. A hundred percent.", shape: "tall" },
+      { id: "t-gcie", drive: "1j921vfserIzptl5QvaEYFvLjLwKlvtcj", name: "GCE participant", role: "Alumna", quote: "Business without money? Yes, it's possible. You don't need money, and you don't need to look outside for support.", shape: "tall" },
+      { id: "t-effect", drive: "1gjpqkd6gYg13NaA5M9Vj8HYsmVy-ZXSb", name: "GCE participant", role: "Alumnus", quote: "Effectuation is the most important core theory in this course. Its principles together help businesses grow.", shape: "tall" },
+    ] as WallClip[],
+    /** Dr. Shahid's own clips (podcasts, TV, class). Same hosting as the wall. */
+    sirClips: [
+      { id: "s-tariq", drive: "12xv28F17LDICazp8LKa3aXvE_sEq6JnM", name: "Podcast with Mufti Tariq Masood", role: "Dr. Shahid Qureshi", quote: "Ninety nine percent of education is about this: helping something that is already moving, move further.", shape: "wide" },
+      { id: "s-baithak", drive: "1i3lYE3NxhDGdlQpWb_xIRgHjamwe3oh_", name: "Meri Baithak podcast", role: "Dr. Shahid Qureshi", quote: "We are told work begins once resources arrive. Resources are scattered all around you. You need the eye to see them.", shape: "wide" },
+      { id: "s-javed", drive: "1F_N7jZaPFA-ftk-AsHAHmBobyfcTjlLR", name: "In conversation with Dr. Javed Iqbal", role: "Dr. Shahid Qureshi", quote: "My bachelors, masters and PhD taught the reverse. They ask for resources. They ask for funding.", shape: "wide" },
+      { id: "s-bird", drive: "1ObX63iCcKefiTow38QY6JSixSkUqOBuw", name: "Bird in Hand", role: "Dr. Shahid Qureshi", quote: "Everyone you meet brings their own bird in hand with them.", shape: "wide" },
+      { id: "s-shoro", drive: "1D7F5ytJDKRpT-JefmPY9CTtbTl_pftU6", name: "Learning is for anybody", role: "Dr. Shahid Qureshi", quote: "These schools and colleges are meant for anybody. We have to move towards lifelong learning.", shape: "wide" },
+      { id: "g-nano-d", drive: "1vDGL6tkMle8D0229WVzl4J7UhLjSmlTL", name: "Inside a GCE class", role: "Class highlights", quote: "Teaching, discussion and participants presenting their ideas.", shape: "tall" },
+    ] as WallClip[],
     /** Student video testimonials, add YouTube IDs once approved. */
     testimonials: [] as (VideoItem & { role: string })[],
   },

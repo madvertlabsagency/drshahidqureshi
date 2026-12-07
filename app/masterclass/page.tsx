@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Masterclass() {
   const m = site.masterclass;
   return (
-    <Shell eyebrow="Free masterclass with Dr. Shahid Qureshi" title={m.title} lead="Discover how entrepreneurial opportunities can begin with the knowledge, relationships and resources you already have.">
+    <Shell eyebrow="Free masterclass with Dr. Shahid Qureshi" title={m.title} lead="Business without money? Yes, it's possible. See how opportunities begin with the knowledge, relationships and resources you already have.">
       <div className="form-shell">
         <div className="card">
           <Vsl title="A personal invitation from Dr. Shahid" />

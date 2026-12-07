@@ -10,7 +10,7 @@ export default async function Enroll({ searchParams }: { searchParams: Promise<R
   const sp = await searchParams;
   const pre = (["discover", "develop", "transform", "guidance"].includes(sp.pathway || "") ? sp.pathway : "develop") as PathwayId | "guidance";
   return (
-    <Shell steps={{ labels: ["Your information", "Payment", "Welcome"], active: 0 }} eyebrow="GCE Batch 10 · Enrollment" title="Begin Your GCE Journey" lead="Complete your details to continue enrollment in your selected pathway. It takes less than a minute.">
+    <Shell steps={{ labels: ["Your information", "Payment", "Welcome"], active: 0 }} eyebrow="GCE Batch 10 · Enrollment" title="Start With What You Already Have" lead="Complete your details to reserve your place in your selected pathway. It takes less than a minute.">
       <div className="form-shell">
         <div className="card">
           <LeadForm kind="enroll" submitLabel="Continue to Payment" defaultPathway={pre} />

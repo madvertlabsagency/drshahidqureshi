@@ -12,7 +12,8 @@ import type { PathwayId } from "@/content/site";
  * 2) Interest popup: appears once per session after a short delay, with Dr. Shahid's photo.
  */
 export function Popups() {
-  const [enroll, setEnroll] = useState<null | PathwayId | "guidance">(null);
+  const [enroll, setEnroll] = useState<null | PathwayId | "guidance" | "any">(null);
+  const [done, setDone] = useState(false);
   const [interest, setInterest] = useState(false);
 
   useEffect(() => {
@@ -22,7 +23,8 @@ export function Popups() {
       e.preventDefault();
       const p = new URL(a.href).searchParams.get("pathway") as PathwayId | null;
       setInterest(false);
-      setEnroll(p || "develop");
+      setDone(false);
+      setEnroll(p || "any");
       track("enroll_popup_open", { pathway: p || "none" });
     };
     document.addEventListener("click", onClick);
@@ -69,10 +71,21 @@ export function Popups() {
               </div>
             </div>
             <div className="pop-body">
-              <span className="eyebrow">Your application</span>
-              <h3>Begin Your GCE Journey</h3>
-              <p className="pop-sub">Takes less than a minute. Our team confirms your seat on WhatsApp.</p>
-              <LeadForm kind="enroll" submitLabel="Submit Application" defaultPathway={enroll} />
+              {done ? (
+                <div className="pop-done" role="status">
+                  <span className="success-ring sm"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+                  <h3>Application Received</h3>
+                  <p className="pop-sub">Thank you. Dr. Shahid&apos;s team will contact you on WhatsApp to confirm your seat in GCE Batch 10 and help you choose the right pathway.</p>
+                  <a href="#pricing" className="btn btn-emerald" onClick={() => setEnroll(null)}>See the pathways and fees</a>
+                </div>
+              ) : (
+                <>
+                  <span className="eyebrow">Apply now · Batch 10</span>
+                  <h3>Reserve Your Place in GCE Batch 10</h3>
+                  <p className="pop-sub">Takes less than a minute. Our team confirms your seat on WhatsApp.</p>
+                  <LeadForm kind="apply" submitLabel="Submit My Application" defaultPathway={enroll === "any" ? undefined : enroll} onDone={() => setDone(true)} />
+                </>
+              )}
             </div>
           </motion.div>
         </motion.div>

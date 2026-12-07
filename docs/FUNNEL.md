@@ -20,6 +20,12 @@ Meta Ads / Alumni / Organic
   `consultation_request`, `resource_download`.
 * Each event has an `event_id`; the same id is sent to Meta **Conversions API** from the server
   for deduplication.
+* **Apply Now popup = main lead capture.** Every `/enroll` link and the sticky "Apply Now" bar open it.
+  On submit: browser `registration_complete` → Meta Pixel **CompleteRegistration**, and `POST /api/apply`
+  sends **CompleteRegistration** via CAPI with the same `event_id`, plus CRM event `application.submitted`.
+* Video wall clips are hosted in Google Drive folder "DSQ Funnel Clips (website)" and played via
+  `drive.google.com/file/d/<id>/preview`. The folder must be shared as *Anyone with the link: Viewer*.
+  IDs live in `content/site.ts → videos.wall / videos.sirClips`. Never commit video files.
 * **Purchase is never fired from the browser.** It is sent only from
   `POST /api/payment/webhook` after the gateway signature is verified.
 
@@ -32,6 +38,7 @@ Every API route posts a signed JSON event to `CRM_WEBHOOK_URL` (GoHighLevel, Hub
 | `resource.downloaded` | New Inquiry | Welcome + educational nurture |
 | `masterclass.registered` | Masterclass Registered | Confirmation + reminders (24h, 1h, live) |
 | `masterclass.attended` / `.missed` | Attended / — | Replay + enrollment invitation |
+| `application.submitted` | New Application | WhatsApp confirmation + pathway guidance |
 | `enrollment.form_submitted` | Payment Pending | Enrollment guidance |
 | `consultation.requested` | Consultation Requested | Notify enrollment team |
 | `checkout.started` → no payment | Payment Pending | Incomplete-checkout follow-up (consent) |
