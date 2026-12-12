@@ -51,8 +51,8 @@ export default async function Pay({ searchParams }: { searchParams: Promise<Reco
         </div>
         <SideSummary>
           <span className="eyebrow">Your order</span>
-          <h3 style={{ color: "var(--ivory)" }}>GCE Batch 10, {p.name}</h3>
-          <p style={{ marginBottom: 16 }}>{p.weeks} week learning pathway</p>
+          <h3 style={{ color: "var(--ivory)" }}>GCE Batch 10, Phase 1: {p.name}</h3>
+          <p style={{ marginBottom: 16 }}>{p.weeks} weeks{site.enrollment.commencementDate ? ` · starts ${site.enrollment.commencementDate}` : ""}</p>
           <div className="sum-line"><span>Order reference</span><span>{order.id}</span></div>
           <div className="sum-line total"><span>Total payable</span><span>{formatPKR(order.total)}</span></div>
           <div className="trust-mini">

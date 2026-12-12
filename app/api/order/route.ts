@@ -17,7 +17,8 @@ export async function POST(req: Request) {
   if (str(body.company)) return NextResponse.json({ ok: true, next: "/b" }); // honeypot
 
   const { data, errors } = validateContact(body);
-  const pathway = str(body.pathway, 20) as PathwayId;
+  // Funnel B sells Phase 1 (Discover) only.
+  const pathway = "discover" as PathwayId;
   const acceptTerms = body.acceptTerms === true;
   const marketingConsent = body.marketingConsent === true;
   const background = str(body.background, 60);
