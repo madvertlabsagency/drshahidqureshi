@@ -8,6 +8,7 @@ import { db } from "@/lib/crm/db";
 import { fmtDate } from "@/lib/crm/format";
 import { STAGES } from "@/lib/crm/ingest";
 import { getContact } from "@/lib/crm/queries";
+import { sendCapi, sendToCrm } from "@/lib/server";
 
 async function setStage(form: FormData) {
   "use server";
@@ -23,6 +24,7 @@ async function setStage(form: FormData) {
     await pg.query("update crm_jobs set status = 'cancelled' where contact_id = $1 and status = 'pending'", [id]);
   // Manually confirmed payment (e.g. bank transfer) → same receipt + onboarding as a gateway payment.
   if (stage === "Paid / Enrolled" && prev !== stage) {
+    // Prefer the "Mark paid" button on an order (also tells Meta). Without an order, still onboard the student.
     await pg.query("update crm_orders set status = 'paid', updated_at = now() where contact_id = $1 and status = 'verifying'", [id]);
     await runAutomations("payment.verified", { source: "team" }, { contactId: id, isNew: false, stage, prevStage: prev });
   }
@@ -37,6 +39,22 @@ async function addNote(form: FormData) {
   if (body) {
     const pg = await db();
     await pg.query("insert into crm_notes (contact_id, body) values ($1, $2)", [id, body]);
+  }
+  redirect(`/crm/${id}`);
+}
+
+/** Team confirms a bank transfer / receipt: same path as a gateway payment (CRM + Meta Purchase). */
+async function markPaid(form: FormData) {
+  "use server";
+  await requireAdmin();
+  const id = Number(form.get("id"));
+  const orderId = String(form.get("orderId"));
+  const pg = await db();
+  const o = (await pg.query("select o.*, c.email, c.whatsapp from crm_orders o join crm_contacts c on c.id = o.contact_id where o.order_id = $1 and o.contact_id = $2", [orderId, id])).rows[0];
+  if (o && o.status !== "paid") {
+    const amount = o.amount != null ? Number(o.amount) : undefined;
+    await sendToCrm("payment.verified", { funnel: o.funnel || "A", orderId, amount, currency: o.currency || "PKR", method: o.method, email: o.email, whatsapp: o.whatsapp, source: "team", stage: "Paid / Enrolled" });
+    await sendCapi({ eventName: "Purchase", eventId: `purchase_${orderId}`, email: o.email ?? undefined, phone: o.whatsapp ?? undefined, value: amount, currency: o.currency || "PKR", consent: true });
   }
   redirect(`/crm/${id}`);
 }
@@ -109,8 +127,19 @@ export default async function ContactPage({ params }: { params: Promise<{ id: st
             <>
               <h2>Orders</h2>
               <table className="crm-table small">
-                <thead><tr><th>Order</th><th>Amount</th><th>Method</th><th>Status</th><th>Updated</th></tr></thead>
-                <tbody>{orders.map((o) => (<tr key={o.order_id}><td>{o.order_id}</td><td>{o.amount != null ? `${o.currency} ${Number(o.amount).toLocaleString("en-PK")}` : "-"}</td><td>{o.method || "-"}</td><td>{o.status}</td><td>{fmtDate(o.updated_at)}</td></tr>))}</tbody>
+                <thead><tr><th>Order</th><th>Amount</th><th>Method</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+                <tbody>{orders.map((o) => (
+                  <tr key={o.order_id}>
+                    <td>{o.order_id}{o.txn_ref && <small>Ref: {o.txn_ref}</small>}</td>
+                    <td>{o.amount != null ? `${o.currency} ${Number(o.amount).toLocaleString("en-PK")}` : "-"}</td>
+                    <td>{o.method || "-"}{o.receipt_path && <small><a href={`/api/crm/receipt?order=${encodeURIComponent(o.order_id)}`} target="_blank" rel="noreferrer">View receipt</a></small>}</td>
+                    <td>{o.status}</td>
+                    <td>{fmtDate(o.updated_at)}</td>
+                    <td>{o.status !== "paid" && (
+                      <form action={markPaid}><input type="hidden" name="id" value={c.id} /><input type="hidden" name="orderId" value={o.order_id} /><button className="crm-btn">Mark paid</button></form>
+                    )}</td>
+                  </tr>
+                ))}</tbody>
               </table>
             </>
           )}

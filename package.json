@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "framer-motion": "11.18.2",
     "next": "15.5.29",
     "pg": "^8.23.1",

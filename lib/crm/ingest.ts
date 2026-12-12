@@ -78,7 +78,7 @@ export async function recordCrmEvent(event: string, payload: Obj): Promise<Inges
     row = (await pg.query("select c.* from crm_orders o join crm_contacts c on c.id = o.contact_id where o.order_id = $1", [orderId])).rows[0];
 
   const fields = {
-    full_name: s(lead.fullName),
+    full_name: s(lead.fullName) || s(payload.name),
     country: s(lead.country),
     background: s(lead.background),
     pathway: s(lead.pathway) || s(payload.pathway),
@@ -130,13 +130,15 @@ export async function recordCrmEvent(event: string, payload: Obj): Promise<Inges
     // never move a paid order back to an earlier status
     const status = prevOrder?.status === "paid" ? "paid" : event === "payment.verified" ? "paid" : event === "payment.pending" ? "verifying" : "started";
     await pg.query(
-      `insert into crm_orders (order_id, contact_id, pathway, amount, currency, method, status, funnel, tracker)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+      `insert into crm_orders (order_id, contact_id, pathway, amount, currency, method, status, funnel, tracker, receipt_path, txn_ref)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
        on conflict (order_id) do update set contact_id = coalesce(crm_orders.contact_id, $2),
          pathway = coalesce(crm_orders.pathway, $3),
          amount = coalesce($4, crm_orders.amount), currency = coalesce($5, crm_orders.currency),
-         method = coalesce($6, crm_orders.method), status = $7, tracker = coalesce($9, crm_orders.tracker), updated_at = now()`,
-      [orderId, contactId, fields.pathway, typeof payload.amount === "number" ? payload.amount : null, s(payload.currency) || "PKR", s(payload.method), status, funnel, tracker],
+         method = coalesce($6, crm_orders.method), status = $7, tracker = coalesce($9, crm_orders.tracker),
+         receipt_path = coalesce($10, crm_orders.receipt_path), txn_ref = coalesce($11, crm_orders.txn_ref), updated_at = now()`,
+      [orderId, contactId, fields.pathway, typeof payload.amount === "number" ? payload.amount : null, s(payload.currency) || "PKR", s(payload.method), status, funnel, tracker,
+       s(payload.receiptPath), s(payload.txnRef)],
     );
   }
 

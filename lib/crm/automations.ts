@@ -69,7 +69,9 @@ export async function runAutomations(event: string, payload: Obj, res: IngestRes
   }
 
   if (event === "payment.pending") {
-    const r = await teamAlert(`Payment to verify: ${c.full_name || c.email} (${payload.method || "manual"}, ${payload.amount ?? "?"} PKR)`, c);
+    await cancel(id, "checkout_"); // they've paid / sent a receipt: no "complete your payment" nudges
+    const receipt = payload.receiptStored ? ", receipt uploaded" : "";
+    const r = await teamAlert(`Payment to verify: ${c.full_name || c.email} (${payload.method || "manual"}, ${payload.amount ?? "?"} PKR${receipt})`, c);
     await logAutomation(id, "team_alert_payment", r);
   }
 

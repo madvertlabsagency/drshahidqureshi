@@ -71,6 +71,8 @@ create table if not exists crm_orders (
   updated_at timestamptz not null default now()
 );
 alter table crm_orders add column if not exists tracker text;
+alter table crm_orders add column if not exists receipt_path text;
+alter table crm_orders add column if not exists txn_ref text;
 create index if not exists crm_orders_tracker on crm_orders (tracker);
 create table if not exists crm_notes (
   id serial primary key,
