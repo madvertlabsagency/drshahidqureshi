@@ -29,17 +29,17 @@ export default async function Pay({ searchParams }: { searchParams: Promise<Reco
       <div className="form-shell">
         <div className="card">
           <h3 style={{ marginBottom: 4 }}>1. Transfer {formatPKR(order.total)}</h3>
-          <p className="cta-note" style={{ marginTop: 0 }}>Bank app, internet banking, Raast, JazzCash or Easypaisa (send to bank account / IBAN).</p>
+          <p className="cta-note" style={{ marginTop: 0 }}>Bank app, internet banking, Raast, JazzCash or Easypaisa (send to bank account / IBAN). Please add the payment reference below.</p>
           {hasBank ? (
             <div className="bank-box">
               {b.bankName && <CopyRow label="Bank" value={b.bankName} />}
               {b.accountTitle && <CopyRow label="Account title" value={b.accountTitle} />}
               {b.accountNumber && <CopyRow label="Account number" value={b.accountNumber} />}
-              {b.iban && <CopyRow label="IBAN" value={b.iban} />}
+              {b.iban && <CopyRow label="IBAN" value={b.iban.replace(/\s/g, "")} display={b.iban} />}
               {b.swift && <CopyRow label="SWIFT (international)" value={b.swift} />}
               {b.branch && <CopyRow label="Branch" value={b.branch} />}
               <CopyRow label="Amount" value={String(order.total)} display={formatPKR(order.total)} />
-              <CopyRow label="Reference" value={order.id} />
+              <CopyRow label="Payment reference" value={`${order.name} ${b.referenceSuffix}`} />
             </div>
           ) : (
             <p style={{ marginTop: 10 }}>

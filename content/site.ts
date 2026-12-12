@@ -69,12 +69,14 @@ export const site = {
 
   /** Bank account for funnel B (/b/pay). null = not yet provided: the pay page shows a WhatsApp fallback instead. */
   bank: {
-    bankName: null as string | null,
-    accountTitle: null as string | null,
-    accountNumber: null as string | null,
-    iban: null as string | null,
-    swift: null as string | null, // for international transfers
-    branch: null as string | null,
+    bankName: "Meezan Bank" as string | null,
+    accountTitle: "DSQ Business Consulting" as string | null,
+    accountNumber: "99200110631460" as string | null,
+    iban: "PK95 MEZN 0099 2001 1063 1460" as string | null,
+    swift: "UNILPKKA" as string | null, // for international transfers
+    branch: "Malir Cantt Branch, Karachi, Pakistan" as string | null,
+    /** Shown as the payment reference; the buyer's full name is put in front. */
+    referenceSuffix: "Entrepreneurship Program",
   },
 
   /** Only set a deadline once it is confirmed, urgency copy appears only when this is set. */
@@ -157,7 +159,7 @@ export const site = {
       name: "Discover",
       weeks: 8,
       tagline: "Build the entrepreneurial mindset and core frameworks.",
-      feePKR: null,
+      feePKR: 40000,
       taxNote: "+ GST",
       features: ["Live Saturday sessions with Dr. Shahid", "Entrepreneurial Mindset & Effectuation", "Bonuses 01 & 02", "GCE Certificate"],
     },
