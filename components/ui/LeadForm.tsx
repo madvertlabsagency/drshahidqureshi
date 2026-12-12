@@ -5,7 +5,7 @@ import { countries, professionalBackgrounds, site, formatPKR, type PathwayId } f
 import { getAttribution, hasConsent, newEventId, track } from "@/lib/tracking";
 import { Icon } from "./Icon";
 
-type Kind = "enroll" | "apply" | "masterclass" | "consultation" | "resource";
+type Kind = "enroll" | "apply" | "masterclass" | "consultation" | "resource" | "buy";
 
 const ENDPOINT: Record<Kind, string> = {
   enroll: "/api/lead",
@@ -13,6 +13,7 @@ const ENDPOINT: Record<Kind, string> = {
   masterclass: "/api/masterclass",
   consultation: "/api/consultation",
   resource: "/api/resource",
+  buy: "/api/order",
 };
 const EVENT: Record<Kind, string> = {
   enroll: "generate_lead",
@@ -20,6 +21,7 @@ const EVENT: Record<Kind, string> = {
   masterclass: "masterclass_register",
   consultation: "consultation_request",
   resource: "resource_download",
+  buy: "begin_checkout",
 };
 
 export function LeadForm({
@@ -63,7 +65,11 @@ export function LeadForm({
         setBusy(false);
         return;
       }
-      track(EVENT[kind], { pathway: String(payload.pathway || ""), country: String(payload.country || ""), resource: resource || "" }, eventId);
+      track(
+        EVENT[kind],
+        { pathway: String(payload.pathway || ""), country: String(payload.country || ""), resource: resource || "", funnel: kind === "buy" ? "B" : "A", ...(kind === "buy" && json.value ? { value: json.value, currency: "PKR" } : {}) },
+        eventId,
+      );
       if (json.next) router.push(json.next);
       else onDone?.();
     } catch {
@@ -106,9 +112,9 @@ export function LeadForm({
         {err("country")}
       </div>
 
-      {kind === "apply" && (
+      {(kind === "apply" || kind === "buy") && (
         <>
-          {defaultPathway && <input type="hidden" name="pathway" value={defaultPathway} />}
+          {kind === "apply" && defaultPathway && <input type="hidden" name="pathway" value={defaultPathway} />}
           <div className={f("background")}>
             <label htmlFor="background">Professional background</label>
             <select id="background" name="background" required defaultValue="">
@@ -164,6 +170,28 @@ export function LeadForm({
         </>
       )}
 
+      {kind === "buy" && (
+        <fieldset className={f("pathway")} style={{ border: 0 }}>
+          <legend style={{ fontWeight: 700, fontSize: ".9rem", marginBottom: 8 }}>Choose your pathway</legend>
+          <div className="opt-group">
+            {site.pathways.map((p) => (
+              <label key={p.id} className="opt" style={p.feePKR == null ? { opacity: 0.55 } : undefined}>
+                <input
+                  type="radio"
+                  name="pathway"
+                  value={p.id}
+                  disabled={p.feePKR == null}
+                  defaultChecked={p.feePKR != null && (defaultPathway === p.id || (!site.pathways.some((x) => x.id === defaultPathway && x.feePKR != null) && !!p.featured))}
+                />
+                <b>{p.name}</b> · {p.weeks} weeks
+                <span>{p.feePKR != null ? `${formatPKR(p.feePKR)} ${p.taxNote}` : "Fee on request"}</span>
+              </label>
+            ))}
+          </div>
+          {err("pathway")}
+        </fieldset>
+      )}
+
       {kind === "consultation" && (
         <>
           <div className="field">
@@ -182,7 +210,7 @@ export function LeadForm({
         </>
       )}
 
-      {(kind === "enroll" || kind === "apply") && (
+      {(kind === "enroll" || kind === "apply" || kind === "buy") && (
         <label className="check">
           <input type="checkbox" name="acceptTerms" />
           <span>
@@ -192,7 +220,7 @@ export function LeadForm({
       )}
       {err("acceptTerms")}
       <label className="check">
-        <input type="checkbox" name="marketingConsent" defaultChecked={kind !== "enroll" && kind !== "apply"} />
+        <input type="checkbox" name="marketingConsent" defaultChecked={kind !== "enroll" && kind !== "apply" && kind !== "buy"} />
         <span>Send me course updates and educational resources by email and WhatsApp. Unsubscribe anytime.</span>
       </label>
 

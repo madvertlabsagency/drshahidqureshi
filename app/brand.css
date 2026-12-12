@@ -1023,3 +1023,13 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 .success-ring.sm svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .pop-done .btn{margin-top:18px}
 .hero-eyebrow{display:block;font-family:var(--font-head);font-weight:700;font-size:clamp(.95rem,1.6vw,1.15rem);color:rgba(250,250,247,.82);margin:0 auto 12px;letter-spacing:.01em}
+
+/* Funnel B: bank details with copy buttons (/b/pay) */
+.bank-box{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--ivory);padding:4px 16px}
+.bank-row{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.bank-row:last-child{border-bottom:0}
+.bank-row span{font-size:.85rem;color:rgba(0,0,0,.55)}
+.bank-row b{font-size:.98rem;word-break:break-all}
+.copy-btn{font:600 .8rem var(--font-body,inherit);padding:6px 12px;border-radius:999px;border:1px solid var(--emerald);color:var(--emerald);background:#fff;cursor:pointer}
+.copy-btn:hover{background:var(--emerald);color:#fff}
+@media (max-width:560px){.bank-row{grid-template-columns:1fr auto}.bank-row span{grid-column:1/-1}}

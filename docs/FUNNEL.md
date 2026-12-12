@@ -12,6 +12,24 @@ Meta Ads / Alumni / Organic
         └──► /resources (lead magnets)
 ```
 
+### Funnel B (`/b`): pay now by bank transfer + receipt upload
+
+Same sales page as `/`, but every Apply / Enroll CTA opens a **Pay Now** popup
+(name, email, WhatsApp, country, pathway, terms).
+
+1. **Pay Now** → `POST /api/order` → CRM `enrollment.form_submitted` + `checkout.started` (method `bank`),
+   Meta **InitiateCheckout** (Pixel + CAPI, same event_id) → `/b/pay`.
+2. `/b/pay`: bank details with copy buttons (`content/site.ts → bank`) + receipt upload on the same page.
+3. **Submit Payment Receipt** → `POST /api/receipt` → file stored privately in Vercel Blob
+   (`BLOB_READ_WRITE_TOKEN`), CRM `payment.pending` with `stage: "Receipt Uploaded"` and `receiptPath`,
+   Meta **Purchase** with value (Pixel + CAPI, same event_id). Chosen by the client so ads optimise on
+   receipts; the team still verifies the transfer before onboarding.
+
+* Run the A/B split in Meta Ads (two ad sets, same creative): A → `/?utm_content=funnel_a`, B → `/b?utm_content=funnel_b`.
+* Every B CRM payload carries `funnel: "B"`; B order ids start with `GCE10-B-`.
+* Only pathways with a published fee can be bought; others show "Fee on request".
+* `/b` is `noindex` with canonical `/`.
+
 ## Tracking (consent-aware)
 
 * GTM + GA4 with Consent Mode v2 (default **denied**), Meta Pixel loads only after consent.
@@ -26,8 +44,8 @@ Meta Ads / Alumni / Organic
 * Video wall clips are hosted in Google Drive folder "DSQ Funnel Clips (website)" and played via
   `drive.google.com/file/d/<id>/preview`. The folder must be shared as *Anyone with the link: Viewer*.
   IDs live in `content/site.ts → videos.wall / videos.sirClips`. Never commit video files.
-* **Purchase is never fired from the browser.** It is sent only from
-  `POST /api/payment/webhook` after the gateway signature is verified.
+* **Purchase**: funnel A sends it only after a verified gateway payment; funnel B sends it when the
+  bank-transfer receipt is uploaded (see Funnel B above).
 
 ## CRM automation map
 
@@ -70,9 +88,14 @@ automatically). `CRM_WEBHOOK_URL` stays optional for Zapier / Make / n8n.
 ## Payments
 
 * Prices are recomputed on the server from `content/site.ts`; the browser never sends an amount.
-* Orders are HMAC-signed tokens (`lib/server.ts`) — swap for a database table when the gateway is chosen.
-* `verifyPayment()` returns `false` until a gateway is configured, so nobody is marked enrolled by
-  opening a success URL.
+* Orders are HMAC-signed tokens (`lib/server.ts`), no database needed.
+* Gateway: **Safepay** (`lib/payments.ts`), on when `PAYMENT_GATEWAY=safepay` and the Safepay keys are set.
+  `/api/checkout` creates a Safepay tracker for the server-computed total and signs `{order, total, tracker}`
+  into the return URL. `/api/payment/return/<token>` marks the order paid only if the returned tracker matches
+  and Safepay's HMAC-SHA256 signature over it is valid; then CRM `payment.verified` + CAPI `Purchase`.
+* `/api/payment/webhook` (Safepay: `x-sfpy-signature`, HMAC-SHA512) is the backup if the customer closes the tab.
+  Set the webhook URL in the Safepay dashboard to `https://<domain>/api/payment/webhook`.
+* Without a gateway nobody is marked enrolled by opening a success URL.
 
 ## Before launch checklist
 

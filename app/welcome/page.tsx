@@ -11,8 +11,9 @@ export const metadata: Metadata = { title: "Welcome to GCE", robots: { index: fa
 /** Paid student onboarding. Shows the welcome ONLY after server-side payment verification. */
 export default async function Welcome({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  const order = readOrder<{ id: string; name: string }>(sp.order);
-  const v = order ? await verifyPayment(order.id) : { verified: false };
+  const order = readOrder<{ id: string; name: string; paid?: boolean }>(sp.order);
+  // `paid` is only ever set inside a server-signed token after the gateway signature was verified.
+  const v = !order ? { verified: false } : order.paid === true ? { verified: true } : await verifyPayment(order.id);
 
   if (!order || !v.verified)
     return (

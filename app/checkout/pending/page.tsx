@@ -18,7 +18,25 @@ export default async function Pending({ searchParams }: { searchParams: Promise<
         {bank ? (
           <>
             <p style={{ marginTop: 10 }}>Please transfer the total amount to the account below and share the receipt on WhatsApp with your order reference.</p>
-            <p style={{ marginTop: 14 }}><Ph>Approved bank name · account title · IBAN · SWIFT for international transfers</Ph></p>
+            {site.bank.accountNumber || site.bank.iban ? (
+              <div className="bank-box">
+                {(
+                  [
+                    ["Bank", site.bank.bankName],
+                    ["Account title", site.bank.accountTitle],
+                    ["Account number", site.bank.accountNumber],
+                    ["IBAN", site.bank.iban],
+                    ["SWIFT (international)", site.bank.swift],
+                  ] as const
+                )
+                  .filter(([, v]) => v)
+                  .map(([l, v]) => (
+                    <div key={l} className="bank-row" style={{ gridTemplateColumns: "150px 1fr" }}><span>{l}</span><b>{v}</b></div>
+                  ))}
+              </div>
+            ) : (
+              <p style={{ marginTop: 14 }}><Ph>Approved bank name · account title · IBAN · SWIFT for international transfers</Ph></p>
+            )}
           </>
         ) : (
           <p style={{ marginTop: 10 }}>
