@@ -1,0 +1,13 @@
+import { loadFont } from "@remotion/google-fonts/Montserrat";
+export const { fontFamily: FONT } = loadFont("normal", { weights: ["700", "800", "900"], subsets: ["latin"] });
+export const EMERALD = "#003D2B";
+export const EMERALD2 = "#00573D";
+export const EMERALD3 = "#0B6B47";
+export const DEEP = "#00261B";
+export const INK = "#06140F";
+export const GOLD = "#FFBF00";
+export const GOLD2 = "#FFD34D";
+export const GOLD3 = "#E0A500";
+export const IVORY = "#FAFAF7";
+export const RED = "#FF4D4D";
+export const SKEW = "skewX(-6deg)";
