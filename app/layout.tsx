@@ -3,7 +3,7 @@ import { Analytics } from "@/components/ui/Analytics";
 import "./brand.css";
 import "./globals.css";
 
-const url = process.env.NEXT_PUBLIC_SITE_URL || "https://drshahidqureshi.com";
+const url = process.env.NEXT_PUBLIC_SITE_URL || "https://gce.drshahidqureshi.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),

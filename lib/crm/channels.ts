@@ -11,7 +11,7 @@ import "server-only";
  * ------------------------------------------------------------------ */
 
 type Obj = Record<string, unknown>;
-const site = () => process.env.NEXT_PUBLIC_SITE_URL || "https://drshahidqureshi.vercel.app";
+const site = () => process.env.NEXT_PUBLIC_SITE_URL || "https://gce.drshahidqureshi.com";
 
 /** Email copy. Keep it short; {first} is the lead's first name. */
 const EMAILS: Record<string, { subject: string; body: (v: { first: string }) => string }> = {
