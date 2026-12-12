@@ -61,7 +61,7 @@ automatically). `CRM_WEBHOOK_URL` stays optional for Zapier / Make / n8n.
 * **Automations** (`lib/crm/automations.ts`, copy in `lib/crm/channels.ts`), each logged on the timeline:
   new contact → team alert email; new lead → welcome email + WhatsApp template; `checkout.started` →
   follow-ups at 1h and 24h (only with marketing consent, cancelled on payment); `payment.pending` (bank receipt uploaded) → team alert + checkout follow-ups cancelled; the team opens the receipt
-  (private Vercel Blob, `/api/crm/receipt`) and presses **Mark paid** on the order, which sends `payment.verified` + Meta Purchase;
+  (private Vercel Blob, `/api/crm/receipt`) and presses **Mark paid** on the order, which sends `payment.verified` (Meta Purchase only for orders without a receipt, since funnel B fires it on upload);
   `payment.verified` or team marks "Paid / Enrolled" → receipt email + onboarding WhatsApp.
   Channels stay off ("not configured") until `RESEND_API_KEY` / `WHATSAPP_*` env vars are set.
 * **Follow-up runner:** `/api/crm/cron` (Bearer `CRON_SECRET`), called every 15 min by

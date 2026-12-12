@@ -43,7 +43,7 @@ async function addNote(form: FormData) {
   redirect(`/crm/${id}`);
 }
 
-/** Team confirms a bank transfer / receipt: same path as a gateway payment (CRM + Meta Purchase). */
+/** Team confirms a bank transfer / receipt: same path as a gateway payment (CRM + Meta Purchase unless already sent). */
 async function markPaid(form: FormData) {
   "use server";
   await requireAdmin();
@@ -54,7 +54,10 @@ async function markPaid(form: FormData) {
   if (o && o.status !== "paid") {
     const amount = o.amount != null ? Number(o.amount) : undefined;
     await sendToCrm("payment.verified", { funnel: o.funnel || "A", orderId, amount, currency: o.currency || "PKR", method: o.method, email: o.email, whatsapp: o.whatsapp, source: "team", stage: "Paid / Enrolled" });
-    await sendCapi({ eventName: "Purchase", eventId: `purchase_${orderId}`, email: o.email ?? undefined, phone: o.whatsapp ?? undefined, value: amount, currency: o.currency || "PKR", consent: true });
+    // Funnel B already sent Purchase (event_id purchase_<orderId>) when the receipt was uploaded:
+    // Meta only dedupes within 48h, so never send a second one for receipt orders.
+    if (!o.receipt_path && o.funnel !== "B")
+      await sendCapi({ eventName: "Purchase", eventId: `purchase_${orderId}`, email: o.email ?? undefined, phone: o.whatsapp ?? undefined, value: amount, currency: o.currency || "PKR", consent: true });
   }
   redirect(`/crm/${id}`);
 }
