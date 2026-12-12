@@ -112,9 +112,9 @@ export function LeadForm({
         {err("country")}
       </div>
 
-      {kind === "apply" && (
+      {(kind === "apply" || kind === "buy") && (
         <>
-          {defaultPathway && <input type="hidden" name="pathway" value={defaultPathway} />}
+          {kind === "apply" && defaultPathway && <input type="hidden" name="pathway" value={defaultPathway} />}
           <div className={f("background")}>
             <label htmlFor="background">Professional background</label>
             <select id="background" name="background" required defaultValue="">
