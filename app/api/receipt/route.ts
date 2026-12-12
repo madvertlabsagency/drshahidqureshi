@@ -43,7 +43,8 @@ export async function POST(req: Request) {
   }
 
   const meta = reqMeta(req);
-  const eventId = str(fd.get("eventId"), 60) || `receipt_${order.id}`;
+  // Fixed id shared with the browser Pixel and the CRM "Mark paid" Purchase → Meta de-duplicates.
+  const eventId = `purchase_${order.id}`;
   await sendToCrm("payment.pending", {
     funnel: "B",
     orderId: order.id,

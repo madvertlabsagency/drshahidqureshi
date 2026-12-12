@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { whatsappHref } from "@/components/ui/Button";
 import { site } from "@/content/site";
-import { hasConsent, newEventId, track } from "@/lib/tracking";
+import { hasConsent, track } from "@/lib/tracking";
 
 export function CopyRow({ label, value, display }: { label: string; value: string; display?: string }) {
   const [done, setDone] = useState(false);
@@ -40,7 +40,8 @@ export function ReceiptForm({ order, value, pathway, orderId }: { order: string;
     setMsg("");
     setErr("");
     const fd = new FormData(e.currentTarget);
-    const eventId = newEventId("receipt");
+    // Same id the CRM "Mark paid" button uses, so Meta counts this Purchase only once.
+    const eventId = `purchase_${orderId}`;
     fd.set("order", order);
     fd.set("eventId", eventId);
     fd.set("analyticsConsent", String(hasConsent()));
