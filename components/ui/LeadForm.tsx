@@ -170,27 +170,18 @@ export function LeadForm({
         </>
       )}
 
-      {kind === "buy" && (
-        <fieldset className={f("pathway")} style={{ border: 0 }}>
-          <legend style={{ fontWeight: 700, fontSize: ".9rem", marginBottom: 8 }}>Choose your pathway</legend>
-          <div className="opt-group">
-            {site.pathways.map((p) => (
-              <label key={p.id} className="opt" style={p.feePKR == null ? { opacity: 0.55 } : undefined}>
-                <input
-                  type="radio"
-                  name="pathway"
-                  value={p.id}
-                  disabled={p.feePKR == null}
-                  defaultChecked={p.feePKR != null && (defaultPathway === p.id || (!site.pathways.some((x) => x.id === defaultPathway && x.feePKR != null) && !!p.featured))}
-                />
-                <b>{p.name}</b> · {p.weeks} weeks
-                <span>{p.feePKR != null ? `${formatPKR(p.feePKR)} ${p.taxNote}` : "Fee on request"}</span>
-              </label>
-            ))}
+      {kind === "buy" && (() => {
+        // Funnel B sells Phase 1 (Discover) only: "Start your GCE journey with Phase 1".
+        const p1 = site.pathways.find((x) => x.id === "discover")!;
+        return (
+          <div className="phase1-box">
+            <input type="hidden" name="pathway" value={p1.id} />
+            <div><b>Phase 1: {p1.name}</b><span>{p1.weeks} weeks{site.enrollment.commencementDate ? ` · starts ${site.enrollment.commencementDate}` : ""}</span></div>
+            <strong>{p1.feePKR != null ? formatPKR(p1.feePKR) : "Fee on request"}<small> {p1.taxNote}</small></strong>
+            {err("pathway")}
           </div>
-          {err("pathway")}
-        </fieldset>
-      )}
+        );
+      })()}
 
       {kind === "consultation" && (
         <>

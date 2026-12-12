@@ -1033,3 +1033,8 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 .copy-btn{font:600 .8rem var(--font-body,inherit);padding:6px 12px;border-radius:999px;border:1px solid var(--emerald);color:var(--emerald);background:#fff;cursor:pointer}
 .copy-btn:hover{background:var(--emerald);color:#fff}
 @media (max-width:560px){.bank-row{grid-template-columns:1fr auto}.bank-row span{grid-column:1/-1}}
+.phase1-box{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;padding:14px 18px;border:2px solid var(--emerald);border-radius:14px;background:var(--ivory)}
+.phase1-box b{display:block;font-size:1rem}
+.phase1-box span{display:block;font-size:.85rem;opacity:.75}
+.phase1-box strong{font-family:var(--font-head);font-size:1.15rem;color:var(--emerald)}
+.phase1-box small{font-size:.8rem;font-weight:500}

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { LeadForm } from "./LeadForm";
 import { track } from "@/lib/tracking";
-import type { PathwayId } from "@/content/site";
+import { site, type PathwayId } from "@/content/site";
 
 /**
  * 1) Enrollment application popup: every link to /enroll opens this modal instead of a new page
@@ -20,14 +20,16 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest("a[href^='/enroll']") as HTMLAnchorElement | null;
       if (!a || e.metaKey || e.ctrlKey) return;
+      // Capture phase + stopPropagation: stops next/link from navigating to /enroll before the popup opens.
       e.preventDefault();
+      e.stopPropagation();
       const p = new URL(a.href).searchParams.get("pathway") as PathwayId | null;
       setInterest(false);
       setDone(false);
       setEnroll(p || "any");
       track("enroll_popup_open", { pathway: p || "none", funnel: variant });
     };
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, true);
 
     let shown = false;
     try {
@@ -45,7 +47,7 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
           } catch {}
         }, 7000);
     return () => {
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onClick, true);
       if (t) clearTimeout(t);
     };
   }, [variant]);
@@ -54,7 +56,11 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && (setEnroll(null), setInterest(false));
     document.addEventListener("keydown", esc);
     document.body.style.overflow = enroll ? "hidden" : "";
-    return () => document.removeEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("keydown", esc);
+      // Popup unmounts when the form navigates to the next page: never leave the page scroll-locked.
+      document.body.style.overflow = "";
+    };
   }, [enroll]);
 
   return (
@@ -80,10 +86,10 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
                 </div>
               ) : variant === "B" ? (
                 <>
-                  <span className="eyebrow">Enroll now · Batch 10</span>
-                  <h3>Secure Your Seat in GCE Batch 10</h3>
-                  <p className="pop-sub">Enter your details, pay by bank transfer and upload your receipt. Takes two minutes.</p>
-                  <LeadForm kind="buy" submitLabel="Pay Now" defaultPathway={enroll === "any" ? undefined : enroll} />
+                  <span className="eyebrow">GCE Batch 10 · Phase 1</span>
+                  <h3>Start Your GCE Journey</h3>
+                  <p className="pop-sub">Begin with Phase 1 (Discover){site.enrollment.commencementDate ? `, starting ${site.enrollment.commencementDate}` : ""}. Enter your details, pay by bank transfer and upload your receipt.</p>
+                  <LeadForm kind="buy" submitLabel="Pay Phase 1 Fee" />
                 </>
               ) : (
                 <>
