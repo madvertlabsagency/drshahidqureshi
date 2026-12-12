@@ -11,7 +11,7 @@ import type { PathwayId } from "@/content/site";
  *    (the link stays as a no-JS fallback). The pathway in the link is preselected.
  * 2) Interest popup: appears once per session after a short delay, with Dr. Shahid's photo.
  */
-export function Popups() {
+export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
   const [enroll, setEnroll] = useState<null | PathwayId | "guidance" | "any">(null);
   const [done, setDone] = useState(false);
   const [interest, setInterest] = useState(false);
@@ -25,7 +25,7 @@ export function Popups() {
       setInterest(false);
       setDone(false);
       setEnroll(p || "any");
-      track("enroll_popup_open", { pathway: p || "none" });
+      track("enroll_popup_open", { pathway: p || "none", funnel: variant });
     };
     document.addEventListener("click", onClick);
 
@@ -48,7 +48,7 @@ export function Popups() {
       document.removeEventListener("click", onClick);
       if (t) clearTimeout(t);
     };
-  }, []);
+  }, [variant]);
 
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && (setEnroll(null), setInterest(false));
@@ -61,7 +61,7 @@ export function Popups() {
     <AnimatePresence>
       {enroll && (
         <motion.div key="enroll" className="pop-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={(e) => e.target === e.currentTarget && setEnroll(null)}>
-          <motion.div className="pop pop-enroll" role="dialog" aria-modal="true" aria-label="GCE Batch 10 application" initial={{ y: 40, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 30, opacity: 0 }}>
+          <motion.div className="pop pop-enroll" role="dialog" aria-modal="true" aria-label={variant === "B" ? "GCE Batch 10 enrollment" : "GCE Batch 10 application"} initial={{ y: 40, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 30, opacity: 0 }}>
             <button className="pop-x" onClick={() => setEnroll(null)} aria-label="Close">×</button>
             <div className="pop-side">
               <Image src="/img/sir/pointing-crop.webp" alt="Dr. Shahid Qureshi" fill sizes="320px" style={{ objectFit: "cover", objectPosition: "50% 15%" }} />
@@ -78,6 +78,13 @@ export function Popups() {
                   <p className="pop-sub">Thank you. Dr. Shahid&apos;s team will contact you on WhatsApp to confirm your seat in GCE Batch 10 and help you choose the right pathway.</p>
                   <a href="#pricing" className="btn btn-emerald" onClick={() => setEnroll(null)}>See the pathways and fees</a>
                 </div>
+              ) : variant === "B" ? (
+                <>
+                  <span className="eyebrow">Enroll now · Batch 10</span>
+                  <h3>Secure Your Seat in GCE Batch 10</h3>
+                  <p className="pop-sub">Enter your details, then pay securely online by card, Easypaisa or bank account. Your seat is confirmed instantly.</p>
+                  <LeadForm kind="buy" submitLabel="Continue to Secure Payment" defaultPathway={enroll === "any" ? undefined : enroll} />
+                </>
               ) : (
                 <>
                   <span className="eyebrow">Apply now · Batch 10</span>
