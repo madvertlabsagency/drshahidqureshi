@@ -21,7 +21,7 @@ const EVENT: Record<Kind, string> = {
   masterclass: "masterclass_register",
   consultation: "consultation_request",
   resource: "resource_download",
-  buy: "generate_lead",
+  buy: "begin_checkout",
 };
 
 export function LeadForm({
@@ -65,7 +65,11 @@ export function LeadForm({
         setBusy(false);
         return;
       }
-      track(EVENT[kind], { pathway: String(payload.pathway || ""), country: String(payload.country || ""), resource: resource || "", funnel: kind === "buy" ? "B" : "A" }, eventId);
+      track(
+        EVENT[kind],
+        { pathway: String(payload.pathway || ""), country: String(payload.country || ""), resource: resource || "", funnel: kind === "buy" ? "B" : "A", ...(kind === "buy" && json.value ? { value: json.value, currency: "PKR" } : {}) },
+        eventId,
+      );
       if (json.next) router.push(json.next);
       else onDone?.();
     } catch {

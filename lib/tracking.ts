@@ -46,6 +46,8 @@ export function newEventId(prefix = "ev") {
 const META_MAP: Record<string, string> = {
   generate_lead: "Lead",
   begin_checkout: "InitiateCheckout",
+  /** Funnel B: payment receipt uploaded (bank transfer). Same event_id goes to CAPI from /api/receipt. */
+  receipt_submitted: "Purchase",
   masterclass_register: "CompleteRegistration",
   /** Apply Now popup: the main lead capture of the funnel. */
   registration_complete: "CompleteRegistration",

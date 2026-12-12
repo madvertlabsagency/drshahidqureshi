@@ -67,6 +67,16 @@ export const site = {
     city: "Karachi, Pakistan",
   },
 
+  /** Bank account for funnel B (/b/pay). null = not yet provided: the pay page shows a WhatsApp fallback instead. */
+  bank: {
+    bankName: null as string | null,
+    accountTitle: null as string | null,
+    accountNumber: null as string | null,
+    iban: null as string | null,
+    swift: null as string | null, // for international transfers
+    branch: null as string | null,
+  },
+
   /** Only set a deadline once it is confirmed, urgency copy appears only when this is set. */
   enrollment: {
     open: true,

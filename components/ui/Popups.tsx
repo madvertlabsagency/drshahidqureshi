@@ -82,8 +82,8 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
                 <>
                   <span className="eyebrow">Enroll now · Batch 10</span>
                   <h3>Secure Your Seat in GCE Batch 10</h3>
-                  <p className="pop-sub">Enter your details, then pay securely online by card, Easypaisa or bank account. Your seat is confirmed instantly.</p>
-                  <LeadForm kind="buy" submitLabel="Continue to Secure Payment" defaultPathway={enroll === "any" ? undefined : enroll} />
+                  <p className="pop-sub">Enter your details, pay by bank transfer and upload your receipt. Takes two minutes.</p>
+                  <LeadForm kind="buy" submitLabel="Pay Now" defaultPathway={enroll === "any" ? undefined : enroll} />
                 </>
               ) : (
                 <>
