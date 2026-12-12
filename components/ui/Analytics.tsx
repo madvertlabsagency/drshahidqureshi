@@ -1,5 +1,6 @@
 "use client";
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { captureAttribution, setConsent, track } from "@/lib/tracking";
 
@@ -13,8 +14,11 @@ const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID;
  */
 export function Analytics() {
   const [consent, setC] = useState<"unknown" | "granted" | "denied">("unknown");
+  // The team's CRM (/crm) is internal: no tracking, no consent banner.
+  const internal = usePathname()?.startsWith("/crm") ?? false;
 
   useEffect(() => {
+    if (internal) return;
     captureAttribution();
     try {
       const v = localStorage.getItem("gce_consent");
@@ -40,7 +44,7 @@ export function Analytics() {
       document.removeEventListener("click", onClick);
       io?.disconnect();
     };
-  }, []);
+  }, [internal]);
 
   const choose = (g: boolean) => {
     setConsent(g);
@@ -48,6 +52,7 @@ export function Analytics() {
   };
 
   const pixelAllowed = PIXEL && consent === "granted";
+  if (internal) return null;
 
   return (
     <>

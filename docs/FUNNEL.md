@@ -46,6 +46,26 @@ Every API route posts a signed JSON event to `CRM_WEBHOOK_URL` (GoHighLevel, Hub
 
 Attribution (UTMs, fbclid, gclid, landing page) is captured on first visit and sent with every lead.
 
+## Leads CRM (`/crm`)
+
+Every `sendToCrm()` call is also stored in the built-in CRM when `DATABASE_URL` is set (tables are created
+automatically). `CRM_WEBHOOK_URL` stays optional for Zapier / Make / n8n.
+
+* **Login:** `/crm`, team password `CRM_ADMIN_PASSWORD`. Pages are `noindex` and have no tracking.
+* **Contacts** are matched by email, then WhatsApp digits (03xx → 923xx), then orderId / payment tracker.
+  Automatic events only move a stage forward; `Lost` and manual changes are the team's.
+* **Data contract** for any funnel: `sendToCrm(event, { funnel: "A" | "B", lead: { fullName, email, whatsapp, country,
+  background, pathway, marketingConsent, attribution, extra }, stage?, orderId?, amount?, currency?, method?, email?, whatsapp?, tracker? })`.
+  Missing `funnel` = "A". Unknown form fields go in `lead.extra` and show on the contact page.
+* `payment.verified` is deduplicated per order (gateway webhook + return URL), so receipts go out once.
+* **Automations** (`lib/crm/automations.ts`, copy in `lib/crm/channels.ts`), each logged on the timeline:
+  new contact → team alert email; new lead → welcome email + WhatsApp template; `checkout.started` →
+  follow-ups at 1h and 24h (only with marketing consent, cancelled on payment); `payment.pending` → team alert;
+  `payment.verified` or team marks "Paid / Enrolled" → receipt email + onboarding WhatsApp.
+  Channels stay off ("not configured") until `RESEND_API_KEY` / `WHATSAPP_*` env vars are set.
+* **Follow-up runner:** `/api/crm/cron` (Bearer `CRON_SECRET`), called every 15 min by
+  `.github/workflows/crm-cron.yml` (GitHub repo secrets `SITE_URL`, `CRON_SECRET`).
+
 ## Payments
 
 * Prices are recomputed on the server from `content/site.ts`; the browser never sends an amount.

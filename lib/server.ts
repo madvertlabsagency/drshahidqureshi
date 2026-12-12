@@ -1,5 +1,7 @@
 import "server-only";
 import crypto from "node:crypto";
+import { recordCrmEvent } from "./crm/ingest";
+import { runAutomations } from "./crm/automations";
 
 /* ------------------------------------------------------------------
  * Server-side validation, CRM hooks and Meta Conversions API.
@@ -52,6 +54,14 @@ export type CrmEvent =
  * email + WhatsApp sequence starts (see docs/FUNNEL.md → Automation map).
  */
 export async function sendToCrm(event: CrmEvent, payload: Record<string, unknown>) {
+  // 1. Built-in CRM (DATABASE_URL): store the lead + timeline and start automations.
+  try {
+    const res = await recordCrmEvent(event, payload);
+    if (res) await runAutomations(event, payload, res);
+  } catch (e) {
+    console.error("[crm:db] failed", e);
+  }
+  // 2. Optional external webhook (Zapier / Make / n8n / GHL).
   const url = process.env.CRM_WEBHOOK_URL;
   const body = JSON.stringify({ event, at: new Date().toISOString(), ...payload });
   if (!url) {
