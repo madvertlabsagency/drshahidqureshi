@@ -166,7 +166,7 @@ const Label: React.FC<{ it: any }> = ({ it }) => {
   const ex = exitStyle(fr, it.end);
   return (
     <div style={{ position: "absolute", top: it.y, left: 0, width: 1080, display: "flex", justifyContent: "center", opacity: p * ex.opacity, transform: `translateY(${(1 - p) * -24}px)` }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "22px 36px 22px 26px", borderRadius: 22, background: "rgba(0,20,14,.62)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,.14)", maxWidth: 980 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "22px 36px 22px 26px", borderRadius: 22, background: "rgba(0,20,14,.82)", border: "1px solid rgba(255,255,255,.14)", maxWidth: 980 }}>
         <div style={{ width: 10, alignSelf: "stretch", borderRadius: 5, background: GOLD }} />
         <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: fit(it.text, 52, 880), color: "#fff", letterSpacing: "0.02em", whiteSpace: "nowrap" }}>{it.text}</div>
       </div>
