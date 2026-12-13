@@ -55,7 +55,7 @@ const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.06 }) => {
 };
 
 // ---------- A-roll ----------
-const ARoll: React.FC<{ src: string; pieces: { start: number; zoom: number }[] }> = ({ src, pieces }) => {
+const ARoll: React.FC<{ src: string; pieces: { start: number; zoom: number }[]; origin?: string }> = ({ src, pieces, origin }) => {
   const t = useT();
   let i = 0;
   for (let k = 0; k < pieces.length; k++) if (pieces[k].start <= t + 1e-4) i = k;
@@ -63,7 +63,7 @@ const ARoll: React.FC<{ src: string; pieces: { start: number; zoom: number }[] }
   const push = 1 + 0.012 * (t - p.start);
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
-      <OffthreadVideo src={staticFile(src)} muted style={{ width: 1080, height: 1920, transform: `scale(${p.zoom * push})`, transformOrigin: "585px 930px", filter: "contrast(1.06) saturate(1.05)" }} />
+      <OffthreadVideo src={staticFile(src)} muted style={{ width: 1080, height: 1920, transform: `scale(${p.zoom * push})`, transformOrigin: origin ?? "585px 930px", filter: "contrast(1.06) saturate(1.05)" }} />
     </AbsoluteFill>
   );
 };
@@ -233,15 +233,15 @@ const Checklist: React.FC<{ it: any }> = ({ it }) => {
         <div style={{ display: "flex", flexDirection: "column", gap: 26, marginTop: 20, alignItems: "flex-start", paddingLeft: 90 }}>
           {it.items.map((x: any, i: number) => {
             const p = pop(fr, x.at, fps, { damping: 12, stiffness: 240, mass: 0.6 });
-            const sAt = it.strikeAt + i * 0.1;
+            const sAt = x.strikeAt ?? it.strikeAt + i * 0.1;
             const strike = interpolate(fr - f(sAt), [0, 6], [0, 1], clamp);
             const bad = interpolate(fr - f(sAt), [0, 5], [0, 1], clamp);
-            if (fr < f(x.at)) return <div key={i} style={{ height: 127 }} />;
+            if (fr < f(x.at)) return <div key={i} style={{ height: it.items.length > 4 ? 107 : 127 }} />;
             return (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 34, transform: `translateX(${(1 - p) * -260}px)`, opacity: Math.min(1, p * 1.5) }}>
                 <Check bad={bad} />
                 <div style={{ position: "relative" }}>
-                  <div style={{ ...heavy, fontSize: 124, transform: SKEW, opacity: 1 - 0.45 * strike }}>{x.text}</div>
+                  <div style={{ ...heavy, fontSize: fit(x.text, it.items.length > 4 ? 104 : 124, 760), whiteSpace: "nowrap", transform: SKEW, opacity: 1 - 0.45 * strike }}>{x.text}</div>
                   <div style={{ position: "absolute", left: -10, top: "50%", height: 14, width: `calc(${strike * 100}% + 20px)`, background: RED, borderRadius: 7, transform: "rotate(-3deg)", boxShadow: "0 4px 14px rgba(0,0,0,.4)" }} />
                 </div>
               </div>
@@ -291,7 +291,7 @@ const Counter: React.FC<{ it: any }> = ({ it }) => {
   const n = it.items.length;
   if (idx < 0) {
     const p = pop(fr, it.pre.at, fps);
-    return (<><Blob y={440} /><div style={{ position: "absolute", top: 360, width: 1080, textAlign: "center", opacity: p, transform: `scale(${1.3 - 0.3 * p})` }}><div style={{ ...heavy, fontSize: 130, transform: SKEW }}>{it.pre.text}</div></div></>);
+    return (<><Blob y={440} /><div style={{ position: "absolute", top: 360, width: 1080, textAlign: "center", opacity: p, transform: `scale(${1.3 - 0.3 * p})` }}><div style={{ ...heavy, fontSize: fit(it.pre.text, 130, 960), whiteSpace: "nowrap", transform: SKEW }}>{it.pre.text}</div></div></>);
   }
   const x = it.items[idx];
   const p = pop(fr, x.at, fps, { damping: 11, stiffness: 320, mass: 0.55 });
@@ -432,7 +432,7 @@ const Captions: React.FC<{ chunks: any[][]; off: number[][] }> = ({ chunks, off 
 
 // ---------- FX ----------
 const flashTimes = (spec: Spec): number[] => {
-  const out: number[] = [];
+  const out: number[] = spec.join ? [spec.join] : [];
   spec.text.forEach((x: any) => {
     if (x.type === "slam" && x.flash) out.push(x.at);
     if (x.type === "counter") x.items.forEach((i: any) => out.push(i.at));
@@ -470,7 +470,7 @@ export const DsqAd: React.FC<{ spec: Spec; aroll: string; audio: string }> = ({ 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <AbsoluteFill style={{ transform: `translate(${sx}px, ${sy}px) scale(${sx || sy ? 1.03 : 1})` }}>
-        <ARoll src={aroll} pieces={spec.aroll} />
+        <ARoll src={aroll} pieces={spec.aroll} origin={spec.origin} />
         {spec.broll.map((b: any, i: number) => (
           <Sequence key={i} from={f(b.start)} durationInFrames={f(b.end) - f(b.start)} layout="none">
             <AbsoluteFill><BRollClip src={b.src} dur={f(b.end) - f(b.start)} tr={b.tr} /></AbsoluteFill>

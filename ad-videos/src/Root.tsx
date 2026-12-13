@@ -1,11 +1,14 @@
 import React from "react";
 import { Composition } from "remotion";
 import { DsqAd } from "./DsqAd";
-import ad01 from "./specs/ad01.json";
+import { SPECS } from "./specs/all";
 
 export const Root: React.FC = () => (
   <>
-    <Composition id="DSQ-AD01" component={DsqAd} width={1080} height={1920} fps={30}
-      durationInFrames={Math.round(ad01.duration * 30)} defaultProps={{ spec: ad01 as any, aroll: "aroll/ad01.mp4", audio: "audio/ad01-mix.wav" }} />
+    {SPECS.map(({ id, spec }) => (
+      <Composition key={id} id={id} component={DsqAd} width={1080} height={1920} fps={30}
+        durationInFrames={Math.round(spec.duration * 30)}
+        defaultProps={{ spec, aroll: id === "DSQ-AD01" ? "aroll/ad01.mp4" : `aroll/${id}.mp4`, audio: id === "DSQ-AD01" ? "audio/ad01-mix.wav" : `audio/${id}-mix.wav` }} />
+    ))}
   </>
 );

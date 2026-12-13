@@ -1,0 +1,1991 @@
+{
+ "fps": 30,
+ "duration": 88.357,
+ "voEnd": 84.357,
+ "origin": "540px 860px",
+ "aroll": [
+  {
+   "start": 0,
+   "zoom": 1.04
+  },
+  {
+   "start": 3.7,
+   "zoom": 1.28
+  },
+  {
+   "start": 3.8667,
+   "zoom": 1.14
+  },
+  {
+   "start": 7.8334,
+   "zoom": 1.36
+  },
+  {
+   "start": 16.9667,
+   "zoom": 1.04
+  },
+  {
+   "start": 18.0001,
+   "zoom": 1.28
+  },
+  {
+   "start": 23.5001,
+   "zoom": 1.14
+  },
+  {
+   "start": 27.3668,
+   "zoom": 1.36
+  },
+  {
+   "start": 30.0668,
+   "zoom": 1.04
+  },
+  {
+   "start": 44.8335,
+   "zoom": 1.28
+  },
+  {
+   "start": 48.2668,
+   "zoom": 1.14
+  },
+  {
+   "start": 58.2002,
+   "zoom": 1.36
+  },
+  {
+   "start": 64.6002,
+   "zoom": 1.04
+  },
+  {
+   "start": 64.8335,
+   "zoom": 1.28
+  },
+  {
+   "start": 75.0668,
+   "zoom": 1.14
+  },
+  {
+   "start": 81.9002,
+   "zoom": 1.36
+  }
+ ],
+ "broll": [
+  {
+   "src": "pres",
+   "start": 5.5,
+   "end": 7.783,
+   "tr": "wipe"
+  },
+  {
+   "src": "group",
+   "start": 23.45,
+   "end": 27.317,
+   "tr": "whip"
+  },
+  {
+   "src": "aud1",
+   "start": 30.017,
+   "end": 36.133,
+   "tr": "punch"
+  },
+  {
+   "src": "stage",
+   "start": 50.19,
+   "end": 53.61,
+   "tr": "zoom"
+  },
+  {
+   "src": "qa",
+   "start": 59.677,
+   "end": 64.784,
+   "tr": "whip"
+  },
+  {
+   "src": "clap",
+   "start": 71.504,
+   "end": 75.017,
+   "tr": "punch"
+  }
+ ],
+ "tint": [
+  {
+   "start": 50.19,
+   "end": 53.61,
+   "amount": 0.72
+  }
+ ],
+ "text": [
+  {
+   "type": "slam",
+   "text": "SAALON KA TAJURBA",
+   "at": 0.0,
+   "end": 1.7369999999999999,
+   "sub": "NAUKRI MEIN",
+   "size": 180,
+   "y": 330,
+   "flash": false
+  },
+  {
+   "type": "slam",
+   "text": "APNA BUSINESS KYUN NAHI?",
+   "at": 1.777,
+   "end": 3.827,
+   "sub": "LEKIN",
+   "size": 170,
+   "y": 330,
+   "flash": true
+  },
+  {
+   "type": "stat",
+   "num": 20,
+   "suffix": "",
+   "big": "SAAL",
+   "cap": "EK HI COMPANY MEIN",
+   "at": 4.57,
+   "end": 7.793,
+   "y": 300
+  },
+  {
+   "type": "checklist",
+   "eyebrow": "WOH DEVELOP KARTA HAI",
+   "eyebrow2": "WOH DEVELOP KARTA HAI",
+   "swapAt": 9999,
+   "strikeAt": 9999,
+   "items": [
+    {
+     "text": "SKILLS",
+     "at": 8.19
+    },
+    {
+     "text": "PROFESSION",
+     "at": 8.55
+    },
+    {
+     "text": "KHOOBIYAN",
+     "at": 10.99
+    }
+   ],
+   "start": 7.783,
+   "end": 12.39
+  },
+  {
+   "type": "strike",
+   "words": [
+    {
+     "text": "APNA",
+     "at": 13.09
+    },
+    {
+     "text": "KAAM?",
+     "at": 13.39
+    }
+   ],
+   "strikeAt": 15.77,
+   "stamp": "HIMMAT NAHI.",
+   "end": 16.927,
+   "y": 320,
+   "size": 140
+  },
+  {
+   "type": "slam",
+   "text": "AAKHIR KYUN?",
+   "at": 16.967,
+   "end": 17.96,
+   "sub": null,
+   "size": 240,
+   "y": 330,
+   "flash": false
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "KISI AUR KA SYSTEM",
+     "at": 18.29
+    },
+    {
+     "text": "APNA KAAM",
+     "at": 21.03
+    }
+   ],
+   "hl": "APNA KAAM",
+   "end": 21.990000000000002,
+   "y": 300,
+   "size": 140,
+   "eyebrow": null
+  },
+  {
+   "type": "slam",
+   "text": "DO ALAG CHEEZEIN.",
+   "at": 22.03,
+   "end": 23.46,
+   "sub": null,
+   "size": 190,
+   "y": 330,
+   "flash": true
+  },
+  {
+   "type": "headline",
+   "perWord": false,
+   "words": [
+    {
+     "text": "RESOURCES",
+     "at": 24.337
+    },
+    {
+     "text": "MUHAIYA",
+     "at": 25.837
+    }
+   ],
+   "hl": "MUHAIYA",
+   "end": 27.327,
+   "y": 300,
+   "size": 160,
+   "eyebrow": "NAUKRI MEIN"
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "RESOURCEFUL",
+     "at": 28.297
+    },
+    {
+     "text": "HONA PARTA HAI",
+     "at": 28.997
+    }
+   ],
+   "hl": "RESOURCEFUL",
+   "end": 30.027,
+   "y": 300,
+   "size": 150,
+   "eyebrow": "APNE KAAM MEIN"
+  },
+  {
+   "type": "checklist",
+   "eyebrow": "HAMARE BEHEN BHAI",
+   "eyebrow2": "HAMARE BEHEN BHAI",
+   "swapAt": 9999,
+   "strikeAt": 9999,
+   "items": [
+    {
+     "text": "PAKISTAN",
+     "at": 30.067
+    },
+    {
+     "text": "DUBAI",
+     "at": 30.703
+    },
+    {
+     "text": "SAUDI ARABIA",
+     "at": 31.223
+    },
+    {
+     "text": "MIDDLE EAST",
+     "at": 32.823
+    }
+   ],
+   "start": 30.017,
+   "end": 34.343
+  },
+  {
+   "type": "checklist",
+   "eyebrow": "UN KE PAAS HAI",
+   "eyebrow2": "UN KE PAAS HAI",
+   "swapAt": 9999,
+   "strikeAt": 9999,
+   "items": [
+    {
+     "text": "SKILLS",
+     "at": 37.103
+    },
+    {
+     "text": "CAPABILITIES",
+     "at": 37.703
+    },
+    {
+     "text": "KNOWLEDGE",
+     "at": 38.623
+    }
+   ],
+   "start": 36.133,
+   "end": 39.183
+  },
+  {
+   "type": "slam",
+   "text": "TARBIYAT NAHI.",
+   "at": 41.883,
+   "end": 48.227000000000004,
+   "sub": "ENTREPRENEURSHIP KI",
+   "size": 200,
+   "y": 330,
+   "flash": true
+  },
+  {
+   "type": "headline",
+   "perWord": false,
+   "words": [
+    {
+     "text": "DR. SHAHID",
+     "at": 48.84
+    },
+    {
+     "text": "QURESHI",
+     "at": 49.44
+    }
+   ],
+   "hl": "QURESHI",
+   "end": 49.84,
+   "y": 300,
+   "size": 156,
+   "eyebrow": "MAIN HOON"
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "GLOBAL",
+     "at": 50.24
+    },
+    {
+     "text": "CERTIFICATE IN",
+     "at": 50.54
+    },
+    {
+     "text": "ENTREPRENEURSHIP",
+     "at": 51.28
+    }
+   ],
+   "hl": "ENTREPRENEURSHIP",
+   "end": 53.62,
+   "y": 470,
+   "size": 170,
+   "eyebrow": "GCE \u00b7 BATCH 10"
+  },
+  {
+   "type": "checklist",
+   "eyebrow": "AAP KA",
+   "eyebrow2": "AAP KA",
+   "swapAt": 9999,
+   "strikeAt": 9999,
+   "items": [
+    {
+     "text": "SKILL",
+     "at": 54.3
+    },
+    {
+     "text": "COMPETENCY",
+     "at": 54.78
+    },
+    {
+     "text": "EXPERIENCE",
+     "at": 55.58
+    }
+   ],
+   "start": 53.61,
+   "end": 56.44
+  },
+  {
+   "type": "strike",
+   "words": [
+    {
+     "text": "JOB CHHODNA",
+     "at": 57.28
+    },
+    {
+     "text": "BARA RISK",
+     "at": 58.707
+    }
+   ],
+   "strikeAt": 59.267,
+   "stamp": "ZAROORI NAHI.",
+   "end": 59.687,
+   "y": 320,
+   "size": 140
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "NAYI",
+     "at": 62.067
+    },
+    {
+     "text": "OPPORTUNITIES",
+     "at": 62.767
+    }
+   ],
+   "hl": "OPPORTUNITIES",
+   "end": 64.794,
+   "y": 300,
+   "size": 150,
+   "eyebrow": null
+  },
+  {
+   "type": "strike",
+   "words": [
+    {
+     "text": "NAUKRI",
+     "at": 65.514
+    },
+    {
+     "text": "FAURAN CHHODEIN?",
+     "at": 65.874
+    }
+   ],
+   "strikeAt": 66.974,
+   "stamp": "NAHI.",
+   "end": 67.094,
+   "y": 320,
+   "size": 140
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "THODA TIME",
+     "at": 69.274
+    },
+    {
+     "text": "THODE RESOURCES",
+     "at": 70.234
+    },
+    {
+     "text": "NAYE IMKANAT",
+     "at": 72.934
+    }
+   ],
+   "hl": "NAYE IMKANAT",
+   "end": 75.02699999999999,
+   "y": 300,
+   "size": 130,
+   "eyebrow": null
+  },
+  {
+   "type": "strike",
+   "words": [
+    {
+     "text": "TAJURBA",
+     "at": 75.933
+    },
+    {
+     "text": "SIRF SALARY?",
+     "at": 77.133
+    }
+   ],
+   "strikeAt": 78.133,
+   "stamp": "NAHI.",
+   "end": 78.65299999999999,
+   "y": 320,
+   "size": 140
+  }
+ ],
+ "funnel": {
+  "start": 78.643,
+  "end": 84.377,
+  "video": "siteflow",
+  "eyebrow": "\u2014 GCE BATCH 10 \u2014",
+  "steps": [
+   {
+    "text": "NAYE IMKANAT TALAASH KAREIN",
+    "at": 78.643
+   },
+   {
+    "text": "GCE BATCH 10 JOIN KAREIN",
+    "at": 80.548
+   },
+   {
+    "text": "NEECHE CLICK KIJIYE",
+    "at": 82.452
+   }
+  ],
+  "taps": [
+   {
+    "at": 81.993,
+    "x": 0.5,
+    "y": 0.838
+   }
+  ]
+ },
+ "endcard": {
+  "start": 84.357,
+  "promise": [
+   [
+    "SAALON",
+    false
+   ],
+   [
+    "KA",
+    false
+   ],
+   [
+    "TAJURBA,",
+    false
+   ],
+   [
+    "APNA",
+    true
+   ],
+   [
+    "BUSINESS.",
+    false
+   ]
+  ],
+  "cta": "APPLY NOW",
+  "url": "drshahidqureshi.vercel.app",
+  "details": "Starts 9 January 2027 \u00b7 Live Online"
+ },
+ "captions": [
+  [
+   {
+    "text": "SAALON",
+    "s": 0.0,
+    "e": 0.51
+   },
+   {
+    "text": "KI",
+    "s": 0.51,
+    "e": 0.657
+   },
+   {
+    "text": "NAUKRI",
+    "s": 0.657,
+    "e": 1.011
+   },
+   {
+    "text": "KA",
+    "s": 1.011,
+    "e": 1.117
+   }
+  ],
+  [
+   {
+    "text": "TAJURBA,",
+    "s": 1.117,
+    "e": 1.777
+   }
+  ],
+  [
+   {
+    "text": "LEKIN",
+    "s": 1.777,
+    "e": 2.45
+   },
+   {
+    "text": "APNA",
+    "s": 2.45,
+    "e": 2.725
+   },
+   {
+    "text": "BUSINESS",
+    "s": 2.725,
+    "e": 3.276
+   },
+   {
+    "text": "KYUN",
+    "s": 3.276,
+    "e": 3.445
+   }
+  ],
+  [
+   {
+    "text": "NAHI?",
+    "s": 3.445,
+    "e": 3.657
+   }
+  ],
+  [
+   {
+    "text": "EK",
+    "s": 3.867,
+    "e": 4.023
+   },
+   {
+    "text": "INSAAN",
+    "s": 4.023,
+    "e": 4.453
+   },
+   {
+    "text": "PANDRAH",
+    "s": 4.453,
+    "e": 4.939
+   },
+   {
+    "text": "BEES",
+    "s": 4.939,
+    "e": 5.242
+   }
+  ],
+  [
+   {
+    "text": "SAAL",
+    "s": 5.242,
+    "e": 5.55
+   },
+   {
+    "text": "KISI",
+    "s": 5.55,
+    "e": 5.801
+   },
+   {
+    "text": "COMPANY",
+    "s": 5.801,
+    "e": 6.208
+   },
+   {
+    "text": "KI",
+    "s": 6.208,
+    "e": 6.31
+   }
+  ],
+  [
+   {
+    "text": "OPERATIONS",
+    "s": 6.31,
+    "e": 6.827
+   },
+   {
+    "text": "MEIN",
+    "s": 6.827,
+    "e": 6.953
+   },
+   {
+    "text": "KAAM",
+    "s": 6.953,
+    "e": 7.168
+   },
+   {
+    "text": "KARTA",
+    "s": 7.168,
+    "e": 7.52
+   }
+  ],
+  [
+   {
+    "text": "HAI,",
+    "s": 7.52,
+    "e": 7.73
+   }
+  ],
+  [
+   {
+    "text": "APNI",
+    "s": 7.833,
+    "e": 8.086
+   },
+   {
+    "text": "SKILLS,",
+    "s": 8.086,
+    "e": 8.633
+   }
+  ],
+  [
+   {
+    "text": "PROFESSIONS",
+    "s": 8.633,
+    "e": 9.413
+   },
+   {
+    "text": "KO",
+    "s": 9.413,
+    "e": 9.493
+   },
+   {
+    "text": "DEVELOP",
+    "s": 9.47,
+    "e": 9.855
+   },
+   {
+    "text": "KARTA",
+    "s": 9.855,
+    "e": 10.195
+   }
+  ],
+  [
+   {
+    "text": "HAI,",
+    "s": 10.195,
+    "e": 10.39
+   }
+  ],
+  [
+   {
+    "text": "APNI",
+    "s": 10.39,
+    "e": 10.855
+   },
+   {
+    "text": "KHOOBIYON",
+    "s": 10.855,
+    "e": 11.353
+   },
+   {
+    "text": "KO",
+    "s": 11.353,
+    "e": 11.433
+   },
+   {
+    "text": "DEVELOP",
+    "s": 11.431,
+    "e": 11.802
+   }
+  ],
+  [
+   {
+    "text": "KARTA",
+    "s": 11.802,
+    "e": 12.146
+   },
+   {
+    "text": "HAI,",
+    "s": 12.146,
+    "e": 12.43
+   }
+  ],
+  [
+   {
+    "text": "LEKIN",
+    "s": 12.43,
+    "e": 12.893
+   },
+   {
+    "text": "JAB",
+    "s": 12.893,
+    "e": 13.107
+   },
+   {
+    "text": "KAAM",
+    "s": 13.107,
+    "e": 13.414
+   },
+   {
+    "text": "SHURU",
+    "s": 13.414,
+    "e": 13.779
+   }
+  ],
+  [
+   {
+    "text": "KARNE",
+    "s": 13.779,
+    "e": 14.088
+   },
+   {
+    "text": "KI",
+    "s": 14.088,
+    "e": 14.211
+   },
+   {
+    "text": "BAAT",
+    "s": 14.211,
+    "e": 14.527
+   },
+   {
+    "text": "AATI",
+    "s": 14.527,
+    "e": 14.856
+   }
+  ],
+  [
+   {
+    "text": "HAI",
+    "s": 14.856,
+    "e": 15.03
+   },
+   {
+    "text": "TO",
+    "s": 15.03,
+    "e": 15.308
+   },
+   {
+    "text": "WOH",
+    "s": 15.308,
+    "e": 15.493
+   },
+   {
+    "text": "HIMMAT",
+    "s": 15.493,
+    "e": 15.772
+   }
+  ],
+  [
+   {
+    "text": "NAHI",
+    "s": 15.772,
+    "e": 15.933
+   },
+   {
+    "text": "PAKAD",
+    "s": 15.933,
+    "e": 16.356
+   },
+   {
+    "text": "PAATA.",
+    "s": 16.356,
+    "e": 16.89
+   }
+  ],
+  [
+   {
+    "text": "AAKHIR",
+    "s": 16.967,
+    "e": 17.382
+   },
+   {
+    "text": "AISA",
+    "s": 17.382,
+    "e": 17.623
+   },
+   {
+    "text": "KYUN?",
+    "s": 17.623,
+    "e": 17.99
+   }
+  ],
+  [
+   {
+    "text": "KYUNKE",
+    "s": 18.0,
+    "e": 18.232
+   },
+   {
+    "text": "KISI",
+    "s": 18.232,
+    "e": 18.503
+   },
+   {
+    "text": "AUR",
+    "s": 18.503,
+    "e": 18.703
+   },
+   {
+    "text": "KE",
+    "s": 18.703,
+    "e": 18.81
+   }
+  ],
+  [
+   {
+    "text": "SYSTEM",
+    "s": 18.81,
+    "e": 19.292
+   },
+   {
+    "text": "MEIN",
+    "s": 19.292,
+    "e": 19.51
+   },
+   {
+    "text": "REH",
+    "s": 19.51,
+    "e": 19.676
+   },
+   {
+    "text": "KAR",
+    "s": 19.676,
+    "e": 19.856
+   }
+  ],
+  [
+   {
+    "text": "KAAM",
+    "s": 19.856,
+    "e": 20.17
+   },
+   {
+    "text": "KARNA",
+    "s": 20.17,
+    "e": 20.59
+   },
+   {
+    "text": "AUR",
+    "s": 20.59,
+    "e": 20.909
+   },
+   {
+    "text": "APNA",
+    "s": 20.909,
+    "e": 21.175
+   }
+  ],
+  [
+   {
+    "text": "KAAM",
+    "s": 21.175,
+    "e": 21.42
+   },
+   {
+    "text": "KARNA",
+    "s": 21.42,
+    "e": 21.802
+   },
+   {
+    "text": "DO",
+    "s": 21.802,
+    "e": 21.94
+   },
+   {
+    "text": "MUKHTALIF",
+    "s": 21.94,
+    "e": 22.65
+   }
+  ],
+  [
+   {
+    "text": "CHEEZEIN",
+    "s": 22.65,
+    "e": 23.178
+   },
+   {
+    "text": "HAIN.",
+    "s": 23.178,
+    "e": 23.43
+   }
+  ],
+  [
+   {
+    "text": "PEHLE",
+    "s": 23.5,
+    "e": 23.869
+   },
+   {
+    "text": "KE",
+    "s": 23.869,
+    "e": 23.985
+   },
+   {
+    "text": "ANDAR",
+    "s": 23.985,
+    "e": 24.337
+   },
+   {
+    "text": "RESOURCES",
+    "s": 24.337,
+    "e": 25.2
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 25.2,
+    "e": 25.361
+   },
+   {
+    "text": "CHEEZEIN",
+    "s": 25.361,
+    "e": 25.78
+   },
+   {
+    "text": "MUHAIYA",
+    "s": 25.78,
+    "e": 26.354
+   },
+   {
+    "text": "KAR",
+    "s": 26.354,
+    "e": 26.607
+   }
+  ],
+  [
+   {
+    "text": "DI",
+    "s": 26.607,
+    "e": 26.707
+   },
+   {
+    "text": "JAATI",
+    "s": 26.707,
+    "e": 27.043
+   },
+   {
+    "text": "HAIN,",
+    "s": 27.043,
+    "e": 27.257
+   }
+  ],
+  [
+   {
+    "text": "DOOSRE",
+    "s": 27.367,
+    "e": 27.856
+   },
+   {
+    "text": "MEIN",
+    "s": 27.856,
+    "e": 27.969
+   },
+   {
+    "text": "AAP",
+    "s": 27.969,
+    "e": 28.157
+   },
+   {
+    "text": "KO",
+    "s": 28.157,
+    "e": 28.265
+   }
+  ],
+  [
+   {
+    "text": "RESOURCEFUL",
+    "s": 28.265,
+    "e": 28.997
+   },
+   {
+    "text": "HONA",
+    "s": 28.997,
+    "e": 29.274
+   },
+   {
+    "text": "PARTA",
+    "s": 29.274,
+    "e": 29.708
+   },
+   {
+    "text": "HAI.",
+    "s": 29.708,
+    "e": 30.037
+   }
+  ],
+  [
+   {
+    "text": "PAKISTAN,",
+    "s": 30.067,
+    "e": 30.645
+   }
+  ],
+  [
+   {
+    "text": "DUBAI,",
+    "s": 30.645,
+    "e": 31.131
+   }
+  ],
+  [
+   {
+    "text": "SAUDI",
+    "s": 31.131,
+    "e": 31.526
+   },
+   {
+    "text": "ARABIA",
+    "s": 31.526,
+    "e": 32.043
+   },
+   {
+    "text": "AUR",
+    "s": 32.043,
+    "e": 32.232
+   },
+   {
+    "text": "MUKHTALIF",
+    "s": 32.232,
+    "e": 32.881
+   }
+  ],
+  [
+   {
+    "text": "MIDDLE",
+    "s": 32.881,
+    "e": 33.229
+   },
+   {
+    "text": "EAST",
+    "s": 33.229,
+    "e": 33.423
+   },
+   {
+    "text": "AUR",
+    "s": 33.423,
+    "e": 33.503
+   },
+   {
+    "text": "MUKHTALIF",
+    "s": 33.481,
+    "e": 33.901
+   }
+  ],
+  [
+   {
+    "text": "MULKON",
+    "s": 33.901,
+    "e": 34.247
+   },
+   {
+    "text": "MEIN",
+    "s": 34.247,
+    "e": 34.383
+   },
+   {
+    "text": "JO",
+    "s": 34.383,
+    "e": 34.956
+   },
+   {
+    "text": "HAMARE",
+    "s": 34.956,
+    "e": 35.392
+   }
+  ],
+  [
+   {
+    "text": "BEHEN",
+    "s": 35.392,
+    "e": 35.741
+   },
+   {
+    "text": "BHAI",
+    "s": 35.741,
+    "e": 35.938
+   },
+   {
+    "text": "HAIN,",
+    "s": 35.938,
+    "e": 36.183
+   }
+  ],
+  [
+   {
+    "text": "UN",
+    "s": 36.183,
+    "e": 36.531
+   },
+   {
+    "text": "KE",
+    "s": 36.531,
+    "e": 36.704
+   },
+   {
+    "text": "PAAS",
+    "s": 36.704,
+    "e": 36.995
+   },
+   {
+    "text": "SKILLS",
+    "s": 36.995,
+    "e": 37.514
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 37.514,
+    "e": 37.649
+   },
+   {
+    "text": "CAPABILITIES",
+    "s": 37.649,
+    "e": 38.336
+   },
+   {
+    "text": "AUR",
+    "s": 38.336,
+    "e": 38.51
+   },
+   {
+    "text": "KNOWLEDGE",
+    "s": 38.51,
+    "e": 38.973
+   }
+  ],
+  [
+   {
+    "text": "HAI,",
+    "s": 38.973,
+    "e": 39.223
+   }
+  ],
+  [
+   {
+    "text": "LEKIN",
+    "s": 39.223,
+    "e": 39.759
+   },
+   {
+    "text": "UN",
+    "s": 39.759,
+    "e": 39.883
+   },
+   {
+    "text": "KO",
+    "s": 39.883,
+    "e": 39.969
+   },
+   {
+    "text": "ENTREPRENEURSHIP",
+    "s": 39.969,
+    "e": 40.852
+   }
+  ],
+  [
+   {
+    "text": "MEIN",
+    "s": 40.852,
+    "e": 40.972
+   },
+   {
+    "text": "CONVERT",
+    "s": 40.972,
+    "e": 41.454
+   },
+   {
+    "text": "KARNA,",
+    "s": 41.454,
+    "e": 41.883
+   }
+  ],
+  [
+   {
+    "text": "IS",
+    "s": 41.883,
+    "e": 42.326
+   },
+   {
+    "text": "KI",
+    "s": 42.326,
+    "e": 42.513
+   },
+   {
+    "text": "TARBIYAT",
+    "s": 42.513,
+    "e": 43.104
+   },
+   {
+    "text": "HAMARI",
+    "s": 43.104,
+    "e": 43.449
+   }
+  ],
+  [
+   {
+    "text": "EDUCATION",
+    "s": 43.449,
+    "e": 43.892
+   },
+   {
+    "text": "MEIN",
+    "s": 43.892,
+    "e": 44.089
+   },
+   {
+    "text": "NAHI",
+    "s": 44.089,
+    "e": 44.381
+   },
+   {
+    "text": "HAI,",
+    "s": 44.381,
+    "e": 44.783
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 44.847,
+    "e": 45.059
+   },
+   {
+    "text": "IS",
+    "s": 45.059,
+    "e": 45.187
+   },
+   {
+    "text": "KI",
+    "s": 45.187,
+    "e": 45.436
+   },
+   {
+    "text": "EDUCATION",
+    "s": 45.436,
+    "e": 46.556
+   }
+  ],
+  [
+   {
+    "text": "KO",
+    "s": 46.556,
+    "e": 46.811
+   },
+   {
+    "text": "HAMEIN",
+    "s": 46.811,
+    "e": 47.179
+   },
+   {
+    "text": "NAHI",
+    "s": 47.179,
+    "e": 47.371
+   },
+   {
+    "text": "SIKHAYA",
+    "s": 47.371,
+    "e": 47.857
+   }
+  ],
+  [
+   {
+    "text": "GAYA.",
+    "s": 47.857,
+    "e": 48.227
+   }
+  ],
+  [
+   {
+    "text": "MAIN",
+    "s": 48.267,
+    "e": 48.691
+   },
+   {
+    "text": "HOON",
+    "s": 48.691,
+    "e": 48.864
+   },
+   {
+    "text": "DR.",
+    "s": 48.864,
+    "e": 49.008
+   }
+  ],
+  [
+   {
+    "text": "SHAHID",
+    "s": 49.008,
+    "e": 49.335
+   },
+   {
+    "text": "QURESHI,",
+    "s": 49.335,
+    "e": 49.88
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 49.88,
+    "e": 50.167
+   },
+   {
+    "text": "GLOBAL",
+    "s": 50.167,
+    "e": 50.49
+   },
+   {
+    "text": "CERTIFICATE",
+    "s": 50.49,
+    "e": 51.085
+   },
+   {
+    "text": "IN",
+    "s": 51.085,
+    "e": 51.191
+   }
+  ],
+  [
+   {
+    "text": "ENTREPRENEURSHIP",
+    "s": 51.191,
+    "e": 52.028
+   },
+   {
+    "text": "PROGRAM",
+    "s": 52.028,
+    "e": 52.33
+   },
+   {
+    "text": "MEIN",
+    "s": 52.33,
+    "e": 52.46
+   },
+   {
+    "text": "HUM",
+    "s": 52.46,
+    "e": 52.666
+   }
+  ],
+  [
+   {
+    "text": "AAP",
+    "s": 52.666,
+    "e": 52.82
+   },
+   {
+    "text": "KO",
+    "s": 52.82,
+    "e": 52.929
+   },
+   {
+    "text": "YEH",
+    "s": 52.929,
+    "e": 53.074
+   },
+   {
+    "text": "SIKHAYENGE",
+    "s": 53.074,
+    "e": 53.66
+   }
+  ],
+  [
+   {
+    "text": "KE",
+    "s": 53.66,
+    "e": 53.982
+   },
+   {
+    "text": "AAP",
+    "s": 53.982,
+    "e": 54.208
+   },
+   {
+    "text": "KI",
+    "s": 54.208,
+    "e": 54.332
+   },
+   {
+    "text": "SKILL,",
+    "s": 54.332,
+    "e": 54.896
+   }
+  ],
+  [
+   {
+    "text": "COMPETENCY",
+    "s": 54.896,
+    "e": 55.504
+   },
+   {
+    "text": "AUR",
+    "s": 55.504,
+    "e": 55.671
+   },
+   {
+    "text": "EXPERIENCE",
+    "s": 55.671,
+    "e": 56.319
+   },
+   {
+    "text": "KO",
+    "s": 56.319,
+    "e": 56.48
+   }
+  ],
+  [
+   {
+    "text": "BAGHAIR",
+    "s": 56.48,
+    "e": 57.482
+   },
+   {
+    "text": "JOB",
+    "s": 57.482,
+    "e": 57.708
+   },
+   {
+    "text": "CHHODE",
+    "s": 57.708,
+    "e": 58.061
+   },
+   {
+    "text": "HUE",
+    "s": 58.061,
+    "e": 58.2
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 58.2,
+    "e": 58.302
+   },
+   {
+    "text": "BAGHAIR",
+    "s": 58.302,
+    "e": 58.794
+   },
+   {
+    "text": "BARA",
+    "s": 58.794,
+    "e": 59.087
+   },
+   {
+    "text": "RISK",
+    "s": 59.087,
+    "e": 59.37
+   }
+  ],
+  [
+   {
+    "text": "LIYE",
+    "s": 59.37,
+    "e": 59.583
+   },
+   {
+    "text": "HUE",
+    "s": 59.583,
+    "e": 59.727
+   },
+   {
+    "text": "KAISE",
+    "s": 59.727,
+    "e": 60.255
+   },
+   {
+    "text": "AISE",
+    "s": 60.255,
+    "e": 60.47
+   }
+  ],
+  [
+   {
+    "text": "KAAM",
+    "s": 60.47,
+    "e": 60.726
+   },
+   {
+    "text": "KIYE",
+    "s": 60.726,
+    "e": 61.05
+   },
+   {
+    "text": "JAYEIN",
+    "s": 61.05,
+    "e": 61.347
+   },
+   {
+    "text": "KE",
+    "s": 61.347,
+    "e": 61.708
+   }
+  ],
+  [
+   {
+    "text": "HUM",
+    "s": 61.708,
+    "e": 62.109
+   },
+   {
+    "text": "DOOSRI",
+    "s": 62.109,
+    "e": 62.787
+   },
+   {
+    "text": "OPPORTUNITIES",
+    "s": 62.787,
+    "e": 63.269
+   },
+   {
+    "text": "KO",
+    "s": 63.269,
+    "e": 63.379
+   }
+  ],
+  [
+   {
+    "text": "DEVELOP",
+    "s": 63.379,
+    "e": 63.783
+   },
+   {
+    "text": "KAR",
+    "s": 63.783,
+    "e": 63.886
+   },
+   {
+    "text": "SAKEIN.",
+    "s": 63.886,
+    "e": 64.567
+   }
+  ],
+  [
+   {
+    "text": "AAP",
+    "s": 64.834,
+    "e": 65.12
+   },
+   {
+    "text": "KO",
+    "s": 65.12,
+    "e": 65.231
+   },
+   {
+    "text": "APNI",
+    "s": 65.231,
+    "e": 65.452
+   },
+   {
+    "text": "NAUKRI",
+    "s": 65.452,
+    "e": 65.792
+   }
+  ],
+  [
+   {
+    "text": "FAURAN",
+    "s": 65.792,
+    "e": 66.144
+   },
+   {
+    "text": "CHHODNE",
+    "s": 66.144,
+    "e": 66.465
+   },
+   {
+    "text": "KI",
+    "s": 66.465,
+    "e": 66.55
+   },
+   {
+    "text": "ZAROORAT",
+    "s": 66.55,
+    "e": 66.976
+   }
+  ],
+  [
+   {
+    "text": "NAHI.",
+    "s": 66.976,
+    "e": 67.134
+   }
+  ],
+  [
+   {
+    "text": "INHI",
+    "s": 67.134,
+    "e": 67.648
+   },
+   {
+    "text": "MOJOODA",
+    "s": 67.648,
+    "e": 68.168
+   },
+   {
+    "text": "HALAAT",
+    "s": 68.168,
+    "e": 68.598
+   },
+   {
+    "text": "MEIN",
+    "s": 68.598,
+    "e": 68.794
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 68.794,
+    "e": 69.259
+   },
+   {
+    "text": "THODE",
+    "s": 69.259,
+    "e": 69.655
+   },
+   {
+    "text": "SE",
+    "s": 69.655,
+    "e": 69.759
+   },
+   {
+    "text": "TIME",
+    "s": 69.759,
+    "e": 69.953
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 69.953,
+    "e": 70.189
+   },
+   {
+    "text": "RESOURCES",
+    "s": 70.189,
+    "e": 70.562
+   },
+   {
+    "text": "KE",
+    "s": 70.562,
+    "e": 70.778
+   },
+   {
+    "text": "SAATH",
+    "s": 70.778,
+    "e": 71.554
+   }
+  ],
+  [
+   {
+    "text": "AAP",
+    "s": 71.554,
+    "e": 71.794
+   },
+   {
+    "text": "DIFFERENT",
+    "s": 71.794,
+    "e": 72.079
+   },
+   {
+    "text": "PERSPECTIVE",
+    "s": 72.079,
+    "e": 72.507
+   },
+   {
+    "text": "SE",
+    "s": 72.507,
+    "e": 72.587
+   }
+  ],
+  [
+   {
+    "text": "NAYE",
+    "s": 72.586,
+    "e": 72.968
+   },
+   {
+    "text": "IMKANAT",
+    "s": 72.968,
+    "e": 73.51
+   },
+   {
+    "text": "TALAASH",
+    "s": 73.51,
+    "e": 74.053
+   },
+   {
+    "text": "KAR",
+    "s": 74.053,
+    "e": 74.303
+   }
+  ],
+  [
+   {
+    "text": "SAKTE",
+    "s": 74.303,
+    "e": 74.68
+   },
+   {
+    "text": "HAIN.",
+    "s": 74.68,
+    "e": 75.067
+   }
+  ],
+  [
+   {
+    "text": "APNE",
+    "s": 75.067,
+    "e": 75.353
+   },
+   {
+    "text": "SAALON",
+    "s": 75.353,
+    "e": 75.754
+   },
+   {
+    "text": "KE",
+    "s": 75.754,
+    "e": 75.868
+   },
+   {
+    "text": "TAJURBAAT",
+    "s": 75.868,
+    "e": 76.537
+   }
+  ],
+  [
+   {
+    "text": "KO",
+    "s": 76.537,
+    "e": 76.653
+   },
+   {
+    "text": "APNI",
+    "s": 76.653,
+    "e": 76.919
+   },
+   {
+    "text": "EK",
+    "s": 76.919,
+    "e": 77.025
+   },
+   {
+    "text": "SALARY",
+    "s": 77.025,
+    "e": 77.359
+   }
+  ],
+  [
+   {
+    "text": "TAK",
+    "s": 77.359,
+    "e": 77.585
+   },
+   {
+    "text": "MEHDOOD",
+    "s": 77.585,
+    "e": 78.065
+   },
+   {
+    "text": "NA",
+    "s": 78.065,
+    "e": 78.193
+   },
+   {
+    "text": "RAKHEIN,",
+    "s": 78.193,
+    "e": 78.693
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 78.693,
+    "e": 79.302
+   },
+   {
+    "text": "NAYE",
+    "s": 79.302,
+    "e": 79.931
+   },
+   {
+    "text": "IMKANAT",
+    "s": 79.931,
+    "e": 80.447
+   },
+   {
+    "text": "KO",
+    "s": 80.447,
+    "e": 80.584
+   }
+  ],
+  [
+   {
+    "text": "TALAASH",
+    "s": 80.584,
+    "e": 81.048
+   },
+   {
+    "text": "KARNE",
+    "s": 81.048,
+    "e": 81.397
+   },
+   {
+    "text": "KE",
+    "s": 81.397,
+    "e": 81.495
+   },
+   {
+    "text": "LIYE",
+    "s": 81.495,
+    "e": 81.9
+   }
+  ],
+  [
+   {
+    "text": "JOIN",
+    "s": 81.907,
+    "e": 82.207
+   },
+   {
+    "text": "GLOBAL",
+    "s": 82.207,
+    "e": 82.597
+   },
+   {
+    "text": "CERTIFICATE",
+    "s": 82.597,
+    "e": 83.158
+   },
+   {
+    "text": "IN",
+    "s": 83.158,
+    "e": 83.254
+   }
+  ],
+  [
+   {
+    "text": "ENTREPRENEURSHIP.",
+    "s": 83.254,
+    "e": 84.207
+   }
+  ]
+ ],
+ "captionsOff": [
+  [
+   78.643,
+   88.357
+  ]
+ ],
+ "sections": [
+  {
+   "start": 0.0,
+   "end": 16.917,
+   "pat": "hook"
+  },
+  {
+   "start": 12.38,
+   "end": 16.917,
+   "pat": "groove"
+  },
+  {
+   "start": 16.917,
+   "end": 17.95,
+   "pat": "drop",
+   "claps": true
+  },
+  {
+   "start": 17.95,
+   "end": 23.45,
+   "pat": "drop2"
+  },
+  {
+   "start": 23.45,
+   "end": 30.017,
+   "pat": "groove"
+  },
+  {
+   "start": 30.017,
+   "end": 39.173,
+   "pat": "drop"
+  },
+  {
+   "start": 39.173,
+   "end": 50.19,
+   "pat": "drop2"
+  },
+  {
+   "start": 50.19,
+   "end": 57.23,
+   "pat": "groove"
+  },
+  {
+   "start": 57.23,
+   "end": 67.084,
+   "pat": "drop2"
+  },
+  {
+   "start": 67.084,
+   "end": 78.643,
+   "pat": "drop"
+  },
+  {
+   "start": 78.643,
+   "end": 84.357,
+   "pat": "groove"
+  },
+  {
+   "start": 84.357,
+   "end": 88.357,
+   "pat": "out"
+  }
+ ],
+ "drops": [
+  16.917,
+  16.917,
+  50.19,
+  84.357
+ ]
+}

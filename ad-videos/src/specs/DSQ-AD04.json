@@ -1,0 +1,1429 @@
+{
+ "fps": 30,
+ "duration": 61.317,
+ "voEnd": 57.317,
+ "origin": "540px 860px",
+ "aroll": [
+  {
+   "start": 0,
+   "zoom": 1.04
+  },
+  {
+   "start": 3.9,
+   "zoom": 1.28
+  },
+  {
+   "start": 11.0667,
+   "zoom": 1.14
+  },
+  {
+   "start": 12.3,
+   "zoom": 1.36
+  },
+  {
+   "start": 15.1667,
+   "zoom": 1.04
+  },
+  {
+   "start": 19.5335,
+   "zoom": 1.28
+  },
+  {
+   "start": 27.4002,
+   "zoom": 1.14
+  },
+  {
+   "start": 31.0002,
+   "zoom": 1.36
+  },
+  {
+   "start": 36.1002,
+   "zoom": 1.04
+  },
+  {
+   "start": 37.9002,
+   "zoom": 1.28
+  },
+  {
+   "start": 40.3002,
+   "zoom": 1.14
+  },
+  {
+   "start": 46.5002,
+   "zoom": 1.36
+  },
+  {
+   "start": 50.5335,
+   "zoom": 1.04
+  },
+  {
+   "start": 52.1002,
+   "zoom": 1.28
+  }
+ ],
+ "broll": [
+  {
+   "src": "pres",
+   "start": 3.85,
+   "end": 7.123,
+   "tr": "wipe"
+  },
+  {
+   "src": "group",
+   "start": 7.883,
+   "end": 11.017,
+   "tr": "whip"
+  },
+  {
+   "src": "class1",
+   "start": 12.417,
+   "end": 15.117,
+   "tr": "wipe"
+  },
+  {
+   "src": "discuss",
+   "start": 19.484,
+   "end": 24.72,
+   "tr": "punch"
+  },
+  {
+   "src": "stage",
+   "start": 32.547,
+   "end": 36.05,
+   "tr": "zoom"
+  },
+  {
+   "src": "qa",
+   "start": 36.05,
+   "end": 40.25,
+   "tr": "whip"
+  }
+ ],
+ "tint": [
+  {
+   "start": 32.547,
+   "end": 36.05,
+   "amount": 0.72
+  }
+ ],
+ "text": [
+  {
+   "type": "slam",
+   "text": "CORPORATE",
+   "at": 0.053,
+   "end": 1.273,
+   "sub": "BUSINESS",
+   "size": 240,
+   "y": 330,
+   "flash": false
+  },
+  {
+   "type": "slam",
+   "text": "SMALL BUSINESS",
+   "at": 1.313,
+   "end": 2.573,
+   "sub": null,
+   "size": 200,
+   "y": 330,
+   "flash": false
+  },
+  {
+   "type": "slam",
+   "text": "EK JAISAY NAHI.",
+   "at": 2.613,
+   "end": 3.86,
+   "sub": "DONO",
+   "size": 200,
+   "y": 330,
+   "flash": true
+  },
+  {
+   "type": "headline",
+   "perWord": false,
+   "words": [
+    {
+     "text": "BUSINESS",
+     "at": 4.193
+    },
+    {
+     "text": "STRATEGIES",
+     "at": 4.493
+    }
+   ],
+   "hl": "STRATEGIES",
+   "end": 7.133,
+   "y": 300,
+   "size": 150,
+   "eyebrow": "CORPORATE WORLD KI"
+  },
+  {
+   "type": "strike",
+   "words": [
+    {
+     "text": "SMEs",
+     "at": 8.513
+    },
+    {
+     "text": "KE LIYE?",
+     "at": 9.993
+    }
+   ],
+   "strikeAt": 10.433,
+   "stamp": "NAHI.",
+   "end": 11.027000000000001,
+   "y": 320,
+   "size": 140
+  },
+  {
+   "type": "slam",
+   "text": "AAKHIR KYUN?",
+   "at": 11.067,
+   "end": 12.260000000000002,
+   "sub": null,
+   "size": 240,
+   "y": 330,
+   "flash": false
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "UNIVERSITIES",
+     "at": 12.467
+    },
+    {
+     "text": "EK HI CHEEZ",
+     "at": 13.387
+    },
+    {
+     "text": "PARHA RAHI",
+     "at": 14.227
+    }
+   ],
+   "hl": "EK HI CHEEZ",
+   "end": 15.127,
+   "y": 300,
+   "size": 140,
+   "eyebrow": null
+  },
+  {
+   "type": "checklist",
+   "eyebrow": "CORPORATIONS MEIN",
+   "eyebrow2": "CORPORATIONS MEIN",
+   "swapAt": 9999,
+   "strikeAt": 9999,
+   "items": [
+    {
+     "text": "RESOURCES",
+     "at": 16.057
+    },
+    {
+     "text": "TEAMS",
+     "at": 17.037
+    },
+    {
+     "text": "FUNDING",
+     "at": 17.837
+    },
+    {
+     "text": "VISION",
+     "at": 18.537
+    }
+   ],
+   "start": 15.116999999999999,
+   "end": 19.494
+  },
+  {
+   "type": "checklist",
+   "eyebrow": "STARTUPS KO KHUD BANANA HAI",
+   "eyebrow2": "STARTUPS KO KHUD BANANA HAI",
+   "swapAt": 9999,
+   "strikeAt": 9999,
+   "items": [
+    {
+     "text": "FUNDING",
+     "at": 22.21
+    },
+    {
+     "text": "TEAM",
+     "at": 23.57
+    },
+    {
+     "text": "IDEA",
+     "at": 24.43
+    }
+   ],
+   "start": 19.483999999999998,
+   "end": 27.36
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "THODE",
+     "at": 27.99
+    },
+    {
+     "text": "RESOURCES",
+     "at": 28.31
+    },
+    {
+     "text": "NAYI DUNIYA",
+     "at": 29.35
+    }
+   ],
+   "hl": "NAYI DUNIYA",
+   "end": 30.96,
+   "y": 300,
+   "size": 140,
+   "eyebrow": "BOHAT"
+  },
+  {
+   "type": "headline",
+   "perWord": false,
+   "words": [
+    {
+     "text": "DR. SHAHID",
+     "at": 31.0
+    },
+    {
+     "text": "QURESHI",
+     "at": 31.797
+    }
+   ],
+   "hl": "QURESHI",
+   "end": 32.217,
+   "y": 300,
+   "size": 156,
+   "eyebrow": null
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "GLOBAL",
+     "at": 32.597
+    },
+    {
+     "text": "CERTIFICATE IN",
+     "at": 32.857
+    },
+    {
+     "text": "ENTREPRENEURSHIP",
+     "at": 33.677
+    }
+   ],
+   "hl": "ENTREPRENEURSHIP",
+   "end": 36.06,
+   "y": 470,
+   "size": 170,
+   "eyebrow": "GCE \u00b7 BATCH 10"
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "THODE RESOURCES",
+     "at": 36.504
+    },
+    {
+     "text": "APNE IDEAS",
+     "at": 38.337
+    },
+    {
+     "text": "DEVELOP",
+     "at": 39.497
+    }
+   ],
+   "hl": "DEVELOP",
+   "end": 40.26,
+   "y": 300,
+   "size": 130,
+   "eyebrow": "KAISE"
+  },
+  {
+   "type": "checklist",
+   "eyebrow": "IS PROGRAM MEIN",
+   "eyebrow2": "IS PROGRAM MEIN",
+   "swapAt": 9999,
+   "strikeAt": 9999,
+   "items": [
+    {
+     "text": "MARKETING",
+     "at": 40.944
+    },
+    {
+     "text": "IDEATION",
+     "at": 42.004
+    },
+    {
+     "text": "FINANCE",
+     "at": 43.144
+    },
+    {
+     "text": "OPERATIONS",
+     "at": 44.444
+    },
+    {
+     "text": "MANAGEMENT",
+     "at": 44.904
+    }
+   ],
+   "start": 40.25,
+   "end": 46.46
+  }
+ ],
+ "funnel": {
+  "start": 46.45,
+  "end": 57.337,
+  "video": "siteflow",
+  "eyebrow": "\u2014 GCE BATCH 10 \u2014",
+  "steps": [
+   {
+    "text": "BUSINESS SHURU YA GROW?",
+    "at": 46.45
+   },
+   {
+    "text": "GCE BATCH 10 MEIN SHAMIL HON",
+    "at": 50.072
+   },
+   {
+    "text": "NEECHE BUTTON CLICK KIJIYE",
+    "at": 53.695
+   }
+  ],
+  "taps": [
+   {
+    "at": 49.8,
+    "x": 0.5,
+    "y": 0.838
+   }
+  ]
+ },
+ "endcard": {
+  "start": 57.317,
+  "promise": [
+   [
+    "APNE",
+    false
+   ],
+   [
+    "IDEAS",
+    false
+   ],
+   [
+    "KO",
+    false
+   ],
+   [
+    "BUSINESS",
+    true
+   ],
+   [
+    "BANAYEIN.",
+    false
+   ]
+  ],
+  "cta": "APPLY NOW",
+  "url": "drshahidqureshi.vercel.app",
+  "details": "Starts 9 January 2027 \u00b7 Live Online"
+ },
+ "captions": [
+  [
+   {
+    "text": "CORPORATE",
+    "s": 0.053,
+    "e": 0.453
+   },
+   {
+    "text": "BUSINESSES",
+    "s": 0.453,
+    "e": 0.913
+   },
+   {
+    "text": "AUR",
+    "s": 0.913,
+    "e": 1.313
+   },
+   {
+    "text": "SMALL",
+    "s": 1.313,
+    "e": 1.573
+   }
+  ],
+  [
+   {
+    "text": "BUSINESSES",
+    "s": 1.573,
+    "e": 2.113
+   },
+   {
+    "text": "DONO",
+    "s": 2.113,
+    "e": 2.513
+   },
+   {
+    "text": "EK",
+    "s": 2.513,
+    "e": 2.666
+   },
+   {
+    "text": "JAISE",
+    "s": 2.666,
+    "e": 3.013
+   }
+  ],
+  [
+   {
+    "text": "NAHI",
+    "s": 3.013,
+    "e": 3.258
+   },
+   {
+    "text": "HOTE.",
+    "s": 3.258,
+    "e": 3.753
+   }
+  ],
+  [
+   {
+    "text": "JO",
+    "s": 3.9,
+    "e": 4.193
+   },
+   {
+    "text": "BUSINESS",
+    "s": 4.193,
+    "e": 4.493
+   },
+   {
+    "text": "STRATEGIES",
+    "s": 4.493,
+    "e": 4.953
+   },
+   {
+    "text": "CORPORATE",
+    "s": 4.953,
+    "e": 5.437
+   }
+  ],
+  [
+   {
+    "text": "WORLD",
+    "s": 5.437,
+    "e": 5.777
+   },
+   {
+    "text": "KE",
+    "s": 5.777,
+    "e": 5.924
+   },
+   {
+    "text": "LIYE",
+    "s": 5.924,
+    "e": 6.459
+   },
+   {
+    "text": "HOTI",
+    "s": 6.459,
+    "e": 6.874
+   }
+  ],
+  [
+   {
+    "text": "HAIN,",
+    "s": 6.874,
+    "e": 7.173
+   }
+  ],
+  [
+   {
+    "text": "WOH",
+    "s": 7.173,
+    "e": 7.568
+   },
+   {
+    "text": "STRATEGIES",
+    "s": 7.568,
+    "e": 7.98
+   },
+   {
+    "text": "SMALL",
+    "s": 7.98,
+    "e": 8.544
+   },
+   {
+    "text": "SMES",
+    "s": 8.544,
+    "e": 9.193
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 9.193,
+    "e": 9.34
+   },
+   {
+    "text": "SMALL",
+    "s": 9.34,
+    "e": 9.527
+   },
+   {
+    "text": "BUSINESSES",
+    "s": 9.527,
+    "e": 9.929
+   },
+   {
+    "text": "KE",
+    "s": 9.929,
+    "e": 10.046
+   }
+  ],
+  [
+   {
+    "text": "LIYE",
+    "s": 10.046,
+    "e": 10.383
+   },
+   {
+    "text": "NAHI",
+    "s": 10.383,
+    "e": 10.556
+   },
+   {
+    "text": "HOTI",
+    "s": 10.556,
+    "e": 10.829
+   },
+   {
+    "text": "HAIN.",
+    "s": 10.829,
+    "e": 11.067
+   }
+  ],
+  [
+   {
+    "text": "AAKHIR",
+    "s": 11.067,
+    "e": 11.507
+   },
+   {
+    "text": "KYA",
+    "s": 11.507,
+    "e": 11.714
+   },
+   {
+    "text": "WAJAH",
+    "s": 11.714,
+    "e": 12.039
+   },
+   {
+    "text": "HAI",
+    "s": 12.039,
+    "e": 12.253
+   }
+  ],
+  [
+   {
+    "text": "KE",
+    "s": 12.3,
+    "e": 12.444
+   },
+   {
+    "text": "UNIVERSITIES",
+    "s": 12.444,
+    "e": 12.819
+   },
+   {
+    "text": "MEIN",
+    "s": 12.819,
+    "e": 13.135
+   },
+   {
+    "text": "EK",
+    "s": 13.135,
+    "e": 13.427
+   }
+  ],
+  [
+   {
+    "text": "HI",
+    "s": 13.427,
+    "e": 13.76
+   },
+   {
+    "text": "CHEEZ",
+    "s": 13.76,
+    "e": 14.239
+   },
+   {
+    "text": "PARHAI",
+    "s": 14.239,
+    "e": 14.515
+   },
+   {
+    "text": "JA",
+    "s": 14.515,
+    "e": 14.636
+   }
+  ],
+  [
+   {
+    "text": "RAHI",
+    "s": 14.636,
+    "e": 14.929
+   },
+   {
+    "text": "HAI?",
+    "s": 14.929,
+    "e": 15.147
+   }
+  ],
+  [
+   {
+    "text": "CORPORATIONS",
+    "s": 15.167,
+    "e": 15.599
+   },
+   {
+    "text": "MEIN",
+    "s": 15.599,
+    "e": 16.072
+   },
+   {
+    "text": "RESOURCES",
+    "s": 16.072,
+    "e": 16.437
+   },
+   {
+    "text": "AUR",
+    "s": 16.437,
+    "e": 17.037
+   }
+  ],
+  [
+   {
+    "text": "TEAMS",
+    "s": 17.037,
+    "e": 17.437
+   },
+   {
+    "text": "AUR",
+    "s": 17.437,
+    "e": 17.837
+   },
+   {
+    "text": "FUNDING",
+    "s": 17.837,
+    "e": 18.137
+   },
+   {
+    "text": "AUR",
+    "s": 18.137,
+    "e": 18.49
+   }
+  ],
+  [
+   {
+    "text": "VISION",
+    "s": 18.49,
+    "e": 18.784
+   },
+   {
+    "text": "HOTA",
+    "s": 18.784,
+    "e": 19.096
+   },
+   {
+    "text": "HAI,",
+    "s": 19.096,
+    "e": 19.417
+   }
+  ],
+  [
+   {
+    "text": "LEKIN",
+    "s": 19.534,
+    "e": 19.944
+   },
+   {
+    "text": "SMALL",
+    "s": 19.944,
+    "e": 20.281
+   },
+   {
+    "text": "BUSINESSES",
+    "s": 20.281,
+    "e": 20.87
+   },
+   {
+    "text": "AUR",
+    "s": 20.87,
+    "e": 21.411
+   }
+  ],
+  [
+   {
+    "text": "STARTUPS",
+    "s": 21.411,
+    "e": 21.795
+   },
+   {
+    "text": "MEIN",
+    "s": 21.795,
+    "e": 22.21
+   },
+   {
+    "text": "FUNDING",
+    "s": 22.21,
+    "e": 23.09
+   },
+   {
+    "text": "AUR",
+    "s": 23.09,
+    "e": 23.57
+   }
+  ],
+  [
+   {
+    "text": "TEAM",
+    "s": 23.57,
+    "e": 23.91
+   },
+   {
+    "text": "AUR",
+    "s": 23.91,
+    "e": 24.365
+   },
+   {
+    "text": "IDEA,",
+    "s": 24.365,
+    "e": 24.77
+   }
+  ],
+  [
+   {
+    "text": "IN",
+    "s": 24.77,
+    "e": 25.314
+   },
+   {
+    "text": "SAB",
+    "s": 25.314,
+    "e": 25.778
+   },
+   {
+    "text": "CHEEZON",
+    "s": 25.778,
+    "e": 26.152
+   },
+   {
+    "text": "KO",
+    "s": 26.152,
+    "e": 26.25
+   }
+  ],
+  [
+   {
+    "text": "DEVELOP",
+    "s": 26.25,
+    "e": 26.464
+   },
+   {
+    "text": "KARNA",
+    "s": 26.464,
+    "e": 26.916
+   },
+   {
+    "text": "HOTA",
+    "s": 26.916,
+    "e": 27.179
+   },
+   {
+    "text": "HAI,",
+    "s": 27.179,
+    "e": 27.4
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 27.4,
+    "e": 27.609
+   },
+   {
+    "text": "BOHAT",
+    "s": 27.609,
+    "e": 28.071
+   },
+   {
+    "text": "THODE",
+    "s": 28.071,
+    "e": 28.35
+   },
+   {
+    "text": "RESOURCES",
+    "s": 28.35,
+    "e": 28.75
+   }
+  ],
+  [
+   {
+    "text": "KE",
+    "s": 28.75,
+    "e": 28.986
+   },
+   {
+    "text": "SAATH",
+    "s": 28.986,
+    "e": 29.342
+   },
+   {
+    "text": "EK",
+    "s": 29.342,
+    "e": 29.445
+   },
+   {
+    "text": "NAYI",
+    "s": 29.445,
+    "e": 29.621
+   }
+  ],
+  [
+   {
+    "text": "DUNIYA",
+    "s": 29.621,
+    "e": 29.97
+   },
+   {
+    "text": "BANANI",
+    "s": 29.97,
+    "e": 30.507
+   },
+   {
+    "text": "HOTI",
+    "s": 30.507,
+    "e": 30.787
+   },
+   {
+    "text": "HAI.",
+    "s": 30.787,
+    "e": 31.0
+   }
+  ],
+  [
+   {
+    "text": "DR.",
+    "s": 31.0,
+    "e": 31.271
+   }
+  ],
+  [
+   {
+    "text": "SHAHID",
+    "s": 31.271,
+    "e": 31.718
+   },
+   {
+    "text": "QURESHI",
+    "s": 31.718,
+    "e": 32.257
+   },
+   {
+    "text": "AUR",
+    "s": 32.257,
+    "e": 32.597
+   },
+   {
+    "text": "GLOBAL",
+    "s": 32.597,
+    "e": 32.857
+   }
+  ],
+  [
+   {
+    "text": "CERTIFICATE",
+    "s": 32.857,
+    "e": 33.177
+   },
+   {
+    "text": "IN",
+    "s": 33.177,
+    "e": 33.529
+   },
+   {
+    "text": "ENTREPRENEURSHIP",
+    "s": 33.529,
+    "e": 34.117
+   },
+   {
+    "text": "MEIN",
+    "s": 34.117,
+    "e": 34.568
+   }
+  ],
+  [
+   {
+    "text": "HUM",
+    "s": 34.568,
+    "e": 34.762
+   },
+   {
+    "text": "IS",
+    "s": 34.762,
+    "e": 34.874
+   },
+   {
+    "text": "KE",
+    "s": 34.874,
+    "e": 34.969
+   },
+   {
+    "text": "UPAR",
+    "s": 34.969,
+    "e": 35.105
+   }
+  ],
+  [
+   {
+    "text": "KAAM",
+    "s": 35.105,
+    "e": 35.363
+   },
+   {
+    "text": "KARENGE",
+    "s": 35.363,
+    "e": 35.937
+   },
+   {
+    "text": "KE",
+    "s": 36.1,
+    "e": 36.243
+   },
+   {
+    "text": "IN",
+    "s": 36.243,
+    "e": 36.441
+   }
+  ],
+  [
+   {
+    "text": "THODI",
+    "s": 36.441,
+    "e": 36.825
+   },
+   {
+    "text": "CHEEZON",
+    "s": 36.825,
+    "e": 37.238
+   },
+   {
+    "text": "KE",
+    "s": 37.238,
+    "e": 37.36
+   },
+   {
+    "text": "SAATH",
+    "s": 37.36,
+    "e": 37.9
+   }
+  ],
+  [
+   {
+    "text": "KAISE",
+    "s": 37.9,
+    "e": 38.443
+   },
+   {
+    "text": "APNE",
+    "s": 38.443,
+    "e": 39.017
+   },
+   {
+    "text": "IDEAS",
+    "s": 39.017,
+    "e": 39.277
+   },
+   {
+    "text": "KO",
+    "s": 39.277,
+    "e": 39.473
+   }
+  ],
+  [
+   {
+    "text": "DEVELOP",
+    "s": 39.473,
+    "e": 39.771
+   },
+   {
+    "text": "KIYA",
+    "s": 39.771,
+    "e": 40.09
+   },
+   {
+    "text": "JAYE.",
+    "s": 40.09,
+    "e": 40.3
+   }
+  ],
+  [
+   {
+    "text": "IS",
+    "s": 40.3,
+    "e": 40.517
+   },
+   {
+    "text": "KE",
+    "s": 40.517,
+    "e": 40.648
+   },
+   {
+    "text": "ANDAR",
+    "s": 40.648,
+    "e": 40.944
+   },
+   {
+    "text": "MARKETING",
+    "s": 40.944,
+    "e": 41.486
+   }
+  ],
+  [
+   {
+    "text": "SE",
+    "s": 41.486,
+    "e": 41.6
+   },
+   {
+    "text": "LE",
+    "s": 41.6,
+    "e": 41.807
+   },
+   {
+    "text": "KAR",
+    "s": 41.807,
+    "e": 42.004
+   },
+   {
+    "text": "IDEATION",
+    "s": 42.004,
+    "e": 42.744
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 42.744,
+    "e": 43.144
+   },
+   {
+    "text": "FINANCE",
+    "s": 43.144,
+    "e": 43.704
+   },
+   {
+    "text": "AND",
+    "s": 43.704,
+    "e": 44.444
+   },
+   {
+    "text": "OPERATIONS",
+    "s": 44.444,
+    "e": 44.904
+   }
+  ],
+  [
+   {
+    "text": "MANAGEMENT",
+    "s": 44.904,
+    "e": 45.484
+   },
+   {
+    "text": "KO",
+    "s": 45.484,
+    "e": 45.696
+   },
+   {
+    "text": "DISCUSS",
+    "s": 45.696,
+    "e": 45.945
+   },
+   {
+    "text": "KARENGE.",
+    "s": 45.945,
+    "e": 46.5
+   }
+  ],
+  [
+   {
+    "text": "AGAR",
+    "s": 46.5,
+    "e": 46.811
+   },
+   {
+    "text": "AAP",
+    "s": 46.811,
+    "e": 46.967
+   },
+   {
+    "text": "APNE",
+    "s": 46.967,
+    "e": 47.153
+   },
+   {
+    "text": "BUSINESS",
+    "s": 47.153,
+    "e": 47.581
+   }
+  ],
+  [
+   {
+    "text": "KO",
+    "s": 47.581,
+    "e": 47.667
+   },
+   {
+    "text": "SHURU",
+    "s": 47.667,
+    "e": 47.967
+   },
+   {
+    "text": "KARNA",
+    "s": 47.967,
+    "e": 48.187
+   },
+   {
+    "text": "CHAHTE",
+    "s": 48.187,
+    "e": 48.571
+   }
+  ],
+  [
+   {
+    "text": "HAIN",
+    "s": 48.571,
+    "e": 48.707
+   },
+   {
+    "text": "YA",
+    "s": 48.707,
+    "e": 48.865
+   },
+   {
+    "text": "IS",
+    "s": 48.865,
+    "e": 49.009
+   },
+   {
+    "text": "KO",
+    "s": 49.009,
+    "e": 49.124
+   }
+  ],
+  [
+   {
+    "text": "GROW",
+    "s": 49.124,
+    "e": 49.321
+   },
+   {
+    "text": "KARNA",
+    "s": 49.321,
+    "e": 49.659
+   },
+   {
+    "text": "CHAHTE",
+    "s": 49.659,
+    "e": 50.103
+   },
+   {
+    "text": "HAIN",
+    "s": 50.103,
+    "e": 50.327
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 50.327,
+    "e": 50.501
+   },
+   {
+    "text": "IS",
+    "s": 50.501,
+    "e": 50.772
+   },
+   {
+    "text": "KO",
+    "s": 50.772,
+    "e": 50.864
+   },
+   {
+    "text": "BARHANA",
+    "s": 50.864,
+    "e": 51.253
+   }
+  ],
+  [
+   {
+    "text": "CHAHTE",
+    "s": 51.253,
+    "e": 51.659
+   },
+   {
+    "text": "HAIN,",
+    "s": 51.659,
+    "e": 51.94
+   }
+  ],
+  [
+   {
+    "text": "TO",
+    "s": 51.94,
+    "e": 52.1
+   },
+   {
+    "text": "GCE",
+    "s": 52.214,
+    "e": 52.587
+   },
+   {
+    "text": "BATCH",
+    "s": 52.587,
+    "e": 52.951
+   },
+   {
+    "text": "10",
+    "s": 52.951,
+    "e": 53.133
+   }
+  ],
+  [
+   {
+    "text": "MEIN",
+    "s": 53.133,
+    "e": 53.474
+   },
+   {
+    "text": "SHAMIL",
+    "s": 53.474,
+    "e": 54.417
+   },
+   {
+    "text": "HO",
+    "s": 54.417,
+    "e": 54.522
+   },
+   {
+    "text": "JAIYE",
+    "s": 54.522,
+    "e": 54.734
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 54.734,
+    "e": 55.139
+   },
+   {
+    "text": "NEECHE",
+    "s": 55.139,
+    "e": 55.593
+   },
+   {
+    "text": "YEH",
+    "s": 55.593,
+    "e": 55.834
+   },
+   {
+    "text": "BUTTON",
+    "s": 55.834,
+    "e": 56.434
+   }
+  ],
+  [
+   {
+    "text": "KO",
+    "s": 56.434,
+    "e": 56.534
+   },
+   {
+    "text": "CLICK",
+    "s": 56.534,
+    "e": 56.894
+   },
+   {
+    "text": "KIJIYE.",
+    "s": 56.894,
+    "e": 57.167
+   }
+  ]
+ ],
+ "captionsOff": [
+  [
+   46.45,
+   61.317
+  ]
+ ],
+ "sections": [
+  {
+   "start": 0.0,
+   "end": 15.117,
+   "pat": "hook"
+  },
+  {
+   "start": 15.117,
+   "end": 19.484,
+   "pat": "groove"
+  },
+  {
+   "start": 19.484,
+   "end": 27.35,
+   "pat": "drop",
+   "claps": true
+  },
+  {
+   "start": 27.35,
+   "end": 30.95,
+   "pat": "drop2"
+  },
+  {
+   "start": 30.95,
+   "end": 36.05,
+   "pat": "groove"
+  },
+  {
+   "start": 36.05,
+   "end": 40.25,
+   "pat": "drop"
+  },
+  {
+   "start": 40.25,
+   "end": 46.45,
+   "pat": "drop2"
+  },
+  {
+   "start": 46.45,
+   "end": 57.317,
+   "pat": "groove"
+  },
+  {
+   "start": 57.317,
+   "end": 61.317,
+   "pat": "out"
+  }
+ ],
+ "drops": [
+  15.117,
+  19.484,
+  32.547,
+  57.317
+ ]
+}
