@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { GST_RATE, professionalBackgrounds, site, type PathwayId } from "@/content/site";
+import { GST_RATE, site, type PathwayId } from "@/content/site";
 import { reqMeta, sendCapi, sendToCrm, signOrder, str, validateContact } from "@/lib/server";
+import { validateApplicant } from "@/lib/applicant";
 
 /**
  * Funnel B "Pay Now" button: validates the buyer, creates the CRM lead (funnel: "B"),
@@ -21,9 +22,8 @@ export async function POST(req: Request) {
   const pathway = "discover" as PathwayId;
   const acceptTerms = body.acceptTerms === true;
   const marketingConsent = body.marketingConsent === true;
-  const background = str(body.background, 60);
+  const { background, extra } = validateApplicant(body, errors);
   const p = site.pathways.find((x) => x.id === pathway);
-  if (!professionalBackgrounds.includes(background)) errors.background = "Please select your background.";
 
   if (!p) errors.pathway = "Please choose a pathway.";
   else if (p.feePKR == null) errors.pathway = "This pathway's fee is not published yet. Please choose another or contact us on WhatsApp.";
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   const eventId = str(body.eventId, 60) || `order_${Date.now()}`;
   const meta = reqMeta(req);
   const id = `GCE10-B-${Date.now().toString(36).toUpperCase()}`;
-  const lead = { ...data, background, pathway: p.id, marketingConsent, attribution, extra: {} as Record<string, string> };
+  const lead = { ...data, background, pathway: p.id, marketingConsent, attribution, extra };
 
   await sendToCrm("enrollment.form_submitted", { funnel: "B", orderId: id, lead, stage: "Payment Pending", source: "pay_now_popup" });
   await sendToCrm("checkout.started", { funnel: "B", orderId: id, pathway: p.id, amount: total, currency: "PKR", method: "bank", email: data.email, whatsapp: data.whatsapp });

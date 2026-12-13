@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { countries, professionalBackgrounds, site, formatPKR, type PathwayId } from "@/content/site";
+import { batchOptions, countries, educationLevels, heardFrom, professionalBackgrounds, site, formatPKR, type PathwayId } from "@/content/site";
 import { getAttribution, hasConsent, newEventId, track } from "@/lib/tracking";
 import { Icon } from "./Icon";
 
@@ -101,29 +101,75 @@ export function LeadForm({
           {err("whatsapp")}
         </div>
       </div>
-      <div className={f("country")}>
-        <label htmlFor="country">Country of residence</label>
-        <select id="country" name="country" required defaultValue="">
-          <option value="" disabled>Select country</option>
-          {countries.map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
-        {err("country")}
-      </div>
+      {kind !== "apply" && kind !== "buy" && (
+        <div className={f("country")}>
+          <label htmlFor="country">Country of residence</label>
+          <select id="country" name="country" required defaultValue="">
+            <option value="" disabled>Select country</option>
+            {countries.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+          {err("country")}
+        </div>
+      )}
 
       {(kind === "apply" || kind === "buy") && (
         <>
           {kind === "apply" && defaultPathway && <input type="hidden" name="pathway" value={defaultPathway} />}
-          <div className={f("background")}>
-            <label htmlFor="background">Professional background</label>
-            <select id="background" name="background" required defaultValue="">
-              <option value="" disabled>Select your background</option>
-              {professionalBackgrounds.map((c) => (
+          <div className="row-2">
+            <div className={f("city")}>
+              <label htmlFor="city">City</label>
+              <input id="city" name="city" autoComplete="address-level2" required placeholder="e.g. Karachi, Dubai, Riyadh" />
+              {err("city")}
+            </div>
+            <div className={f("background")}>
+              <label htmlFor="background">What do you currently do?</label>
+              <select id="background" name="background" required defaultValue="">
+                <option value="" disabled>Select</option>
+                {professionalBackgrounds.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+              {err("background")}
+            </div>
+          </div>
+          <div className="row-2">
+            <div className={f("education")}>
+              <label htmlFor="education">Highest education</label>
+              <select id="education" name="education" required defaultValue="">
+                <option value="" disabled>Select</option>
+                {educationLevels.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+              {err("education")}
+            </div>
+            <div className={f("batch")}>
+              <label htmlFor="batch">Preferred learning batch</label>
+              <select id="batch" name="batch" required defaultValue="">
+                <option value="" disabled>Select</option>
+                {batchOptions.map((b) => (
+                  <option key={b.value} value={b.value}>{b.label}</option>
+                ))}
+              </select>
+              {err("batch")}
+            </div>
+          </div>
+          <div className={f("whyJoin")}>
+            <label htmlFor="whyJoin">Why do you want to join this course?</label>
+            <textarea id="whyJoin" name="whyJoin" rows={2} required maxLength={1000} placeholder="A line or two, in English or Urdu" />
+            {err("whyJoin")}
+          </div>
+          <div className={f("heardFrom")}>
+            <label htmlFor="heardFrom">How did you hear about Dr. Shahid Qureshi?</label>
+            <select id="heardFrom" name="heardFrom" required defaultValue="">
+              <option value="" disabled>Select</option>
+              {heardFrom.map((c) => (
                 <option key={c}>{c}</option>
               ))}
             </select>
-            {err("background")}
+            {err("heardFrom")}
           </div>
         </>
       )}

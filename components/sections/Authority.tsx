@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import { banners, caseStudies, clientLogos, endorsements, gceCreatives, mediaAppearances, studentVoices } from "@/content/endorsements";
-import { site } from "@/content/site";
+import { formatPKR, site } from "@/content/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { LogoMark } from "@/components/ui/Logo";
 import { ReviewMarquee, type ReviewItem } from "@/components/ui/ReviewMarquee";
@@ -188,9 +188,9 @@ export function CostVisual() {
       <div className="cv-vs"><span>VS</span></div>
       <Reveal delay={0.15} className="cv-col cv-gce">
         <span className="cv-tag">The GCE route</span>
-        <div className="cv-total"><BrandIcon name="sparkle" size={62} tone="gold" /><b>From PKR 70,000 for the Develop pathway</b></div>
+        <div className="cv-total"><BrandIcon name="sparkle" size={62} tone="gold" /><b>Start with Phase 1 (Discover): {site.pathways[0].feePKR != null ? `${formatPKR(site.pathways[0].feePKR)} + GST` : "fee on request"}</b></div>
         <ul>{gce.map(([i, t]) => <li key={t}><BrandIcon name={i as BrandIconName} size={44} tone="gold" />{t}</li>)}</ul>
-        <Button href="/enroll?pathway=develop" trackId="cost_visual_enroll">Apply for Batch 10</Button>
+        <Button href="/enroll?pathway=discover" trackId="cost_visual_enroll">Start Your GCE Journey</Button>
       </Reveal>
       <Reveal delay={0.25} className="cv-quote">
         <Image src={studentVoices[0].photo} alt={studentVoices[0].name} width={64} height={64} />

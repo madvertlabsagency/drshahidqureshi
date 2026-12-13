@@ -541,8 +541,8 @@ footer .disc{flex-basis:100%;font-size:.78rem;opacity:.7;margin-top:10px;line-he
 @media (max-width:560px){.card{padding:26px}}
 .field{display:grid;gap:8px;margin-bottom:18px}
 .field label{font-weight:700;font-size:.9rem}
-.field input,.field select{font:inherit;font-size:1rem;padding:15px 16px;border-radius:12px;border:1.5px solid rgba(17,25,20,.16);background:var(--ivory);transition:border-color .25s,box-shadow .25s,background .25s;width:100%}
-.field input:focus,.field select:focus{outline:0;border-color:var(--emerald-3);background:#fff;box-shadow:0 0 0 4px rgba(11,107,71,.12)}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;padding:15px 16px;border-radius:12px;border:1.5px solid rgba(17,25,20,.16);background:var(--ivory);transition:border-color .25s,box-shadow .25s,background .25s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--emerald-3);background:#fff;box-shadow:0 0 0 4px rgba(11,107,71,.12)}
 .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:560px){.row-2{grid-template-columns:1fr}}
 .opt-group{display:grid;gap:10px}
@@ -1038,3 +1038,4 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 .phase1-box span{display:block;font-size:.85rem;opacity:.75}
 .phase1-box strong{font-family:var(--font-head);font-size:1.15rem;color:var(--emerald)}
 .phase1-box small{font-size:.8rem;font-weight:500}
+.field textarea{resize:vertical;min-height:64px}

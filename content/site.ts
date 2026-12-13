@@ -240,15 +240,33 @@ export const site = {
   },
 };
 
+/** "What are you currently doing?" (field name stays `background` for the CRM). */
 export const professionalBackgrounds = [
-  "Corporate professional",
-  "Aspiring entrepreneur",
-  "Existing business owner",
-  "Family business successor",
-  "Freelancer / consultant",
-  "Student / recent graduate",
-  "Educator / trainer",
+  "Employed (job)",
+  "Self-employed / freelancer",
+  "Running my own business",
+  "Family business",
+  "Student",
+  "Looking for work / career break",
   "Other",
+];
+
+export const educationLevels = ["Matric / O-Levels", "Intermediate / A-Levels", "Bachelor's", "Master's", "MPhil / PhD", "Other"];
+
+export const heardFrom = [
+  "I already know Dr. Shahid Qureshi",
+  "Facebook / Instagram ad",
+  "YouTube / podcast",
+  "Friend or colleague",
+  "GCE alumni",
+  "Google search",
+  "Other",
+];
+
+export const batchOptions = [
+  { value: "morning", label: `Saturday morning · ${site.logistics.morning}` },
+  { value: "evening", label: `Saturday evening · ${site.logistics.evening}` },
+  { value: "either", label: "Either works" },
 ];
 
 export const countries = [
