@@ -102,7 +102,7 @@ fdur = VO_END - FUN
 spec["funnel"] = {"start": round(FUN, 3) if D.get("funnel") is not None else END + 1, "end": round(VO_END + 0.02, 3) if D.get("funnel") is not None else END + 2, "video": "siteflow", "eyebrow": "— GCE BATCH 10 —",
     "steps": [{"text": s, "at": round(FUN + k * fdur / len(steps), 3)} for k, s in enumerate(steps)],
     "taps": [{"at": round(FUN + 3.35, 3), "x": 0.5, "y": 0.838}]}
-spec["endcard"] = {"start": VO_END, "promise": D["promise"], "cta": D.get("cta", "APPLY NOW"), "url": "drshahidqureshi.vercel.app", "details": D.get("details", "Starts 9 January 2027 · Live Online")}
+spec["endcard"] = {"start": VO_END, "promise": D["promise"], "cta": D.get("cta", "APPLY NOW"), "url": "gce.drshahidqureshi.com", "details": D.get("details", "Starts 9 January 2027 · Live Online")}
 spec["captions"] = caps
 spec["captionsOff"] = [[round(FUN, 3), END]]
 

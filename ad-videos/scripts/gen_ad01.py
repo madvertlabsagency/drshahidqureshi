@@ -60,10 +60,10 @@ spec["text"] = text
 # Funnel walkthrough (phone with the real site)
 spec["funnel"] = {"start": 44.85, "end": VO_END + 0.02, "video": "siteflow", "eyebrow": "— GCE BATCH 10 —",
     "steps": [{"text": "TAFSEEL SE JANIYE", "at": 44.85}, {"text": "NEECHE DIYE GAYE LINK PAR", "at": t(153)}, {"text": "CLICK KIJIYE", "at": t(158)}],
-    "taps": [{"at": t(158) + 0.1, "x": 0.785, "y": 0.925}]}
+    "taps": [{"at": 44.85 + 3.35, "x": 0.5, "y": 0.838}]}
 
 spec["endcard"] = {"start": VO_END, "promise": [["BUSINESS", False], ["MANAGE", False], ["NAHI,", False], ["CREATE", True], ["KARNA", False], ["SEEKHEIN.", False]],
-    "cta": "APPLY NOW", "url": "drshahidqureshi.vercel.app", "details": "Starts 9 January 2027 · Live Online"}
+    "cta": "APPLY NOW", "url": "gce.drshahidqureshi.com", "details": "Starts 9 January 2027 · Live Online"}
 
 # Captions: chunks of <=4 words, break at punctuation / gaps
 MERGE = {26: "sakenge?", 119: "aapko"}  # ASR split these into two tokens
