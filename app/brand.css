@@ -1088,3 +1088,7 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 /* Long priority-price CTA labels (funnel B) wrap instead of widening the popup / hero on phones */
 @media (max-width: 640px){.btn-lg,.btn-wrap{white-space:normal;text-align:center;line-height:1.25}}
 .pop-enroll form .btn{white-space:normal;text-align:center;line-height:1.25}
+/* Order summary card on /pay: keep the dark emerald theme (.card set a white background over it) */
+.card.grad-emerald{background-color:var(--emerald-deep);border-color:rgba(255,191,0,.25)}
+.card.grad-emerald .sum-line:not(.total){color:var(--ivory)}
+.card.grad-emerald p,.card.grad-emerald .cta-note{color:rgba(246,241,231,.82)}
