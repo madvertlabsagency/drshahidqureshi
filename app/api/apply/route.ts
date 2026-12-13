@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { professionalBackgrounds } from "@/content/site";
 import { reqMeta, sendCapi, sendToCrm, str, validateContact } from "@/lib/server";
+import { validateApplicant } from "@/lib/applicant";
 
 /**
  * Apply Now popup: the funnel's main lead capture.
@@ -17,19 +17,18 @@ export async function POST(req: Request) {
   if (str(body.company)) return NextResponse.json({ ok: true, next: null }); // honeypot
 
   const { data, errors } = validateContact(body);
-  const background = str(body.background, 60);
+  const { background, extra } = validateApplicant(body, errors);
   const pathway = str(body.pathway, 20);
   const acceptTerms = body.acceptTerms === true;
-  if (!professionalBackgrounds.includes(background)) errors.background = "Please select your background.";
   if (!acceptTerms) errors.acceptTerms = "Please accept the enrollment terms and privacy policy.";
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
   const attribution = typeof body.attribution === "object" && body.attribution ? (body.attribution as Record<string, string>) : {};
   const eventId = str(body.eventId, 60) || `apply_${Date.now()}`;
   const meta = reqMeta(req);
-  const lead = { ...data, background, pathway: pathway || null, marketingConsent: body.marketingConsent === true, attribution, source: "apply_popup" };
+  const lead = { ...data, background, pathway: pathway || null, extra, marketingConsent: body.marketingConsent === true, attribution, source: "apply_popup" };
 
-  await sendToCrm("application.submitted", { lead, stage: "New Application" });
+  await sendToCrm("application.submitted", { funnel: "A", lead, stage: "New Application" });
   await sendCapi({ eventName: "CompleteRegistration", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
 
   return NextResponse.json({ ok: true, next: null });

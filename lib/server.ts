@@ -27,7 +27,7 @@ export function validateContact(body: Record<string, unknown>) {
   if (data.fullName.length < 2) errors.fullName = "Please enter your full name.";
   if (!EMAIL_RE.test(data.email)) errors.email = "Please enter a valid email address.";
   if (!PHONE_RE.test(data.whatsapp)) errors.whatsapp = "Please enter a valid WhatsApp number with country code.";
-  if (!data.country) errors.country = "Please select your country.";
+  if (body.country !== undefined && !data.country) errors.country = "Please select your country.";
   return { data, errors };
 }
 

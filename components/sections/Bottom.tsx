@@ -303,7 +303,7 @@ export function Bonuses() {
   );
 }
 
-/* 18, Pricing, pathways & risk reversal */
+/* 18, Pricing & pathways */
 export function Pricing() {
   const t = site.offerTerms;
   const wa = site.contact.whatsapp;
@@ -311,7 +311,6 @@ export function Pricing() {
     <section className="sec-white" id="pricing">
       <div className="container">
         <Reveal className="narrow center">
-          <span className="eyebrow">Price positioning</span>
           <h2>
             Exceptional Entrepreneurial Education <span className="emerald-text">Shouldn&apos;t Cost a Fortune.</span>
           </h2>
@@ -374,27 +373,6 @@ export function Pricing() {
           </div>
         </Reveal>
 
-        <Reveal className="narrow center">
-          <span className="eyebrow" style={{ marginTop: 90 }}>Risk reversal</span>
-          <h2>
-            Make an Informed Decision. <span className="emerald-text">Begin With Confidence.</span>
-          </h2>
-        </Reveal>
-        <div className="risk">
-          {(
-            [
-              ["eye", "Experience Before You Commit", <>Join the <Link href="/masterclass">free masterclass</Link> and see the teaching style first.</>],
-              ["doc", "Transparent Program Information", "Curriculum, duration, fees and terms, all clear before you pay."],
-              ["chat", "Personal Enrollment Guidance", "Talk to a real person before making your final decision."],
-            ] as [IconName, string, React.ReactNode][]
-          ).map(([ic, h, b], i) => (
-            <Reveal key={h} delay={0.1 * i} className="risk-item">
-              <div className="ico"><Icon name={ic} /></div>
-              <h3>{h}</h3>
-              <p>{b}</p>
-            </Reveal>
-          ))}
-        </div>
         {(t.firstSessionPromise || IS_DEV) && (
           <Reveal className="seal">
             <div className="seal-badge"><span><b>1st</b>SESSION<br />PROMISE</span></div>
