@@ -43,9 +43,10 @@ async function markPaid(form: FormData) {
   if (o && o.status !== "paid") {
     const amount = o.amount != null ? Number(o.amount) : undefined;
     await sendToCrm("payment.verified", { funnel: o.funnel || "A", orderId, amount, currency: o.currency || "PKR", method: o.method, email: o.email, whatsapp: o.whatsapp, source: "team", stage: "Paid / Enrolled" });
-    // Funnel B already sent Purchase (event_id purchase_<orderId>) when the receipt was uploaded:
+    // A receipt upload (funnel A or B, status "verifying") already sent Purchase (event_id purchase_<orderId>):
     // Meta only dedupes within 48h, so never send a second one for receipt orders.
-    if (!o.receipt_path && o.funnel !== "B")
+    const receiptSent = !!o.receipt_path || (o.method === "bank" && o.status === "verifying");
+    if (!receiptSent)
       await sendCapi({ eventName: "Purchase", eventId: `purchase_${orderId}`, email: o.email ?? undefined, phone: o.whatsapp ?? undefined, value: amount, currency: o.currency || "PKR", consent: true });
   }
   redirect(`/crm/${id}`);

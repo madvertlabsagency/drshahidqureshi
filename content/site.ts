@@ -16,6 +16,7 @@ export interface Pathway {
   tagline: string;
   /** Fee in PKR excluding tax. null = not yet approved. */
   feePKR: number | null;
+  feeUSD?: number;
   taxNote: string;
   featured?: boolean;
   features: (string | null)[];
@@ -83,7 +84,9 @@ export const site = {
   enrollment: {
     open: true,
     commencementDate: "Saturday, 9 January 2027" as string | null, // from the official Batch 10 banner
-    registrationDeadline: null as string | null, // ISO date, e.g. "2027-01-06"
+    registrationDeadline: "2026-12-30" as string | null, // ISO date, e.g. "2027-01-06"
+    /** Shown in the top bar, popup and pay page. */
+    admissionsClose: "30 December 2026" as string | null,
     seats: null as number | null,
   },
 
@@ -161,6 +164,8 @@ export const site = {
       tagline: "Build the entrepreneurial mindset and core frameworks.",
       feePKR: 40000,
       taxNote: "+ GST",
+      /** Shown to international buyers next to the PKR fee. */
+      feeUSD: 145,
       features: ["Live Saturday sessions with Dr. Shahid", "Entrepreneurial Mindset & Effectuation", "Bonuses 01 & 02", "GCE Certificate"],
     },
     {

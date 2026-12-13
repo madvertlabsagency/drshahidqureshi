@@ -1,5 +1,7 @@
 "use client";
 import Image from "next/image";
+import { priorityLabel } from "./CtaLabel";
+import { whatsappHref } from "./Button";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { LeadForm } from "./LeadForm";
@@ -82,21 +84,21 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
                   <span className="success-ring sm"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
                   <h3>Application Received</h3>
                   <p className="pop-sub">Thank you. Dr. Shahid&apos;s team will contact you on WhatsApp to confirm your seat in GCE Batch 10 and help you choose the right pathway.</p>
-                  <a href="#pricing" className="btn btn-emerald" onClick={() => setEnroll(null)}>See the pathways and fees</a>
+                  <a href={whatsappHref(site.contact.whatsapp, "Assalam o Alaikum, I just applied for GCE Batch 10. How do I pay?")} target="_blank" rel="noopener" className="btn btn-emerald">Ask us on WhatsApp</a>
                 </div>
               ) : variant === "B" ? (
                 <>
                   <span className="eyebrow">GCE Batch 10 · Phase 1</span>
                   <h3>Start Your GCE Journey</h3>
-                  <p className="pop-sub">Begin with Phase 1 (Discover){site.enrollment.commencementDate ? `, starting ${site.enrollment.commencementDate}` : ""}. Enter your details, pay by bank transfer and upload your receipt.</p>
-                  <LeadForm kind="buy" submitLabel="Pay Phase 1 Fee" />
+                  <p className="pop-sub">Begin with Phase 1 (Discover){site.enrollment.commencementDate ? `, starting ${site.enrollment.commencementDate}` : ""}. Enter your details and you go straight to the payment page.{site.enrollment.admissionsClose ? ` Admissions close ${site.enrollment.admissionsClose}.` : ""}</p>
+                  <LeadForm kind="buy" submitLabel={priorityLabel()} />
                 </>
               ) : (
                 <>
                   <span className="eyebrow">Apply now · Batch 10</span>
                   <h3>Reserve Your Place in GCE Batch 10</h3>
-                  <p className="pop-sub">Takes less than a minute. Our team confirms your seat on WhatsApp.</p>
-                  <LeadForm kind="apply" submitLabel="Submit My Application" defaultPathway={enroll === "any" ? undefined : enroll} onDone={() => setDone(true)} />
+                  <p className="pop-sub">Takes less than a minute. Next you go straight to the payment page for Phase 1 (Discover).{site.enrollment.admissionsClose ? ` Admissions close ${site.enrollment.admissionsClose}.` : ""}</p>
+                  <LeadForm kind="apply" submitLabel="Continue to Payment" defaultPathway={enroll === "any" ? undefined : enroll} onDone={() => setDone(true)} />
                 </>
               )}
             </div>
