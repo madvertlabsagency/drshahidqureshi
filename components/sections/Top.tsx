@@ -39,18 +39,23 @@ export function Hero() {
           <i>Batch 10</i> Global Certificate in Entrepreneurship
         </Reveal>
         <Reveal delay={0.1}>
-          <span className="hero-eyebrow">Think you need capital before you can start?</span>
+          <span className="hero-eyebrow">Business without money? Yes, it&apos;s possible.</span>
           <h1 id="hero-title">
-            Business Without Money?
+            Build a Real Business
             <br />
-            <span className="gold-text">Yes, It&apos;s Possible.</span>
+            <span className="gold-text">With What You Already Have.</span>
           </h1>
         </Reveal>
         <Reveal delay={0.2}>
           <p className="lead">
-            Discover the effectuation method that has helped {site.stats.participants.toLocaleString()}+ founders, professionals and business owners across {site.stats.countries} countries
-            start and grow with what they <em>already</em> have. Even if you have no capital, no business background, or no idea where to begin.
+            Business schools train employees. GCE builds entrepreneurs. This is real business coaching with Dr. Shahid Qureshi, based on the Entrepreneurship Plus model
+            that American professors flew to Pakistan to learn. {site.stats.trained.toLocaleString()}+ students from around the world have already trained with him.
           </p>
+          <ul className="hero-proof">
+            <li><b>{site.stats.trained.toLocaleString()}+</b> international students</li>
+            <li><b>US professors</b> flew in to study the model</li>
+            <li><b>Real coaching,</b> not a business school lecture</li>
+          </ul>
         </Reveal>
         <Reveal delay={0.3}>
           <Vsl

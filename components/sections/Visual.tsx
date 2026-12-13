@@ -78,6 +78,8 @@ export function TransformFlip() {
 /* Roadblock artwork                                                    */
 /* ------------------------------------------------------------------ */
 export function RoadblockArt() {
+  // One 7s story loop: you drive toward your goal → hit the "not yet" barrier → take the effectuation detour → "what if".
+  const route = "M200 372 L200 300 C 200 268, 348 292, 348 205 S 336 125, 318 108";
   return (
     <div className="road-art" aria-hidden="true">
       <div className="road">
@@ -92,8 +94,14 @@ export function RoadblockArt() {
         </div>
       </div>
       <BrandIcon name="question" size={80} tone="emerald" className="thinker" />
-      <svg className="detour" viewBox="0 0 400 160" preserveAspectRatio="none">
-        <path d="M20 140 C 120 140, 140 30, 250 40 S 370 60, 385 20" />
+      <svg className="route" viewBox="0 0 400 400">
+        <path className="route-line" d={route} />
+        <g className="traveler">
+          <circle r="16" className="traveler-glow" />
+          <circle r="11" className="traveler-dot" />
+          <text y="4" textAnchor="middle">YOU</text>
+          <animateMotion dur="7s" repeatCount="indefinite" path={route} keyPoints="0;0.22;0.22;1;1" keyTimes="0;0.25;0.45;0.88;1" calcMode="linear" />
+        </g>
       </svg>
       <div className="whatif">
         <BrandIcon name="bulb" size={46} tone="gold" />
@@ -101,6 +109,11 @@ export function RoadblockArt() {
           <b>What if…</b>you start with what you already have?
         </span>
       </div>
+      <ol className="road-steps">
+        <li>You want to start</li>
+        <li>&ldquo;Not yet&rdquo; stops you</li>
+        <li>Effectuation finds a way</li>
+      </ol>
     </div>
   );
 }
