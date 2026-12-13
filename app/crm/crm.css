@@ -54,3 +54,6 @@
 .crm-login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
 .crm-login form { display: grid; gap: 12px; width: 100%; max-width: 340px; }
 @media (max-width: 800px) { .crm-grid { grid-template-columns: 1fr; } .crm-card dl { grid-template-columns: 110px 1fr; } }
+.crm-why { background: #fffaeb; border-left: 3px solid #ffbf00; padding: 8px 12px; border-radius: 6px; margin-top: 14px; }
+.crm-why h3 { margin-top: 0; }
+.crm-why p { margin: 0; white-space: pre-wrap; }

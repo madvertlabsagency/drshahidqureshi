@@ -14,7 +14,13 @@ export async function GET(req: Request) {
   const sp = Object.fromEntries(new URL(req.url).searchParams);
   const rows = await listContacts(sp, 20000);
   const cols = ["id", "full_name", "email", "whatsapp", "country", "background", "pathway", "stage", "funnel", "source", "marketing_consent", "last_event", "last_event_at", "created_at", "attribution", "extra"];
-  const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c] instanceof Date ? r[c].toISOString() : r[c])).join(","))].join("\n");
+  // Form fields stored in `extra` (city, currently, education, whyJoin, batch, heardFrom…) get their own columns.
+  const extraKeys = [...new Set(rows.flatMap((r) => Object.keys(r.extra || {})))];
+  const head = [...cols.filter((c) => c !== "extra"), ...extraKeys];
+  const csv = [
+    head.join(","),
+    ...rows.map((r) => [...cols.filter((c) => c !== "extra").map((c) => cell(r[c] instanceof Date ? r[c].toISOString() : r[c])), ...extraKeys.map((k) => cell(r.extra?.[k]))].join(",")),
+  ].join("\n");
   return new Response("﻿" + csv, {
     headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="gce-leads-${new Date().toISOString().slice(0, 10)}.csv"` },
   });
