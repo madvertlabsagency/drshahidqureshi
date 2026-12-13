@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CtaLabel } from "@/components/ui/CtaLabel";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { Counter } from "@/components/ui/Counter";
@@ -12,14 +13,26 @@ import { HeroTrust, MediaWall } from "./Authority";
 import { RoadblockArt, TransformFlip } from "./Visual";
 import { photo } from "@/lib/assets";
 
-/* 01, Announcement bar */
+/* 01, Announcement bar: scrolling ticker */
 export function Announcement() {
   const d = site.enrollment;
+  const items = [
+    <><b>GCE BATCH 10</b> · Enrollment is open</>,
+    d.admissionsClose ? <>Admissions close <b>{d.admissionsClose}</b></> : null,
+    <><b>{site.stats.trained.toLocaleString()}+</b> international students</>,
+    <><b>US professors</b> flew in to study the model</>,
+    <><b>Real coaching,</b> not a business school lecture</>,
+    d.commencementDate ? <>Classes begin <b>{d.commencementDate}</b></> : null,
+  ].filter(Boolean);
+  const loop = [...items, ...items];
   return (
-    <div className="announce">
-      <b>GCE BATCH 10</b> · Enrollment is now open
-      {d.commencementDate ? <>, classes begin {d.commencementDate}</> : <>, the next chapter of entrepreneurial education</>}.
-      <a href="#pricing">Explore pathways →</a>
+    <div className="announce" role="region" aria-label="Announcements">
+      <span className="sr-only">GCE Batch 10 enrollment is open{d.admissionsClose ? `, admissions close ${d.admissionsClose}` : ""}.</span>
+      <div className="announce-track" aria-hidden="true">
+        {loop.map((it, k) => (
+          <span key={k} className="announce-item">{it}</span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -39,23 +52,19 @@ export function Hero() {
           <i>Batch 10</i> Global Certificate in Entrepreneurship
         </Reveal>
         <Reveal delay={0.1}>
-          <span className="hero-eyebrow">Business without money? Yes, it&apos;s possible.</span>
+          <span className="hero-eyebrow">Global Certificate in Entrepreneurship course</span>
           <h1 id="hero-title">
-            Build a Real Business
+            Everything You Need to Learn About Building a Business.
             <br />
-            <span className="gold-text">With What You Already Have.</span>
+            <span className="gold-text">Beyond What an MBA Teaches.</span>
           </h1>
+          <p className="hero-award">Through an internationally award-winning approach.</p>
         </Reveal>
         <Reveal delay={0.2}>
           <p className="lead">
-            Business schools train employees. GCE builds entrepreneurs. This is real business coaching with Dr. Shahid Qureshi, based on the Entrepreneurship Plus model
-            that American professors flew to Pakistan to learn. {site.stats.trained.toLocaleString()}+ students from around the world have already trained with him.
+            Gain advanced business knowledge, master real-world entrepreneurship and learn from experienced business leaders through Dr. Shahid Qureshi&apos;s internationally
+            recognised, award-winning educational approach, without the cost or commitment of a traditional MBA.
           </p>
-          <ul className="hero-proof">
-            <li><b>{site.stats.trained.toLocaleString()}+</b> international students</li>
-            <li><b>US professors</b> flew in to study the model</li>
-            <li><b>Real coaching,</b> not a business school lecture</li>
-          </ul>
         </Reveal>
         <Reveal delay={0.3}>
           <Vsl
@@ -74,7 +83,7 @@ export function Hero() {
           />
         </Reveal>
         <Reveal delay={0.4} className="cta-row center">
-          <Button href="/enroll" size="lg" trackId="hero_apply">Apply Now for GCE Batch 10</Button>
+          <Button href="/enroll" size="lg" trackId="hero_apply"><CtaLabel>Apply Now for GCE Batch 10</CtaLabel></Button>
           <Button href="#about" variant="ghost" trackId="hero_secondary">See Why This Works</Button>
         </Reveal>
         <div className="tagline">

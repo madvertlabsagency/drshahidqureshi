@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CtaLabel } from "@/components/ui/CtaLabel";
 import Link from "next/link";
 import { formatPKR, site } from "@/content/site";
 import { Button, whatsappHref } from "@/components/ui/Button";
@@ -467,7 +468,7 @@ export function FinalClose() {
         </div>
         <p style={{ maxWidth: 640, margin: "0 auto 36px" }}>You don&apos;t have to know everything before you begin. You just have to be willing to think differently. If you&apos;ve read this far, you already are.</p>
         <div className="cta-row center">
-          <Button href="/enroll" size="lg" trackId="final_begin">Begin Your GCE Journey</Button>
+          <Button href="/enroll" size="lg" trackId="final_begin"><CtaLabel>Begin Your GCE Journey</CtaLabel></Button>
           <Button href="/masterclass" variant="ghost" trackId="final_masterclass">Not Ready? Join the Free Masterclass</Button>
         </div>
         <p className="cta-note">Global Certificate in Entrepreneurship, Batch 10 · Live Online</p>

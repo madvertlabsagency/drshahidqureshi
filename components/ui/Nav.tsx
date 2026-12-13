@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { CtaLabel } from "./CtaLabel";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
 
@@ -33,7 +34,7 @@ export function Nav({ minimal = false }: { minimal?: boolean }) {
               ))}
             </ul>
             <a href="/enroll" className="btn btn-primary" data-cta="header_get_enrolled">
-              Apply Now <Icon name="arrow" />
+              <CtaLabel short>Apply Now</CtaLabel> <Icon name="arrow" />
             </a>
           </>
         )}
@@ -67,7 +68,7 @@ export function StickyCta() {
         <small>Starts Saturday, 9 January 2027</small>
       </div>
       <a href="/enroll" className="btn btn-primary" data-cta="sticky_apply" tabIndex={show ? 0 : -1}>
-        Apply Now
+        <CtaLabel short>Apply Now</CtaLabel>
       </a>
     </div>
   );

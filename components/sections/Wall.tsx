@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { CtaLabel } from "@/components/ui/CtaLabel";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -94,7 +95,7 @@ export function Wall() {
           />
         </Reveal>
         <Reveal className="cta-row center">
-          <Button href="/enroll" size="lg" trackId="wall_apply">Apply Now for GCE Batch 10</Button>
+          <Button href="/enroll" size="lg" trackId="wall_apply"><CtaLabel>Apply Now for GCE Batch 10</CtaLabel></Button>
         </Reveal>
       </div>
 

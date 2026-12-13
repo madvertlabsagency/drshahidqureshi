@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
-import { GST_RATE, site, type PathwayId } from "@/content/site";
-import { reqMeta, sendCapi, sendToCrm, signOrder, str, validateContact } from "@/lib/server";
+import { site, type PathwayId } from "@/content/site";
+import { reqMeta, sendCapi, sendToCrm, str, validateContact } from "@/lib/server";
+import { phase1Order } from "@/lib/orders";
 import { validateApplicant } from "@/lib/applicant";
 
 /**
  * Funnel B "Pay Now" button: validates the buyer, creates the CRM lead (funnel: "B"),
- * fires InitiateCheckout (browser + CAPI, same event_id) and sends them straight to
- * /b/pay (bank details + receipt upload). No application step.
+ * fires CompleteRegistration + InitiateCheckout (browser + CAPI, same event_ids) and
+ * sends them straight to /pay (bank details + receipt upload).
  */
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -30,17 +31,20 @@ export async function POST(req: Request) {
   if (!acceptTerms) errors.acceptTerms = "Please accept the enrollment terms and privacy policy.";
   if (Object.keys(errors).length || !p || p.feePKR == null) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
-  const total = Math.round(p.feePKR * (1 + GST_RATE));
   const attribution = typeof body.attribution === "object" && body.attribution ? (body.attribution as Record<string, string>) : {};
   const eventId = str(body.eventId, 60) || `order_${Date.now()}`;
   const meta = reqMeta(req);
-  const id = `GCE10-B-${Date.now().toString(36).toUpperCase()}`;
+  const order = phase1Order("B", data);
+  if (!order) return NextResponse.json({ ok: false, error: "Fee not published yet. Please contact us on WhatsApp." }, { status: 409 });
+  const { id, total } = order;
   const lead = { ...data, background, pathway: p.id, marketingConsent, attribution, extra };
 
   await sendToCrm("enrollment.form_submitted", { funnel: "B", orderId: id, lead, stage: "Payment Pending", source: "pay_now_popup" });
   await sendToCrm("checkout.started", { funnel: "B", orderId: id, pathway: p.id, amount: total, currency: "PKR", method: "bank", email: data.email, whatsapp: data.whatsapp });
-  await sendCapi({ eventName: "InitiateCheckout", eventId, email: data.email, phone: data.whatsapp, value: total, currency: "PKR", ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
+  // Same lead event as funnel A (browser fires registration_complete with this event_id).
+  await sendCapi({ eventName: "CompleteRegistration", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
+  // InitiateCheckout: browser fires begin_checkout on /pay with the same ic_<orderId> id.
+  await sendCapi({ eventName: "InitiateCheckout", eventId: `ic_${id}`, email: data.email, phone: data.whatsapp, value: total, currency: "PKR", ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
 
-  const order = signOrder({ id, funnel: "B", pathway: p.id, total, name: data.fullName, email: data.email, whatsapp: data.whatsapp, country: data.country, ts: Date.now() });
-  return NextResponse.json({ ok: true, value: total, next: `/b/pay?order=${encodeURIComponent(order)}` });
+  return NextResponse.json({ ok: true, value: total, next: order.next });
 }
