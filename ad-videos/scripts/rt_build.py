@@ -34,7 +34,7 @@ for i, piece in enumerate(D["pieces"]):
         sh = S.get("sharp", 0.6)
         vf = f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,unsharp=5:5:{sh},fps=30[v]"
     af = f"[0:a]aresample=48000,loudnorm=I=-18:TP=-2:LRA=11,aresample=48000,afade=t=in:d=0.012,afade=t=out:st={d - 0.02:.3f}:d=0.02[au]"
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{max(0, a - 2):.4f}", "-i", S["path"], "-ss", f"{a - max(0, a - 2):.4f}", "-t", f"{d:.4f}",
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a:.4f}", "-i", S["path"], "-t", f"{d:.4f}",
                     "-filter_complex", f"{vf};{af}", "-map", "[v]", "-map", "[au]",
                     "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "1", f], check=True)
     real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)

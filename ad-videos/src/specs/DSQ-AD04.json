@@ -188,7 +188,7 @@
    ],
    "strikeAt": 10.433,
    "stamp": "NAHI.",
-   "end": 11.027000000000001,
+   "end": 11.027,
    "y": 320,
    "size": 140
   },
@@ -196,7 +196,7 @@
    "type": "slam",
    "text": "AAKHIR KYUN?",
    "at": 11.067,
-   "end": 12.260000000000002,
+   "end": 12.26,
    "sub": null,
    "size": 240,
    "y": 330,
@@ -249,7 +249,7 @@
      "at": 18.537
     }
    ],
-   "start": 15.116999999999999,
+   "start": 15.117,
    "end": 19.494
   },
   {
@@ -272,7 +272,7 @@
      "at": 24.43
     }
    ],
-   "start": 19.483999999999998,
+   "start": 19.484,
    "end": 27.36
   },
   {
@@ -338,7 +338,7 @@
    "end": 36.06,
    "y": 470,
    "size": 170,
-   "eyebrow": "GCE \u00b7 BATCH 10"
+   "eyebrow": "GCE · BATCH 10"
   },
   {
    "type": "headline",
@@ -399,7 +399,7 @@
   "start": 46.45,
   "end": 57.337,
   "video": "siteflow",
-  "eyebrow": "\u2014 GCE BATCH 10 \u2014",
+  "eyebrow": "— GCE BATCH 10 —",
   "steps": [
    {
     "text": "BUSINESS SHURU YA GROW?",
@@ -448,7 +448,7 @@
   ],
   "cta": "APPLY NOW",
   "url": "drshahidqureshi.vercel.app",
-  "details": "Starts 9 January 2027 \u00b7 Live Online"
+  "details": "Starts 9 January 2027 · Live Online"
  },
  "captions": [
   [

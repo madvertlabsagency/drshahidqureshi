@@ -5,7 +5,7 @@ P=[[round(a*30)/30, round(b*30)/30] for a,b in c['pieces']]
 td=tempfile.mkdtemp(); lst=[]
 for i,(a,b) in enumerate(P):
     d=b-a; f=f"{td}/p{i:03d}.mov"
-    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',f"{max(0,a-2):.4f}",'-i',src,'-ss',f"{a-max(0,a-2):.4f}",'-t',f"{d:.4f}",
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',f"{a:.4f}",'-i',src,'-t',f"{d:.4f}",
       '-vf','scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,fps=30','-af',f"afade=t=in:d=0.012,afade=t=out:st={d-0.015:.3f}:d=0.015",
       '-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p','-c:a','pcm_s16le','-ar','48000',f],check=True)
     lst.append(f"file '{f}'")

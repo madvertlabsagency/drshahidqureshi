@@ -198,7 +198,7 @@
    "end": 6.52,
    "y": 470,
    "size": 170,
-   "eyebrow": "GCE \u00b7 BATCH 10"
+   "eyebrow": "GCE · BATCH 10"
   },
   {
    "type": "headline",
@@ -233,7 +233,7 @@
     }
    ],
    "hl": "JALD RAABTA",
-   "end": 16.787000000000003,
+   "end": 16.787,
    "y": 300,
    "size": 150,
    "eyebrow": "HAMARI"
@@ -293,7 +293,7 @@
    "text": "AROUND THE GLOBE",
    "at": 33.6,
    "end": 37.36,
-   "sub": "EUROPE \u00b7 SOUTH CENTRAL ASIA",
+   "sub": "EUROPE · SOUTH CENTRAL ASIA",
    "size": 180,
    "y": 330,
    "flash": false
@@ -312,7 +312,7 @@
     }
    ],
    "hl": "DISCOVER",
-   "end": 41.294000000000004,
+   "end": 41.294,
    "y": 300,
    "size": 160,
    "eyebrow": null
@@ -331,7 +331,7 @@
    "type": "label",
    "text": "ALLAMA IQBAL",
    "at": 43.367,
-   "end": 51.227000000000004,
+   "end": 51.227,
    "y": 280
   },
   {
@@ -378,7 +378,7 @@
     }
    ],
    "start": 56.417,
-   "end": 65.05999999999999
+   "end": 65.06
   },
   {
    "type": "headline",
@@ -394,7 +394,7 @@
     }
    ],
    "hl": "IN TOUCH",
-   "end": 67.27999999999999,
+   "end": 67.28,
    "y": 300,
    "size": 170,
    "eyebrow": "OUR"
@@ -403,7 +403,7 @@
    "type": "slam",
    "text": "LEARNING STARTS",
    "at": 68.32,
-   "end": 70.42699999999999,
+   "end": 70.427,
    "sub": "RIGHT NOW",
    "size": 190,
    "y": 330,
@@ -434,7 +434,7 @@
   "start": 78.69,
   "end": 79.69,
   "video": "siteflow",
-  "eyebrow": "\u2014 GCE BATCH 10 \u2014",
+  "eyebrow": "— GCE BATCH 10 —",
   "steps": [
    {
     "text": "GCE BATCH 10",
