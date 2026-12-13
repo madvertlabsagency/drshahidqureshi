@@ -1,7 +1,19 @@
 import "server-only";
 import { db } from "./db";
 
-export type ContactFilter = { q?: string; stage?: string; funnel?: string; pathway?: string };
+export type ContactFilter = { q?: string; stage?: string; funnel?: string; pathway?: string; seg?: string; from?: string; to?: string };
+
+/** Saved segments: each is a SQL condition on crm_contacts. Shown as tabs on /crm and exportable. */
+export const SEGMENTS: { id: string; label: string; hint: string; sql: string }[] = [
+  { id: "not_enrolled", label: "Not enrolled", hint: "Everyone who hasn't paid yet (excludes Lost)", sql: "stage not in ('Paid / Enrolled', 'Lost')" },
+  { id: "hot", label: "Hot: payment pending", hint: "Started checkout or sent a receipt", sql: "stage in ('Payment Pending', 'Payment Verifying')" },
+  { id: "verify", label: "Receipts to verify", hint: "Payment sent, team must confirm", sql: "stage = 'Payment Verifying'" },
+  { id: "follow_up", label: "Needs follow-up", hint: "Not enrolled, no activity for 3+ days", sql: "stage not in ('Paid / Enrolled', 'Lost') and coalesce(last_event_at, created_at) < now() - interval '3 days'" },
+  { id: "new_week", label: "New this week", hint: "Added in the last 7 days", sql: "created_at > now() - interval '7 days'" },
+  { id: "enrolled", label: "Enrolled", hint: "Paid students", sql: "stage = 'Paid / Enrolled'" },
+  { id: "consent", label: "Marketing OK", hint: "Agreed to marketing messages, not enrolled", sql: "marketing_consent = true and stage <> 'Paid / Enrolled'" },
+  { id: "lost", label: "Lost", hint: "Marked lost by the team", sql: "stage = 'Lost'" },
+];
 
 function where(f: ContactFilter) {
   const conds: string[] = [];
@@ -20,6 +32,16 @@ function where(f: ContactFilter) {
     args.push(`%${f.funnel}%`);
     conds.push(`funnel like $${args.length}`);
   }
+  const seg = SEGMENTS.find((s) => s.id === f.seg);
+  if (seg) conds.push(`(${seg.sql})`);
+  if (f.from && /^\d{4}-\d{2}-\d{2}$/.test(f.from)) {
+    args.push(f.from);
+    conds.push(`created_at >= ($${args.length}::date at time zone 'Asia/Karachi')`);
+  }
+  if (f.to && /^\d{4}-\d{2}-\d{2}$/.test(f.to)) {
+    args.push(f.to);
+    conds.push(`created_at < (($${args.length}::date + 1) at time zone 'Asia/Karachi')`);
+  }
   if (f.pathway) {
     args.push(f.pathway);
     conds.push(`pathway = $${args.length}`);
@@ -32,6 +54,13 @@ export async function listContacts(f: ContactFilter, limit = 500) {
   const w = where(f);
   const { rows } = await pg.query(`select * from crm_contacts ${w.sql} order by coalesce(last_event_at, created_at) desc limit ${Number(limit)}`, w.args);
   return rows;
+}
+
+export async function segmentCounts() {
+  const pg = await db();
+  const cols = SEGMENTS.map((s) => `count(*) filter (where ${s.sql})::int as "${s.id}"`).join(", ");
+  const { rows } = await pg.query(`select ${cols} from crm_contacts`);
+  return rows[0] as Record<string, number>;
 }
 
 export async function stageCounts() {
