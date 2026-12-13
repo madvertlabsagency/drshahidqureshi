@@ -13,7 +13,9 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   return (
     <main className="crm-login">
       <form action={doLogin} className="crm-card">
+        <img src="/img/dsq-mark.svg" alt="" className="crm-login-mark" />
         <h1>GCE Leads CRM</h1>
+        <p className="crm-sub">Team sign-in</p>
         {!configured && <p className="crm-warn">Set CRM_ADMIN_PASSWORD in Vercel to enable the CRM.</p>}
         {sp.e && <p className="crm-warn">Wrong password.</p>}
         <input type="password" name="password" placeholder="Team password" autoFocus required />

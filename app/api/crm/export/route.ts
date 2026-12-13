@@ -22,6 +22,6 @@ export async function GET(req: Request) {
     ...rows.map((r) => [...cols.filter((c) => c !== "extra").map((c) => cell(r[c] instanceof Date ? r[c].toISOString() : r[c])), ...extraKeys.map((k) => cell(r.extra?.[k]))].join(",")),
   ].join("\n");
   return new Response("﻿" + csv, {
-    headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="gce-leads-${new Date().toISOString().slice(0, 10)}.csv"` },
+    headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="gce-leads${sp.seg ? `-${sp.seg.replace(/[^a-z_]/g, "")}` : ""}-${new Date().toISOString().slice(0, 10)}.csv"` },
   });
 }

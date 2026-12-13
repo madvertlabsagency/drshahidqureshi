@@ -2,32 +2,21 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/crm/auth";
-import { runAutomations } from "@/lib/crm/automations";
 import { WA_QUICK } from "@/lib/crm/channels";
 import { db } from "@/lib/crm/db";
 import { fmtDate } from "@/lib/crm/format";
 import { STAGES } from "@/lib/crm/ingest";
 import { getContact } from "@/lib/crm/queries";
+import { changeStage } from "@/lib/crm/stage";
+import { TopBar } from "../_components/TopBar";
+import { WaButton, WaIcon } from "../_components/Wa";
 import { sendCapi, sendToCrm } from "@/lib/server";
 
 async function setStage(form: FormData) {
   "use server";
   await requireAdmin();
   const id = Number(form.get("id"));
-  const stage = String(form.get("stage"));
-  if (!STAGES.includes(stage as (typeof STAGES)[number])) return;
-  const pg = await db();
-  const prev = (await pg.query("select stage from crm_contacts where id = $1", [id])).rows[0]?.stage;
-  await pg.query("update crm_contacts set stage = $2, updated_at = now() where id = $1", [id, stage]);
-  await pg.query("insert into crm_events (contact_id, event, payload) values ($1, 'team.stage_changed', $2)", [id, { from: prev, to: stage }]);
-  if (stage === "Paid / Enrolled" || stage === "Lost")
-    await pg.query("update crm_jobs set status = 'cancelled' where contact_id = $1 and status = 'pending'", [id]);
-  // Manually confirmed payment (e.g. bank transfer) → same receipt + onboarding as a gateway payment.
-  if (stage === "Paid / Enrolled" && prev !== stage) {
-    // Prefer the "Mark paid" button on an order (also tells Meta). Without an order, still onboard the student.
-    await pg.query("update crm_orders set status = 'paid', updated_at = now() where contact_id = $1 and status = 'verifying'", [id]);
-    await runAutomations("payment.verified", { source: "team" }, { contactId: id, isNew: false, stage, prevStage: prev });
-  }
+  await changeStage(id, String(form.get("stage")));
   redirect(`/crm/${id}`);
 }
 
@@ -86,11 +75,13 @@ export default async function ContactPage({ params }: { params: Promise<{ id: st
   const extra = Object.entries(ex).filter(([k, v]) => k !== "whyJoin" && v !== "" && v != null).map(([k, v]) => [EXTRA_LABELS[k] || k, v] as const);
 
   return (
+    <>
+    <TopBar active="lead" />
     <main className="crm-wrap">
-      <p><Link href="/crm">← All leads</Link></p>
-      <div className="crm-head">
+      <p className="crm-back"><Link href="/crm">← All leads</Link> · <Link href="/crm/pipeline">Pipeline</Link></p>
+      <div className="crm-pagehead">
         <div>
-          <h1>{c.full_name || "(no name)"}</h1>
+          <h1>{c.full_name || "(no name)"} <span className={`crm-pill s${STAGES.indexOf(c.stage)}`}>{c.stage}</span></h1>
           <p className="crm-sub">Added {fmtDate(c.created_at)} · Funnel {c.funnel || "-"} · First source: {c.source || "-"}</p>
         </div>
         <form action={setStage} className="crm-row">
@@ -104,7 +95,7 @@ export default async function ContactPage({ params }: { params: Promise<{ id: st
         <div className="crm-card">
           <h2>Contact</h2>
           <dl>
-            <dt>WhatsApp</dt><dd>{c.whatsapp || "-"}</dd>
+            <dt>WhatsApp</dt><dd className="crm-wa-cell">{c.whatsapp ? <><span>{c.whatsapp}</span><WaButton digits={c.whatsapp_digits} label="Chat" /></> : "-"}</dd>
             <dt>Email</dt><dd>{c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : "-"}</dd>
             {c.country && (<><dt>Country</dt><dd>{c.country}</dd></>)}
             <dt>Currently does</dt><dd>{c.background || "-"}</dd>
@@ -120,9 +111,9 @@ export default async function ContactPage({ params }: { params: Promise<{ id: st
           )}
           {c.whatsapp_digits && (
             <div className="crm-wa">
-              <h3>WhatsApp</h3>
+              <h3>Quick WhatsApp messages</h3>
               {WA_QUICK.map((q) => (
-                <a key={q.label} className="crm-btn wa" target="_blank" rel="noreferrer" href={`https://wa.me/${c.whatsapp_digits}?text=${encodeURIComponent(q.text(first))}`}>{q.label}</a>
+                <a key={q.label} className="crm-wa-btn" target="_blank" rel="noreferrer" href={`https://wa.me/${c.whatsapp_digits}?text=${encodeURIComponent(q.text(first))}`}><WaIcon /> <span>{q.label}</span></a>
               ))}
             </div>
           )}
@@ -185,5 +176,6 @@ export default async function ContactPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
     </main>
+    </>
   );
 }
