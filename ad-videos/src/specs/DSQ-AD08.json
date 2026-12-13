@@ -123,39 +123,81 @@
  ],
  "broll": [
   {
-   "src": "aud2",
+   "src": "student",
    "start": 2.317,
    "end": 6.084,
    "tr": "wipe"
   },
   {
-   "src": "group",
+   "src": "discuss",
+   "start": 9.016,
+   "end": 10.705,
+   "tr": "punch"
+  },
+  {
+   "src": "pres",
    "start": 13.637,
    "end": 17.617,
    "tr": "whip"
   },
   {
-   "src": "discuss",
+   "src": "clap",
+   "start": 20.013,
+   "end": 21.821,
+   "tr": "whip"
+  },
+  {
+   "src": "ev_clap",
+   "start": 23.402,
+   "end": 25.032,
+   "tr": "zoom"
+  },
+  {
+   "src": "aud2",
    "start": 27.517,
    "end": 32.117,
    "tr": "punch"
   },
   {
-   "src": "stage",
+   "src": "ev_hands",
+   "start": 33.883,
+   "end": 35.521,
+   "tr": "whip"
+  },
+  {
+   "src": "ban_babson",
    "start": 37.287,
    "end": 42.227,
    "tr": "zoom"
   },
   {
-   "src": "qa",
+   "src": "nano_drscreen",
+   "start": 45.868,
+   "end": 47.406,
+   "tr": "punch"
+  },
+  {
+   "src": "class1",
    "start": 51.047,
    "end": 55.35,
    "tr": "whip"
   },
   {
-   "src": "clap",
+   "src": "tariq_both",
+   "start": 57.135,
+   "end": 59.099,
+   "tr": "punch"
+  },
+  {
+   "src": "group",
    "start": 60.884,
    "end": 65.417,
+   "tr": "punch"
+  },
+  {
+   "src": "tariq_dr",
+   "start": 69.138,
+   "end": 70.663,
    "tr": "punch"
   }
  ],
@@ -1866,5 +1908,43 @@
   18.55,
   38.08,
   79.417
+ ],
+ "broll0": [
+  {
+   "src": "aud2",
+   "start": 2.317,
+   "end": 6.084,
+   "tr": "wipe"
+  },
+  {
+   "src": "group",
+   "start": 13.637,
+   "end": 17.617,
+   "tr": "whip"
+  },
+  {
+   "src": "discuss",
+   "start": 27.517,
+   "end": 32.117,
+   "tr": "punch"
+  },
+  {
+   "src": "stage",
+   "start": 37.287,
+   "end": 42.227,
+   "tr": "zoom"
+  },
+  {
+   "src": "qa",
+   "start": 51.047,
+   "end": 55.35,
+   "tr": "whip"
+  },
+  {
+   "src": "clap",
+   "start": 60.884,
+   "end": 65.417,
+   "tr": "punch"
+  }
  ]
 }

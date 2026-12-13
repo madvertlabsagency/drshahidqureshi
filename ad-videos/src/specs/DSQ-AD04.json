@@ -63,40 +63,58 @@
  ],
  "broll": [
   {
-   "src": "pres",
+   "src": "ev_lums",
    "start": 3.85,
    "end": 7.123,
    "tr": "wipe"
   },
   {
-   "src": "group",
+   "src": "ev_mic",
    "start": 7.883,
    "end": 11.017,
    "tr": "whip"
   },
   {
-   "src": "class1",
+   "src": "gift_crowd",
    "start": 12.417,
    "end": 15.117,
    "tr": "wipe"
   },
   {
-   "src": "discuss",
+   "src": "qa",
+   "start": 16.455,
+   "end": 18.146,
+   "tr": "punch"
+  },
+  {
+   "src": "kfc_stage",
    "start": 19.484,
    "end": 24.72,
    "tr": "punch"
   },
   {
-   "src": "stage",
+   "src": "student",
+   "start": 27.795,
+   "end": 29.472,
+   "tr": "wipe"
+  },
+  {
+   "src": "ban_intl",
    "start": 32.547,
    "end": 36.05,
    "tr": "zoom"
   },
   {
-   "src": "qa",
+   "src": "aud1",
    "start": 36.05,
    "end": 40.25,
    "tr": "whip"
+  },
+  {
+   "src": "pres",
+   "start": 42.536,
+   "end": 44.164,
+   "tr": "zoom"
   }
  ],
  "tint": [
@@ -1425,5 +1443,43 @@
   19.484,
   32.547,
   57.317
+ ],
+ "broll0": [
+  {
+   "src": "pres",
+   "start": 3.85,
+   "end": 7.123,
+   "tr": "wipe"
+  },
+  {
+   "src": "group",
+   "start": 7.883,
+   "end": 11.017,
+   "tr": "whip"
+  },
+  {
+   "src": "class1",
+   "start": 12.417,
+   "end": 15.117,
+   "tr": "wipe"
+  },
+  {
+   "src": "discuss",
+   "start": 19.484,
+   "end": 24.72,
+   "tr": "punch"
+  },
+  {
+   "src": "stage",
+   "start": 32.547,
+   "end": 36.05,
+   "tr": "zoom"
+  },
+  {
+   "src": "qa",
+   "start": 36.05,
+   "end": 40.25,
+   "tr": "whip"
+  }
  ]
 }

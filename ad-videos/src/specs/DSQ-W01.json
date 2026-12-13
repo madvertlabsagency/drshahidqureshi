@@ -87,46 +87,82 @@
  ],
  "broll": [
   {
-   "src": "class1",
+   "src": "nano_board",
+   "start": 3.75,
+   "end": 5.74,
+   "tr": "wipe"
+  },
+  {
+   "src": "ev_clap",
    "start": 7.89,
    "end": 10.01,
    "tr": "wipe"
   },
   {
-   "src": "discuss",
+   "src": "nano_pres",
+   "start": 12.866,
+   "end": 14.803,
+   "tr": "wipe"
+  },
+  {
+   "src": "img_grey",
+   "start": 16.817,
+   "end": 18.5,
+   "tr": "punch"
+  },
+  {
+   "src": "ev_hands",
    "start": 21.483,
    "end": 25.083,
    "tr": "punch"
   },
   {
-   "src": "sirclass",
+   "src": "img_point",
    "start": 28.317,
    "end": 33.55,
    "tr": "wipe"
   },
   {
-   "src": "stage",
+   "src": "img_mic",
    "start": 33.55,
    "end": 37.35,
    "tr": "zoom"
   },
   {
-   "src": "qa",
+   "src": "gift_aud",
    "start": 39.697,
    "end": 43.317,
    "tr": "whip"
   },
   {
-   "src": "group",
+   "src": "pod_mehtab",
+   "start": 47.563,
+   "end": 49.298,
+   "tr": "zoom"
+  },
+  {
+   "src": "img_stand",
+   "start": 52.706,
+   "end": 54.382,
+   "tr": "punch"
+  },
+  {
+   "src": "gift_hall",
    "start": 58.657,
    "end": 63.65,
    "tr": "punch"
   },
   {
-   "src": "clap",
+   "src": "nano_lany",
    "start": 63.65,
    "end": 66.19,
    "tr": "whip"
+  },
+  {
+   "src": "med_tariq",
+   "start": 69.064,
+   "end": 70.816,
+   "tr": "punch"
   }
  ],
  "tint": [],
@@ -1644,5 +1680,49 @@
  "drops": [
   2.05,
   73.69
+ ],
+ "broll0": [
+  {
+   "src": "class1",
+   "start": 7.89,
+   "end": 10.01,
+   "tr": "wipe"
+  },
+  {
+   "src": "discuss",
+   "start": 21.483,
+   "end": 25.083,
+   "tr": "punch"
+  },
+  {
+   "src": "sirclass",
+   "start": 28.317,
+   "end": 33.55,
+   "tr": "wipe"
+  },
+  {
+   "src": "stage",
+   "start": 33.55,
+   "end": 37.35,
+   "tr": "zoom"
+  },
+  {
+   "src": "qa",
+   "start": 39.697,
+   "end": 43.317,
+   "tr": "whip"
+  },
+  {
+   "src": "group",
+   "start": 58.657,
+   "end": 63.65,
+   "tr": "punch"
+  },
+  {
+   "src": "clap",
+   "start": 63.65,
+   "end": 66.19,
+   "tr": "whip"
+  }
  ]
 }

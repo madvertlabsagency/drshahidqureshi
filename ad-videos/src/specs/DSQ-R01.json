@@ -1,0 +1,1031 @@
+{
+ "fps": 30,
+ "duration": 44.484,
+ "voEnd": 40.484,
+ "origin": "540px 860px",
+ "aroll": [
+  {
+   "start": 0.0,
+   "zoom": 1.0
+  },
+  {
+   "start": 10.2333,
+   "zoom": 1.06
+  },
+  {
+   "start": 14.0667,
+   "zoom": 1.06
+  },
+  {
+   "start": 18.8334,
+   "zoom": 1.24
+  },
+  {
+   "start": 29.6334,
+   "zoom": 1.14
+  }
+ ],
+ "broll": [
+  {
+   "src": "kfc_title",
+   "start": 0.0,
+   "end": 2.0,
+   "tr": "zoom"
+  },
+  {
+   "src": "kfc_stage",
+   "start": 8.29,
+   "end": 10.21,
+   "tr": "whip"
+  },
+  {
+   "src": "ev_walk",
+   "start": 15.793,
+   "end": 17.813,
+   "tr": "wipe"
+  },
+  {
+   "src": "ev_clap",
+   "start": 19.984,
+   "end": 22.204,
+   "tr": "whip"
+  },
+  {
+   "src": "award1",
+   "start": 25.227,
+   "end": 27.804,
+   "tr": "zoom"
+  },
+  {
+   "src": "ban_babson",
+   "start": 27.804,
+   "end": 29.617,
+   "tr": "punch"
+  }
+ ],
+ "tint": [
+  {
+   "start": 25.227,
+   "end": 29.617,
+   "amount": 0.72
+  }
+ ],
+ "text": [
+  {
+   "type": "label",
+   "text": "HUMAYUN SAJID \u00b7 COO, KFC PAKISTAN",
+   "at": 2.05,
+   "end": 10.22,
+   "y": 1250
+  },
+  {
+   "type": "slam",
+   "text": "SAFE HANDS",
+   "at": 1.14,
+   "end": 1.8399999999999999,
+   "sub": "YOU ARE IN VERY VERY",
+   "size": 250,
+   "y": 880,
+   "flash": true
+  },
+  {
+   "type": "headline",
+   "perWord": false,
+   "words": [
+    {
+     "text": "AMAZING",
+     "at": 4.14
+    },
+    {
+     "text": "PERSONALITY",
+     "at": 4.96
+    }
+   ],
+   "hl": "AMAZING",
+   "end": 5.58,
+   "y": 880,
+   "size": 150,
+   "eyebrow": "DR. SHAHID IS AN"
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "JUSTIFY",
+     "at": 8.34
+    },
+    {
+     "text": "WHAT HE DOES",
+     "at": 8.76
+    }
+   ],
+   "hl": "WHAT HE DOES",
+   "end": 10.22,
+   "y": 880,
+   "size": 130,
+   "eyebrow": "I WILL NOT BE ABLE TO"
+  },
+  {
+   "type": "headline",
+   "perWord": false,
+   "words": [
+    {
+     "text": "CONNECTS",
+     "at": 13.08
+    },
+    {
+     "text": "THE DOTS",
+     "at": 13.44
+    }
+   ],
+   "hl": "THE DOTS",
+   "end": 14.027000000000001,
+   "y": 880,
+   "size": 160,
+   "eyebrow": "VERY VERY IMPRESSED"
+  },
+  {
+   "type": "headline",
+   "perWord": false,
+   "words": [
+    {
+     "text": "DR. SHAHID",
+     "at": 14.423
+    },
+    {
+     "text": "QURESHI",
+     "at": 15.023
+    }
+   ],
+   "hl": "QURESHI",
+   "end": 15.463000000000001,
+   "y": 300,
+   "size": 156,
+   "eyebrow": "MAIN HOON"
+  },
+  {
+   "type": "pill",
+   "text": "PhD ENTREPRENEURSHIP \u00b7 GERMANY",
+   "at": 15.273,
+   "end": 16.423000000000002,
+   "y": 660
+  },
+  {
+   "type": "stat",
+   "num": 20,
+   "suffix": "+",
+   "big": "SAAL",
+   "cap": "ENTREPRENEURSHIP EDUCATION",
+   "at": 16.223,
+   "end": 18.794,
+   "y": 300
+  },
+  {
+   "type": "stat",
+   "num": 10000,
+   "suffix": "+",
+   "big": "",
+   "cap": "NAUJAWAN TAYYAR KIYE",
+   "at": 19.834,
+   "end": 23.177,
+   "y": 300
+  },
+  {
+   "type": "headline",
+   "perWord": true,
+   "words": [
+    {
+     "text": "UNITED STATES",
+     "at": 25.277
+    },
+    {
+     "text": "BEST PROGRAM",
+     "at": 27.854
+    },
+    {
+     "text": "AWARD",
+     "at": 28.594
+    }
+   ],
+   "hl": "AWARD",
+   "end": 29.627000000000002,
+   "y": 300,
+   "size": 130,
+   "eyebrow": "MUTADDID MARTABA"
+  }
+ ],
+ "funnel": {
+  "start": 29.617,
+  "end": 40.504,
+  "video": "siteflow",
+  "eyebrow": "\u2014 GCE BATCH 10 \u2014",
+  "steps": [
+   {
+    "text": "BUSINESS SHURU YA GROW?",
+    "at": 29.617
+   },
+   {
+    "text": "GCE BATCH 10 MEIN SHAMIL HON",
+    "at": 33.239
+   },
+   {
+    "text": "NEECHE BUTTON CLICK KIJIYE",
+    "at": 36.862
+   }
+  ],
+  "taps": [
+   {
+    "at": 32.967,
+    "x": 0.5,
+    "y": 0.838
+   }
+  ]
+ },
+ "endcard": {
+  "start": 40.484,
+  "promise": [
+   [
+    "YOU'RE",
+    false
+   ],
+   [
+    "IN",
+    false
+   ],
+   [
+    "SAFE",
+    true
+   ],
+   [
+    "HANDS.",
+    false
+   ]
+  ],
+  "cta": "APPLY NOW",
+  "url": "drshahidqureshi.vercel.app",
+  "details": "Starts 9 January 2027 \u00b7 Live Online"
+ },
+ "captions": [
+  [
+   {
+    "text": "YOU",
+    "s": 0.0,
+    "e": 0.08
+   },
+   {
+    "text": "ARE",
+    "s": 0.02,
+    "e": 0.1
+   },
+   {
+    "text": "IN",
+    "s": 0.042,
+    "e": 0.142
+   },
+   {
+    "text": "VERY",
+    "s": 0.142,
+    "e": 0.652
+   }
+  ],
+  [
+   {
+    "text": "VERY",
+    "s": 0.652,
+    "e": 1.016
+   },
+   {
+    "text": "SAFE",
+    "s": 1.016,
+    "e": 1.381
+   },
+   {
+    "text": "HANDS.",
+    "s": 1.381,
+    "e": 1.86
+   }
+  ],
+  [
+   {
+    "text": "DR.",
+    "s": 1.88,
+    "e": 2.287
+   }
+  ],
+  [
+   {
+    "text": "SHAHID",
+    "s": 2.287,
+    "e": 2.861
+   },
+   {
+    "text": "IS",
+    "s": 2.861,
+    "e": 3.211
+   },
+   {
+    "text": "AN",
+    "s": 3.211,
+    "e": 3.965
+   },
+   {
+    "text": "AMAZING",
+    "s": 3.965,
+    "e": 4.887
+   }
+  ],
+  [
+   {
+    "text": "PERSONALITY,",
+    "s": 4.887,
+    "e": 5.6
+   }
+  ],
+  [
+   {
+    "text": "AND",
+    "s": 5.62,
+    "e": 5.824
+   },
+   {
+    "text": "I'M",
+    "s": 5.824,
+    "e": 6.277
+   },
+   {
+    "text": "GOING",
+    "s": 6.277,
+    "e": 6.73
+   },
+   {
+    "text": "TO",
+    "s": 6.73,
+    "e": 6.811
+   }
+  ],
+  [
+   {
+    "text": "START...",
+    "s": 6.811,
+    "e": 7.368
+   }
+  ],
+  [
+   {
+    "text": "I",
+    "s": 7.368,
+    "e": 7.448
+   },
+   {
+    "text": "WILL",
+    "s": 7.424,
+    "e": 7.654
+   },
+   {
+    "text": "NOT",
+    "s": 7.654,
+    "e": 7.851
+   },
+   {
+    "text": "BE",
+    "s": 7.851,
+    "e": 7.977
+   }
+  ],
+  [
+   {
+    "text": "ABLE",
+    "s": 7.977,
+    "e": 8.185
+   },
+   {
+    "text": "TO",
+    "s": 8.185,
+    "e": 8.359
+   },
+   {
+    "text": "JUSTIFY",
+    "s": 8.359,
+    "e": 8.748
+   },
+   {
+    "text": "WHAT",
+    "s": 8.748,
+    "e": 9.462
+   }
+  ],
+  [
+   {
+    "text": "HE",
+    "s": 9.462,
+    "e": 9.655
+   },
+   {
+    "text": "DOES.",
+    "s": 9.655,
+    "e": 10.16
+   }
+  ],
+  [
+   {
+    "text": "AND",
+    "s": 10.26,
+    "e": 10.524
+   },
+   {
+    "text": "I",
+    "s": 10.524,
+    "e": 10.788
+   },
+   {
+    "text": "AM",
+    "s": 10.788,
+    "e": 10.943
+   },
+   {
+    "text": "VERY",
+    "s": 10.943,
+    "e": 11.321
+   }
+  ],
+  [
+   {
+    "text": "VERY",
+    "s": 11.321,
+    "e": 11.556
+   },
+   {
+    "text": "IMPRESSED,",
+    "s": 11.556,
+    "e": 12.022
+   }
+  ],
+  [
+   {
+    "text": "THE",
+    "s": 12.022,
+    "e": 12.221
+   },
+   {
+    "text": "WAY",
+    "s": 12.221,
+    "e": 12.413
+   },
+   {
+    "text": "HE",
+    "s": 12.413,
+    "e": 12.603
+   },
+   {
+    "text": "ACTUALLY",
+    "s": 12.603,
+    "e": 13.02
+   }
+  ],
+  [
+   {
+    "text": "CONNECTS",
+    "s": 13.02,
+    "e": 13.403
+   },
+   {
+    "text": "DOTS.",
+    "s": 13.403,
+    "e": 13.98
+   }
+  ],
+  [
+   {
+    "text": "MAIN",
+    "s": 14.067,
+    "e": 14.274
+   },
+   {
+    "text": "HOON",
+    "s": 14.274,
+    "e": 14.445
+   },
+   {
+    "text": "DR.",
+    "s": 14.445,
+    "e": 14.58
+   }
+  ],
+  [
+   {
+    "text": "SHAHID",
+    "s": 14.58,
+    "e": 14.911
+   },
+   {
+    "text": "QURESHI,",
+    "s": 14.911,
+    "e": 15.5
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 15.503,
+    "e": 15.758
+   },
+   {
+    "text": "PICHLE",
+    "s": 15.758,
+    "e": 16.128
+   },
+   {
+    "text": "BEES",
+    "s": 16.128,
+    "e": 16.363
+   },
+   {
+    "text": "PACHEES",
+    "s": 16.363,
+    "e": 16.863
+   }
+  ],
+  [
+   {
+    "text": "SAAL",
+    "s": 16.863,
+    "e": 17.083
+   },
+   {
+    "text": "SE",
+    "s": 17.083,
+    "e": 17.188
+   },
+   {
+    "text": "MAIN",
+    "s": 17.188,
+    "e": 17.34
+   },
+   {
+    "text": "IS",
+    "s": 17.34,
+    "e": 17.447
+   }
+  ],
+  [
+   {
+    "text": "CHEEZ",
+    "s": 17.447,
+    "e": 17.762
+   },
+   {
+    "text": "KE",
+    "s": 17.762,
+    "e": 17.842
+   },
+   {
+    "text": "ANDAR",
+    "s": 17.833,
+    "e": 17.938
+   },
+   {
+    "text": "KAAM",
+    "s": 17.938,
+    "e": 18.15
+   }
+  ],
+  [
+   {
+    "text": "KAR",
+    "s": 18.15,
+    "e": 18.368
+   },
+   {
+    "text": "RAHA",
+    "s": 18.368,
+    "e": 18.578
+   },
+   {
+    "text": "HOON.",
+    "s": 18.578,
+    "e": 18.783
+   }
+  ],
+  [
+   {
+    "text": "ALHAMDULILLAH",
+    "s": 18.834,
+    "e": 19.755
+   },
+   {
+    "text": "MAIN",
+    "s": 19.755,
+    "e": 19.979
+   },
+   {
+    "text": "DAS",
+    "s": 19.979,
+    "e": 20.174
+   },
+   {
+    "text": "HAZAR",
+    "s": 20.174,
+    "e": 20.479
+   }
+  ],
+  [
+   {
+    "text": "SE",
+    "s": 20.479,
+    "e": 20.58
+   },
+   {
+    "text": "ZYADA",
+    "s": 20.58,
+    "e": 20.8
+   },
+   {
+    "text": "NAUJAWANON",
+    "s": 20.8,
+    "e": 21.392
+   },
+   {
+    "text": "KO",
+    "s": 21.392,
+    "e": 21.514
+   }
+  ],
+  [
+   {
+    "text": "IS",
+    "s": 21.514,
+    "e": 21.646
+   },
+   {
+    "text": "KE",
+    "s": 21.646,
+    "e": 21.94
+   },
+   {
+    "text": "LIYE",
+    "s": 21.94,
+    "e": 22.26
+   },
+   {
+    "text": "TAYYAR",
+    "s": 22.26,
+    "e": 22.553
+   }
+  ],
+  [
+   {
+    "text": "KAR",
+    "s": 22.553,
+    "e": 22.701
+   },
+   {
+    "text": "CHUKA",
+    "s": 22.701,
+    "e": 23.012
+   },
+   {
+    "text": "HOON.",
+    "s": 23.012,
+    "e": 23.214
+   }
+  ],
+  [
+   {
+    "text": "HAMARE",
+    "s": 23.217,
+    "e": 23.771
+   },
+   {
+    "text": "IS",
+    "s": 23.771,
+    "e": 23.92
+   },
+   {
+    "text": "PROGRAM",
+    "s": 23.92,
+    "e": 24.26
+   },
+   {
+    "text": "KO",
+    "s": 24.26,
+    "e": 24.351
+   }
+  ],
+  [
+   {
+    "text": "ALHAMDULILLAH",
+    "s": 24.351,
+    "e": 25.274
+   },
+   {
+    "text": "UNITED",
+    "s": 25.277,
+    "e": 26.084
+   },
+   {
+    "text": "STATES",
+    "s": 26.084,
+    "e": 26.611
+   },
+   {
+    "text": "MEIN",
+    "s": 26.611,
+    "e": 26.801
+   }
+  ],
+  [
+   {
+    "text": "MUTADDID",
+    "s": 26.801,
+    "e": 27.383
+   },
+   {
+    "text": "MARTABA",
+    "s": 27.383,
+    "e": 27.872
+   },
+   {
+    "text": "BEST",
+    "s": 27.872,
+    "e": 28.132
+   },
+   {
+    "text": "PROGRAM",
+    "s": 28.132,
+    "e": 28.484
+   }
+  ],
+  [
+   {
+    "text": "AWARD",
+    "s": 28.484,
+    "e": 28.773
+   },
+   {
+    "text": "MIL",
+    "s": 28.773,
+    "e": 28.968
+   },
+   {
+    "text": "CHUKA",
+    "s": 28.968,
+    "e": 29.329
+   },
+   {
+    "text": "HAI.",
+    "s": 29.329,
+    "e": 29.594
+   }
+  ],
+  [
+   {
+    "text": "AGAR",
+    "s": 29.667,
+    "e": 29.996
+   },
+   {
+    "text": "AAP",
+    "s": 29.996,
+    "e": 30.153
+   },
+   {
+    "text": "APNE",
+    "s": 30.153,
+    "e": 30.35
+   },
+   {
+    "text": "BUSINESS",
+    "s": 30.35,
+    "e": 30.796
+   }
+  ],
+  [
+   {
+    "text": "KO",
+    "s": 30.796,
+    "e": 30.9
+   },
+   {
+    "text": "SHURU",
+    "s": 30.9,
+    "e": 31.17
+   },
+   {
+    "text": "KARNA",
+    "s": 31.17,
+    "e": 31.389
+   },
+   {
+    "text": "CHAHTE",
+    "s": 31.389,
+    "e": 31.752
+   }
+  ],
+  [
+   {
+    "text": "HAIN",
+    "s": 31.752,
+    "e": 31.874
+   },
+   {
+    "text": "YA",
+    "s": 31.877,
+    "e": 32.033
+   },
+   {
+    "text": "IS",
+    "s": 32.033,
+    "e": 32.176
+   },
+   {
+    "text": "KO",
+    "s": 32.176,
+    "e": 32.291
+   }
+  ],
+  [
+   {
+    "text": "GROW",
+    "s": 32.291,
+    "e": 32.488
+   },
+   {
+    "text": "KARNA",
+    "s": 32.488,
+    "e": 32.826
+   },
+   {
+    "text": "CHAHTE",
+    "s": 32.826,
+    "e": 33.27
+   },
+   {
+    "text": "HAIN",
+    "s": 33.27,
+    "e": 33.494
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 33.497,
+    "e": 33.671
+   },
+   {
+    "text": "IS",
+    "s": 33.671,
+    "e": 33.943
+   },
+   {
+    "text": "KO",
+    "s": 33.943,
+    "e": 34.035
+   },
+   {
+    "text": "BARHANA",
+    "s": 34.035,
+    "e": 34.432
+   }
+  ],
+  [
+   {
+    "text": "CHAHTE",
+    "s": 34.432,
+    "e": 34.846
+   },
+   {
+    "text": "HAIN,",
+    "s": 34.846,
+    "e": 35.131
+   }
+  ],
+  [
+   {
+    "text": "TO",
+    "s": 35.131,
+    "e": 35.267
+   },
+   {
+    "text": "GCE",
+    "s": 35.381,
+    "e": 35.714
+   },
+   {
+    "text": "BATCH",
+    "s": 35.714,
+    "e": 36.034
+   },
+   {
+    "text": "10",
+    "s": 36.034,
+    "e": 36.168
+   }
+  ],
+  [
+   {
+    "text": "MEIN",
+    "s": 36.168,
+    "e": 36.505
+   },
+   {
+    "text": "SHAMIL",
+    "s": 36.505,
+    "e": 37.433
+   },
+   {
+    "text": "HO",
+    "s": 37.433,
+    "e": 37.637
+   },
+   {
+    "text": "JAIYE",
+    "s": 37.637,
+    "e": 37.897
+   }
+  ],
+  [
+   {
+    "text": "AUR",
+    "s": 37.901,
+    "e": 38.272
+   },
+   {
+    "text": "NEECHE",
+    "s": 38.272,
+    "e": 38.712
+   },
+   {
+    "text": "YEH",
+    "s": 38.712,
+    "e": 38.918
+   },
+   {
+    "text": "BUTTON",
+    "s": 38.918,
+    "e": 39.571
+   }
+  ],
+  [
+   {
+    "text": "KO",
+    "s": 39.571,
+    "e": 39.681
+   },
+   {
+    "text": "CLICK",
+    "s": 39.681,
+    "e": 40.052
+   },
+   {
+    "text": "KIJIYE.",
+    "s": 40.052,
+    "e": 40.334
+   }
+  ]
+ ],
+ "captionsOff": [
+  [
+   29.617,
+   44.484
+  ]
+ ],
+ "sections": [
+  {
+   "start": 0.0,
+   "end": 14.017,
+   "pat": "hook"
+  },
+  {
+   "start": 14.017,
+   "end": 18.784,
+   "pat": "groove"
+  },
+  {
+   "start": 18.784,
+   "end": 23.167,
+   "pat": "drop",
+   "claps": true
+  },
+  {
+   "start": 23.167,
+   "end": 29.617,
+   "pat": "drop2"
+  },
+  {
+   "start": 29.617,
+   "end": 40.484,
+   "pat": "groove"
+  },
+  {
+   "start": 40.484,
+   "end": 44.484,
+   "pat": "out"
+  }
+ ],
+ "drops": [
+  14.017,
+  25.227,
+  40.484
+ ]
+}

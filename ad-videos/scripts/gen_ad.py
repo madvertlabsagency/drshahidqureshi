@@ -3,6 +3,11 @@
 # Design lives in ads_design.py: roman text per ASR segment, kinetic text by word index.
 import json, sys, subprocess, re
 from ads_design import ADS as DESIGNS
+try:
+    from rt_ads import RTADS
+    DESIGNS = {**DESIGNS, **RTADS}
+except ImportError:
+    pass
 
 AID = sys.argv[1]
 D = DESIGNS[AID]
@@ -16,7 +21,7 @@ t = lambda i: round(W[i]["s"], 3)
 te = lambda i: round(W[i]["e"], 3)
 
 # ---------- captions: Roman text per ASR segment, timed by char-proportional alignment ----------
-R = D["roman"]
+R = D.get("roman") or [s["roman"] for s in segs]
 assert len(R) == len(segs), (AID, len(R), len(segs))
 CW = []
 for s, rom in zip(segs, R):
@@ -71,7 +76,7 @@ def mk(item):
         _, words, sAt, stamp, b = item
         return {"type": "strike", "words": [{"text": w, "at": t(i)} for w, i in words], "strikeAt": t(sAt), "stamp": stamp, "end": endt(b), "y": 320, "size": 140}
     if ty == "C":
-        _, eyebrow, items, a, b = item
+        _, eyebrow, items, a, b = item[:5]
         kw = item[5] if len(item) > 5 else {}
         return {"type": "checklist", "eyebrow": eyebrow, "eyebrow2": kw.get("eyebrow2", eyebrow), "swapAt": t(kw["swap"]) if "swap" in kw else 9999, "strikeAt": t(kw["strike"]) if "strike" in kw else 9999,
                 "items": [{"text": x, "at": t(i), **({"strikeAt": t(s)} if s is not None else {})} for x, i, s in items],
@@ -86,8 +91,9 @@ def mk(item):
         _, pre, items, b = item
         return {"type": "counter", "items": [{"text": x, "at": t(i)} for x, i in items], "pre": {"text": pre[0], "at": t(pre[1])} if pre else {"text": "", "at": t(items[0][1])}, "end": endt(b)}
     if ty == "L":
-        _, text, a, b = item
-        return {"type": "label", "text": text, "at": t(a), "end": endt(b), "y": 280}
+        _, text, a, b = item[:4]
+        kw = item[4] if len(item) > 4 else {}
+        return {"type": "label", "text": text, "at": tm(a) + 0.05, "end": endt(b), "y": kw.get("y", 280)}
     raise ValueError(ty)
 spec["text"] = [mk(i) for i in D["text"]]
 

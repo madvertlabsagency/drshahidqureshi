@@ -20,8 +20,14 @@ import s18 from "./DSQ-H12.json";
 import s19 from "./DSQ-H13.json";
 import s20 from "./DSQ-H14.json";
 import s21 from "./DSQ-H15.json";
-import s22 from "./DSQ-W01.json";
-import s23 from "./ad01.json";
+import s22 from "./DSQ-R01.json";
+import s23 from "./DSQ-R02.json";
+import s24 from "./DSQ-R03.json";
+import s25 from "./DSQ-R04.json";
+import s26 from "./DSQ-R05.json";
+import s27 from "./DSQ-R06.json";
+import s28 from "./DSQ-W01.json";
+import s29 from "./ad01.json";
 export const SPECS: { id: string; spec: any }[] = [
   { id: "DSQ-AD02", spec: s0 },
   { id: "DSQ-AD03", spec: s1 },
@@ -45,6 +51,12 @@ export const SPECS: { id: string; spec: any }[] = [
   { id: "DSQ-H13", spec: s19 },
   { id: "DSQ-H14", spec: s20 },
   { id: "DSQ-H15", spec: s21 },
-  { id: "DSQ-W01", spec: s22 },
-  { id: "DSQ-AD01", spec: s23 },
+  { id: "DSQ-R01", spec: s22 },
+  { id: "DSQ-R02", spec: s23 },
+  { id: "DSQ-R03", spec: s24 },
+  { id: "DSQ-R04", spec: s25 },
+  { id: "DSQ-R05", spec: s26 },
+  { id: "DSQ-R06", spec: s27 },
+  { id: "DSQ-W01", spec: s28 },
+  { id: "DSQ-AD01", spec: s29 },
 ];

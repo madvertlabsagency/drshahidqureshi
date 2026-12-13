@@ -20,3 +20,9 @@ Source: four long 720p recordings (AD 02-08 bodies, CTAs and hooks). Per ad:
 3. `scripts/mapwords.py ADxx` maps the full-source Whisper words onto the cut (no re-ASR needed).
 4. Design in `scripts/ads_design.py` (Roman text per segment, kinetic text by word index), then `scripts/gen_ad.py ADxx`.
 5. `scripts/write_index.py`, `scripts/audio_all.sh DSQ-ADxx`, `scripts/render_all.sh DSQ-ADxx`.
+
+## B-roll v2 and retargeting batch
+
+- `scripts/mk_broll_lib.py` builds the larger B-roll library (VSL clips, testimonials, podcasts, photos, press, awards) into `public/broll/`.
+- `scripts/rebroll.py` re-plans B-roll in every spec from themed pools (audience, Dr Shahid, media, authority) so no clip repeats inside an ad.
+- Retargeting ads R01-R06: `rt_design.py` lists the pieces (source, in/out, caption per phrase), `rt_build.py R0x` joins them into `public/aroll/DSQ-R0x.mp4` and writes word timings, `rt_ads.py` holds the kinetic design, then `gen_ad.py R0x` -> `audio_all.sh` -> `render_all.sh` as usual.

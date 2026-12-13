@@ -66,61 +66,79 @@
  ],
  "broll": [
   {
-   "src": "aud2",
+   "src": "nano_mic",
    "start": 2.24,
    "end": 5.4,
    "tr": "wipe"
   },
   {
-   "src": "class1",
+   "src": "ev_lums",
+   "start": 7.974,
+   "end": 9.826,
+   "tr": "punch"
+  },
+  {
+   "src": "n1_yellow",
    "start": 12.4,
    "end": 15.7,
    "tr": "whip"
   },
   {
-   "src": "podcast",
+   "src": "ev_mic",
+   "start": 19.196,
+   "end": 20.771,
+   "tr": "punch"
+  },
+  {
+   "src": "gift_dr",
+   "start": 23.411,
+   "end": 25.122,
+   "tr": "wipe"
+  },
+  {
+   "src": "med_saras",
    "start": 28.55,
    "end": 30.4,
    "tr": "punch"
   },
   {
-   "src": "sirclass",
+   "src": "ev_photo",
    "start": 30.4,
    "end": 31.95,
    "tr": "wipe"
   },
   {
-   "src": "clap",
+   "src": "n1_red",
    "start": 31.95,
    "end": 33.8,
    "tr": "punch"
   },
   {
-   "src": "stage",
+   "src": "ban_intl",
    "start": 33.8,
    "end": 36.4,
    "tr": "zoom"
   },
   {
-   "src": "group",
+   "src": "n1_teal",
    "start": 40.09,
    "end": 41.190000000000005,
    "tr": "punch"
   },
   {
-   "src": "student",
+   "src": "n1_final",
    "start": 41.190000000000005,
    "end": 42.07,
    "tr": "whip"
   },
   {
-   "src": "qa",
+   "src": "n3_seat",
    "start": 42.07,
    "end": 43.49,
    "tr": "punch"
   },
   {
-   "src": "discuss",
+   "src": "n3_pres",
    "start": 43.49,
    "end": 44.85,
    "tr": "whip"
@@ -1435,5 +1453,67 @@
  "drops": [
   39.18,
   49.62
+ ],
+ "broll0": [
+  {
+   "src": "aud2",
+   "start": 2.24,
+   "end": 5.4,
+   "tr": "wipe"
+  },
+  {
+   "src": "class1",
+   "start": 12.4,
+   "end": 15.7,
+   "tr": "whip"
+  },
+  {
+   "src": "podcast",
+   "start": 28.55,
+   "end": 30.4,
+   "tr": "punch"
+  },
+  {
+   "src": "sirclass",
+   "start": 30.4,
+   "end": 31.95,
+   "tr": "wipe"
+  },
+  {
+   "src": "clap",
+   "start": 31.95,
+   "end": 33.8,
+   "tr": "punch"
+  },
+  {
+   "src": "stage",
+   "start": 33.8,
+   "end": 36.4,
+   "tr": "zoom"
+  },
+  {
+   "src": "group",
+   "start": 40.09,
+   "end": 41.190000000000005,
+   "tr": "punch"
+  },
+  {
+   "src": "student",
+   "start": 41.190000000000005,
+   "end": 42.07,
+   "tr": "whip"
+  },
+  {
+   "src": "qa",
+   "start": 42.07,
+   "end": 43.49,
+   "tr": "punch"
+  },
+  {
+   "src": "discuss",
+   "start": 43.49,
+   "end": 44.85,
+   "tr": "whip"
+  }
  ]
 }

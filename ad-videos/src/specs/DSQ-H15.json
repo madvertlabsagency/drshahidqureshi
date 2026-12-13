@@ -34,49 +34,55 @@
  ],
  "broll": [
   {
-   "src": "podcast",
+   "src": "tariq_dr",
+   "start": 4.435,
+   "end": 6.115,
+   "tr": "punch"
+  },
+  {
+   "src": "tariq_both",
    "start": 8.95,
    "end": 10.8,
    "tr": "punch"
   },
   {
-   "src": "sirclass",
+   "src": "nano_drscreen",
    "start": 10.8,
    "end": 12.35,
    "tr": "wipe"
   },
   {
-   "src": "clap",
+   "src": "ev_mic",
    "start": 12.35,
    "end": 14.2,
    "tr": "punch"
   },
   {
-   "src": "stage",
+   "src": "award1",
    "start": 14.2,
    "end": 16.8,
    "tr": "zoom"
   },
   {
-   "src": "group",
+   "src": "gift_crowd",
    "start": 20.49,
    "end": 21.59,
    "tr": "punch"
   },
   {
-   "src": "student",
+   "src": "kfc_stage",
    "start": 21.59,
    "end": 22.47,
    "tr": "whip"
   },
   {
-   "src": "qa",
+   "src": "aud1",
    "start": 22.47,
    "end": 23.89,
    "tr": "punch"
   },
   {
-   "src": "discuss",
+   "src": "qa",
    "start": 23.89,
    "end": 25.25,
    "tr": "whip"
@@ -901,5 +907,55 @@
   19.58,
   30.02
  ],
- "join": 7.1
+ "join": 7.1,
+ "broll0": [
+  {
+   "src": "podcast",
+   "start": 8.95,
+   "end": 10.8,
+   "tr": "punch"
+  },
+  {
+   "src": "sirclass",
+   "start": 10.8,
+   "end": 12.35,
+   "tr": "wipe"
+  },
+  {
+   "src": "clap",
+   "start": 12.35,
+   "end": 14.2,
+   "tr": "punch"
+  },
+  {
+   "src": "stage",
+   "start": 14.2,
+   "end": 16.8,
+   "tr": "zoom"
+  },
+  {
+   "src": "group",
+   "start": 20.49,
+   "end": 21.59,
+   "tr": "punch"
+  },
+  {
+   "src": "student",
+   "start": 21.59,
+   "end": 22.47,
+   "tr": "whip"
+  },
+  {
+   "src": "qa",
+   "start": 22.47,
+   "end": 23.89,
+   "tr": "punch"
+  },
+  {
+   "src": "discuss",
+   "start": 23.89,
+   "end": 25.25,
+   "tr": "whip"
+  }
+ ]
 }

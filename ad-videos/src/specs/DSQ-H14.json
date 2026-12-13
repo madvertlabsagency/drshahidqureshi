@@ -34,49 +34,55 @@
  ],
  "broll": [
   {
-   "src": "podcast",
+   "src": "gift_dr",
+   "start": 5.128,
+   "end": 6.889,
+   "tr": "whip"
+  },
+  {
+   "src": "med_saras",
    "start": 10.417,
    "end": 12.267,
    "tr": "punch"
   },
   {
-   "src": "sirclass",
+   "src": "ev_photo",
    "start": 12.267,
    "end": 13.817,
    "tr": "wipe"
   },
   {
-   "src": "clap",
+   "src": "n1_yellow",
    "start": 13.817,
    "end": 15.667,
    "tr": "punch"
   },
   {
-   "src": "stage",
+   "src": "ban_babson",
    "start": 15.667,
    "end": 18.267,
    "tr": "zoom"
   },
   {
-   "src": "group",
+   "src": "n1_red",
    "start": 21.957,
    "end": 23.057,
    "tr": "punch"
   },
   {
-   "src": "student",
+   "src": "n1_teal",
    "start": 23.057,
    "end": 23.937,
    "tr": "whip"
   },
   {
-   "src": "qa",
+   "src": "n1_final",
    "start": 23.937,
    "end": 25.357,
    "tr": "punch"
   },
   {
-   "src": "discuss",
+   "src": "n3_seat",
    "start": 25.357,
    "end": 26.717,
    "tr": "whip"
@@ -924,5 +930,55 @@
   21.047,
   31.487
  ],
- "join": 8.5667
+ "join": 8.5667,
+ "broll0": [
+  {
+   "src": "podcast",
+   "start": 10.417,
+   "end": 12.267,
+   "tr": "punch"
+  },
+  {
+   "src": "sirclass",
+   "start": 12.267,
+   "end": 13.817,
+   "tr": "wipe"
+  },
+  {
+   "src": "clap",
+   "start": 13.817,
+   "end": 15.667,
+   "tr": "punch"
+  },
+  {
+   "src": "stage",
+   "start": 15.667,
+   "end": 18.267,
+   "tr": "zoom"
+  },
+  {
+   "src": "group",
+   "start": 21.957,
+   "end": 23.057,
+   "tr": "punch"
+  },
+  {
+   "src": "student",
+   "start": 23.057,
+   "end": 23.937,
+   "tr": "whip"
+  },
+  {
+   "src": "qa",
+   "start": 23.937,
+   "end": 25.357,
+   "tr": "punch"
+  },
+  {
+   "src": "discuss",
+   "start": 25.357,
+   "end": 26.717,
+   "tr": "whip"
+  }
+ ]
 }
