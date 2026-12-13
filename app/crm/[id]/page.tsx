@@ -62,6 +62,15 @@ async function markPaid(form: FormData) {
   redirect(`/crm/${id}`);
 }
 
+/** Friendly names for the Apply / Pay form's extra fields. */
+const EXTRA_LABELS: Record<string, string> = {
+  city: "City",
+  currently: "Currently",
+  education: "Education",
+  batch: "Batch",
+  heardFrom: "Heard about us",
+};
+
 const label = (e: string) => e.replace(/[._]/g, " ");
 
 export default async function ContactPage({ params }: { params: Promise<{ id: string }> }) {
@@ -72,7 +81,9 @@ export default async function ContactPage({ params }: { params: Promise<{ id: st
   const { c, events, orders, notes, jobs } = data;
   const first = String(c.full_name || "").split(" ")[0] || "";
   const attribution = Object.entries((c.attribution || {}) as Record<string, string>).filter(([, v]) => v);
-  const extra = Object.entries((c.extra || {}) as Record<string, string>).filter(([, v]) => v !== "" && v != null);
+  const ex = (c.extra || {}) as Record<string, unknown>;
+  const whyJoin = typeof ex.whyJoin === "string" ? ex.whyJoin : "";
+  const extra = Object.entries(ex).filter(([k, v]) => k !== "whyJoin" && v !== "" && v != null).map(([k, v]) => [EXTRA_LABELS[k] || k, v] as const);
 
   return (
     <main className="crm-wrap">
@@ -95,12 +106,18 @@ export default async function ContactPage({ params }: { params: Promise<{ id: st
           <dl>
             <dt>WhatsApp</dt><dd>{c.whatsapp || "-"}</dd>
             <dt>Email</dt><dd>{c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : "-"}</dd>
-            <dt>Country</dt><dd>{c.country || "-"}</dd>
-            <dt>Background</dt><dd>{c.background || "-"}</dd>
+            {c.country && (<><dt>Country</dt><dd>{c.country}</dd></>)}
+            <dt>Currently does</dt><dd>{c.background || "-"}</dd>
             <dt>Pathway</dt><dd>{c.pathway || "-"}</dd>
             <dt>Marketing consent</dt><dd>{c.marketing_consent ? "Yes" : "No"}</dd>
             {extra.map(([k, v]) => (<Fragment key={k}><dt>{k}</dt><dd>{String(v)}</dd></Fragment>))}
           </dl>
+          {whyJoin && (
+            <div className="crm-why">
+              <h3>Why they want to join</h3>
+              <p>{whyJoin}</p>
+            </div>
+          )}
           {c.whatsapp_digits && (
             <div className="crm-wa">
               <h3>WhatsApp</h3>

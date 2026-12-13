@@ -85,7 +85,7 @@ export default async function CrmHome({ searchParams }: { searchParams: Promise<
           <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
-                <td><Link href={`/crm/${r.id}`}>{r.full_name || "(no name)"}</Link><small>{[r.background, r.country].filter(Boolean).join(" · ")}</small></td>
+                <td><Link href={`/crm/${r.id}`}>{r.full_name || "(no name)"}</Link><small>{[r.background, r.extra?.city || r.country, r.extra?.heardFrom && `via ${r.extra.heardFrom}`].filter(Boolean).join(" · ")}</small></td>
                 <td>{r.whatsapp ? <a href={`https://wa.me/${r.whatsapp_digits}`} target="_blank" rel="noreferrer">{r.whatsapp}</a> : "-"}</td>
                 <td>{r.email || "-"}</td>
                 <td><span className={`crm-pill s${STAGES.indexOf(r.stage)}`}>{r.stage}</span></td>
