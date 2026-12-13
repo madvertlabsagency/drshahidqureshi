@@ -63,7 +63,7 @@ export default async function Pay({ searchParams }: { searchParams: Promise<Reco
           {p.feeUSD && <p className="cta-note" style={{ marginTop: 6 }}>About ${p.feeUSD} USD. International students can pay by SWIFT using the details on this page.</p>}
           <div className="trust-mini">
             <div><Icon name="shield" /> Seat confirmed on WhatsApp after the team verifies your transfer (usually within a few hours)</div>
-            <div><Icon name="lock" /> Your receipt is stored privately · <Link href="/refund-policy" style={{ color: "var(--gold)" }}>refund policy</Link></div>
+            <div><Icon name="lock" /> <span>Your receipt is stored privately · <Link href="/refund-policy" style={{ color: "var(--gold)" }}>refund policy</Link></span></div>
           </div>
         </SideSummary>
       </div>
