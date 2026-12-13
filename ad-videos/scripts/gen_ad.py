@@ -45,7 +45,7 @@ if cur: caps.append(cur)
 
 VO_END = round(W[-1]["e"] + 0.15, 3)
 END = round(VO_END + 4.0, 3)
-FUN = t(D["funnel"]) - 0.05
+FUN = t(D["funnel"]) - 0.05 if D.get("funnel") is not None else VO_END
 BODY = t(D["body"]) - 0.05
 
 spec = {"fps": 30, "duration": END, "voEnd": VO_END, "origin": D.get("origin", "540px 860px")}
@@ -93,15 +93,15 @@ spec["text"] = [mk(i) for i in D["text"]]
 
 steps = D.get("steps", ["GCE BATCH 10", "NEECHE DIYE GAYE LINK PAR", "CLICK KIJIYE"])
 fdur = VO_END - FUN
-spec["funnel"] = {"start": round(FUN, 3), "end": round(VO_END + 0.02, 3), "video": "siteflow", "eyebrow": "— GCE BATCH 10 —",
+spec["funnel"] = {"start": round(FUN, 3) if D.get("funnel") is not None else END + 1, "end": round(VO_END + 0.02, 3) if D.get("funnel") is not None else END + 2, "video": "siteflow", "eyebrow": "— GCE BATCH 10 —",
     "steps": [{"text": s, "at": round(FUN + k * fdur / len(steps), 3)} for k, s in enumerate(steps)],
     "taps": [{"at": round(FUN + 3.35, 3), "x": 0.5, "y": 0.838}]}
-spec["endcard"] = {"start": VO_END, "promise": D["promise"], "cta": "APPLY NOW", "url": "drshahidqureshi.vercel.app", "details": "Starts 9 January 2027 · Live Online"}
+spec["endcard"] = {"start": VO_END, "promise": D["promise"], "cta": D.get("cta", "APPLY NOW"), "url": "drshahidqureshi.vercel.app", "details": D.get("details", "Starts 9 January 2027 · Live Online")}
 spec["captions"] = caps
 spec["captionsOff"] = [[round(FUN, 3), END]]
 
 # music sections: hook, then alternating energy every ~7s through the body, funnel, out
-pats = ["groove", "drop", "drop2", "groove", "drop", "drop2", "groove", "drop2", "drop", "groove", "drop2", "drop"]
+pats = D.get("pats") or ["groove", "drop", "drop2", "groove", "drop", "drop2", "groove", "drop2", "drop", "groove", "drop2", "drop"]
 secs = [{"start": 0.0, "end": round(BODY, 3), "pat": "hook"}]
 cuts = [BODY] + [tm(x) for x in D.get("beats", [])] + [FUN]
 cuts = sorted(set(round(c, 3) for c in cuts))
@@ -109,7 +109,8 @@ for k in range(len(cuts) - 1):
     sec = {"start": cuts[k], "end": cuts[k + 1], "pat": pats[k % len(pats)]}
     if sec["pat"] == "drop" and k % 2 == 1: sec["claps"] = True
     secs.append(sec)
-secs += [{"start": round(FUN, 3), "end": VO_END, "pat": "groove"}, {"start": VO_END, "end": END, "pat": "out"}]
+if D.get("funnel") is not None: secs += [{"start": round(FUN, 3), "end": VO_END, "pat": "groove"}]
+secs += [{"start": VO_END, "end": END, "pat": "out"}]
 spec["sections"] = secs
 spec["drops"] = [round(BODY, 3)] + [round(tm(x), 3) for x in D.get("drops", [])] + [VO_END]
 json.dump(spec, open(f"{ROOT}/src/specs/{cid}.json", "w"), indent=1)

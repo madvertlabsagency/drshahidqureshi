@@ -20,7 +20,8 @@ import s18 from "./DSQ-H12.json";
 import s19 from "./DSQ-H13.json";
 import s20 from "./DSQ-H14.json";
 import s21 from "./DSQ-H15.json";
-import s22 from "./ad01.json";
+import s22 from "./DSQ-W01.json";
+import s23 from "./ad01.json";
 export const SPECS: { id: string; spec: any }[] = [
   { id: "DSQ-AD02", spec: s0 },
   { id: "DSQ-AD03", spec: s1 },
@@ -44,5 +45,6 @@ export const SPECS: { id: string; spec: any }[] = [
   { id: "DSQ-H13", spec: s19 },
   { id: "DSQ-H14", spec: s20 },
   { id: "DSQ-H15", spec: s21 },
-  { id: "DSQ-AD01", spec: s22 },
+  { id: "DSQ-W01", spec: s22 },
+  { id: "DSQ-AD01", spec: s23 },
 ];
