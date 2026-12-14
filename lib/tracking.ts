@@ -20,7 +20,8 @@ const CONSENT_KEY = "gce_consent";
 
 export function hasConsent(): boolean {
   try {
-    return localStorage.getItem(CONSENT_KEY) === "granted";
+    // Tracking is on by default (opt-out, user decision 14 Dec 2026): only "Essential only" turns it off.
+    return localStorage.getItem(CONSENT_KEY) !== "denied";
   } catch {
     return false;
   }

@@ -2,14 +2,15 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { captureAttribution, setConsent, track } from "@/lib/tracking";
+import { captureAttribution, track } from "@/lib/tracking";
 
 const GTM = process.env.NEXT_PUBLIC_GTM_ID;
 const GA4 = process.env.NEXT_PUBLIC_GA4_ID;
 const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
 /**
- * GTM + GA4 (Consent Mode v2, default denied) + Meta Pixel (loaded only after consent).
+ * GTM + GA4 + Meta Pixel, on for every visitor (user decision 14 Dec 2026: no cookie banner).
+ * A stored "denied" from the old banner is still respected.
  * Also: UTM capture, global CTA click tracking ([data-cta]) and pricing-view tracking.
  */
 export function Analytics() {
@@ -46,19 +47,15 @@ export function Analytics() {
     };
   }, [internal]);
 
-  const choose = (g: boolean) => {
-    setConsent(g);
-    setC(g ? "granted" : "denied");
-  };
-
-  const pixelAllowed = PIXEL && consent === "granted";
+  // On for everyone; only an old stored "Essential only" choice keeps it off.
+  const pixelAllowed = PIXEL && consent !== "denied";
   if (internal) return null;
 
   return (
     <>
       <Script id="consent-default" strategy="beforeInteractive">{`
         window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};window.gtag=gtag;
-        var g=false;try{g=localStorage.getItem('gce_consent')==='granted'}catch(e){}
+        var g=true;try{g=localStorage.getItem('gce_consent')!=='denied'}catch(e){}
         gtag('consent','default',{analytics_storage:g?'granted':'denied',ad_storage:g?'granted':'denied',ad_user_data:g?'granted':'denied',ad_personalization:g?'granted':'denied',wait_for_update:500});
       `}</Script>
       {GTM && (
@@ -77,17 +74,6 @@ export function Analytics() {
           !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
           fbq('init','${PIXEL}');fbq('track','PageView');
         `}</Script>
-      )}
-      {consent === "unknown" && (
-        <div className="consent" role="dialog" aria-label="Cookie consent">
-          <p>
-            We use cookies to measure campaign performance and improve your experience. See our <a href="/privacy-policy">Privacy Policy</a>.
-          </p>
-          <div className="consent-actions">
-            <button className="btn btn-ghost" onClick={() => choose(false)}>Essential only</button>
-            <button className="btn btn-primary" onClick={() => choose(true)}>Accept</button>
-          </div>
-        </div>
       )}
     </>
   );
