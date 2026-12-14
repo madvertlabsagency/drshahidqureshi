@@ -1,5 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { primeWelcomeVideo } from "@/lib/welcomeVideo";
 import { useState } from "react";
 import { batchOptions, countries, educationLevels, heardFrom, professionalBackgrounds, site, formatPKR, type PathwayId } from "@/content/site";
 import { getAttribution, hasConsent, newEventId, track } from "@/lib/tracking";
@@ -45,6 +46,8 @@ export function LeadForm({
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Inside the tap: unlock the welcome video so it can play with sound after submit (funnel A).
+    if (kind === "apply") primeWelcomeVideo();
     setBusy(true);
     setMsg("");
     const fd = new FormData(e.currentTarget);
