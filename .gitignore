@@ -10,3 +10,5 @@ next-env.d.ts
 *.mp4
 *.mov
 *.webm
+# Welcome video for the funnel A thank-you popup (720p, ~10 MB) must ship with the site
+!public/video/welcome.mp4
