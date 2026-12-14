@@ -174,3 +174,37 @@
 .crm-date { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--mut); }
 .crm-resultbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--mut); }
 .crm-resultbar b { color: var(--em); }
+
+/* app controls */
+.crm-appctl { display: flex; gap: 8px; align-items: center; position: relative; }
+.crm-alerts-on { font-size: 12px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+.crm-alerts-on.off { color: rgba(255,255,255,.7); font-weight: 600; }
+.crm-hint { position: absolute; top: 100%; right: 0; margin: 8px 0 0; background: #fff; color: var(--ink); padding: 10px 12px; border-radius: 10px; font-size: 12px; width: 240px; box-shadow: 0 10px 30px rgba(0,0,0,.25); z-index: 30; cursor: pointer; }
+.crm-btn:disabled { opacity: .6; cursor: default; }
+
+/* mobile: lead table becomes cards */
+@media (max-width: 760px) {
+  .crm-top-in { padding: 10px 14px; gap: 10px; padding-top: max(10px, env(safe-area-inset-top)); }
+  .crm-tabs { order: 3; width: 100%; }
+  .crm-tabs a { flex: 1; text-align: center; }
+  .crm-top-actions { width: 100%; flex-wrap: wrap; }
+  .crm-top-actions .crm-btn { padding: 7px 12px; font-size: 12px; }
+  .crm-wrap { padding: 18px 14px 50px; }
+  .crm h1 { font-size: 22px; }
+  .crm-filters input[name=q] { min-width: 0; width: 100%; }
+  .crm-filters select, .crm-date { flex: 1; }
+  .crm-table-wrap { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+  .crm-table thead { display: none; }
+  .crm-table, .crm-table tbody { display: block; }
+  .crm-table tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+  .crm-table td { display: block; padding: 0; border: 0; }
+  .crm-table td:first-child { grid-column: 1 / -1; }
+  .crm-table td.m-hide { display: none; }
+  .crm-table td.m-stage { justify-self: end; align-self: center; }
+  .crm-table td.m-date { grid-column: 1 / -1; font-size: 11px; color: var(--mut); }
+  .crm-table td.crm-empty { grid-column: 1 / -1; }
+  .crm-resultbar { flex-wrap: wrap; }
+  .crm-pagehead form { width: 100%; }
+  .crm-board { grid-auto-columns: 84vw; scroll-snap-type: x mandatory; }
+  .crm-col { scroll-snap-align: start; max-height: none; }
+}

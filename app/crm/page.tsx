@@ -111,12 +111,12 @@ export default async function CrmHome({ searchParams }: { searchParams: Promise<
               <tr key={r.id}>
                 <td><div className="crm-person"><span className="crm-avatar">{String(r.full_name || r.email || "?").trim().charAt(0).toUpperCase()}</span><div><Link href={`/crm/${r.id}`}>{r.full_name || "(no name)"}</Link><small>{[r.background, r.extra?.city || r.country, r.extra?.heardFrom && `via ${r.extra.heardFrom}`].filter(Boolean).join(" · ")}</small></div></div></td>
                 <td><div className="crm-wa-cell">{r.whatsapp ? <><WaButton compact digits={r.whatsapp_digits} text={`Assalam o Alaikum ${String(r.full_name || "").split(" ")[0]}, this is the GCE team from Dr. Shahid Qureshi's office.`} /><span>{r.whatsapp}</span></> : "-"}</div></td>
-                <td>{r.email || "-"}</td>
-                <td><span className={`crm-pill s${STAGES.indexOf(r.stage)}`}>{r.stage}</span></td>
-                <td>{r.pathway || "-"}</td>
-                <td>{r.funnel || "-"}</td>
-                <td>{r.last_event || "-"}<small>{fmtDate(r.last_event_at)}</small></td>
-                <td>{fmtDate(r.created_at)}</td>
+                <td className="m-hide">{r.email || "-"}</td>
+                <td className="m-stage"><span className={`crm-pill s${STAGES.indexOf(r.stage)}`}>{r.stage}</span></td>
+                <td className="m-hide">{r.pathway || "-"}</td>
+                <td className="m-hide">{r.funnel || "-"}</td>
+                <td className="m-hide">{r.last_event || "-"}<small>{fmtDate(r.last_event_at)}</small></td>
+                <td className="m-date">{fmtDate(r.created_at)}</td>
               </tr>
             ))}
             {!rows.length && <tr><td colSpan={8} className="crm-empty">No leads match.</td></tr>}
