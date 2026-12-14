@@ -1,12 +1,12 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { reqMeta, sendCapi, sendToCrm, str, validateContact } from "@/lib/server";
 import { validateApplicant } from "@/lib/applicant";
-import { phase1Order } from "@/lib/orders";
 
 /**
  * Apply Now popup: the funnel's main lead capture.
  * Creates the CRM lead and sends Meta CompleteRegistration (CAPI) with the same event_id
- * the browser pixel used, so Meta deduplicates the two. Then goes straight to /pay (Phase 1).
+ * the browser pixel used, so Meta deduplicates the two. Funnel A takes no payment: the popup
+ * then shows the welcome video with a WhatsApp button.
  */
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -29,13 +29,12 @@ export async function POST(req: Request) {
   const meta = reqMeta(req);
   const lead = { ...data, background, pathway: pathway || null, extra, marketingConsent: body.marketingConsent === true, attribution, source: "apply_popup" };
 
-  await sendToCrm("application.submitted", { funnel: "A", lead, stage: "New Application" });
-  await sendCapi({ eventName: "CompleteRegistration", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
-
-
-  const order = phase1Order("A", data);
-  if (!order) return NextResponse.json({ ok: true, next: null });
-  await sendToCrm("checkout.started", { funnel: "A", orderId: order.id, pathway: order.pathway, amount: order.total, currency: "PKR", method: "bank", email: data.email, whatsapp: data.whatsapp });
-  await sendCapi({ eventName: "InitiateCheckout", eventId: `ic_${order.id}`, email: data.email, phone: data.whatsapp, value: order.total, currency: "PKR", ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
-  return NextResponse.json({ ok: true, next: order.next });
+  // Respond at once; the CRM write, automations and CAPI run after the response so the
+  // popup never hangs on a slow database or email provider.
+  after(async () => {
+    await sendToCrm("application.submitted", { funnel: "A", lead, stage: "New Application" });
+    await sendCapi({ eventName: "CompleteRegistration", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
+  });
+  // Funnel A has no payment: the popup shows Dr. Shahid's welcome video + WhatsApp button.
+  return NextResponse.json({ ok: true, next: null });
 }

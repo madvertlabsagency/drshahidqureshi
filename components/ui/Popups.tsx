@@ -71,20 +71,14 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
         <motion.div key="enroll" className="pop-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={(e) => e.target === e.currentTarget && setEnroll(null)}>
           <motion.div className="pop pop-enroll" role="dialog" aria-modal="true" aria-label={variant === "B" ? "GCE Batch 10 enrollment" : "GCE Batch 10 application"} initial={{ y: 40, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 30, opacity: 0 }}>
             <button className="pop-x" onClick={() => setEnroll(null)} aria-label="Close">×</button>
-            <div className="pop-side">
-              <Image src="/img/sir/pointing-crop.webp" alt="Dr. Shahid Qureshi" fill sizes="320px" style={{ objectFit: "cover", objectPosition: "50% 15%" }} />
-              <div className="pop-side-cap">
-                <b>GCE Batch 10</b>
-                <span>Starts Saturday, 9 January 2027</span>
-              </div>
-            </div>
             <div className="pop-body">
               {done ? (
-                <div className="pop-done" role="status">
-                  <span className="success-ring sm"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
-                  <h3>Application Received</h3>
-                  <p className="pop-sub">Thank you. Dr. Shahid&apos;s team will contact you on WhatsApp to confirm your seat in GCE Batch 10 and help you choose the right pathway.</p>
-                  <a href={whatsappHref(site.contact.whatsapp, "Assalam o Alaikum, I just applied for GCE Batch 10. How do I pay?")} target="_blank" rel="noopener" className="btn btn-emerald">Ask us on WhatsApp</a>
+                <div className="pop-done pop-welcome" role="status">
+                  <span className="eyebrow">Application received</span>
+                  <h3>JazakAllah! A Personal Welcome From Dr. Shahid</h3>
+                  <video className="welcome-video" src="/video/welcome.mp4" poster="/video/welcome-poster.jpg" controls autoPlay playsInline preload="auto" />
+                  <p className="pop-sub">Our enrollment team will contact you on WhatsApp to confirm your seat in GCE Batch 10. Have a question? Message us now.</p>
+                  <a href={whatsappHref(site.contact.whatsapp, "Assalam o Alaikum, I just applied for GCE Batch 10.")} target="_blank" rel="noopener" className="btn btn-emerald btn-block" onClick={() => track("whatsapp_click", { placement: "apply_done" })}>Chat With Us on WhatsApp</a>
                 </div>
               ) : variant === "B" ? (
                 <>
@@ -97,8 +91,8 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
                 <>
                   <span className="eyebrow">Apply now · Batch 10</span>
                   <h3>Reserve Your Place in GCE Batch 10</h3>
-                  <p className="pop-sub">Takes less than a minute. Next you go straight to the payment page for Phase 1 (Discover).{site.enrollment.admissionsClose ? ` Admissions close ${site.enrollment.admissionsClose}.` : ""}</p>
-                  <LeadForm kind="apply" submitLabel="Continue to Payment" defaultPathway={enroll === "any" ? undefined : enroll} onDone={() => setDone(true)} />
+                  <p className="pop-sub">Takes less than a minute. Our team confirms your seat on WhatsApp.{site.enrollment.admissionsClose ? ` Admissions close ${site.enrollment.admissionsClose}.` : ""}</p>
+                  <LeadForm kind="apply" submitLabel="Submit My Application" defaultPathway={enroll === "any" ? undefined : enroll} onDone={() => setDone(true)} />
                 </>
               )}
             </div>
