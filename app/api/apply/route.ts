@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request" }, { status: 400 });
   }
-  if (str(body.company)) return NextResponse.json({ ok: true, next: null }); // honeypot
+  if (str(body.hp_gce)) return NextResponse.json({ ok: true, next: null }); // honeypot
 
   const { data, errors } = validateContact(body);
   const { background, extra } = validateApplicant(body, errors);
