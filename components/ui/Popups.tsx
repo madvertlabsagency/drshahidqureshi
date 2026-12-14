@@ -81,7 +81,7 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
                 <div className="pop-done pop-welcome" role="status">
                   <span className="eyebrow">Application received</span>
                   <h3>JazakAllah! A Personal Welcome From Dr. Shahid</h3>
-                  <WelcomeVideo src="/video/welcome.mp4" poster="/video/welcome-poster.jpg" />
+                  <WelcomeVideo />
                   <p className="pop-sub">Our enrollment team will contact you on WhatsApp to confirm your seat in GCE Batch 10. Have a question? Message us now.</p>
                   <a href={whatsappHref(site.contact.whatsapp, "Assalam o Alaikum, I just applied for GCE Batch 10.")} target="_blank" rel="noopener" className="btn btn-emerald btn-block" onClick={() => track("whatsapp_click", { placement: "apply_done" })}>Chat With Us on WhatsApp</a>
                 </div>
