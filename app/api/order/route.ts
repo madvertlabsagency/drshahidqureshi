@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { site, type PathwayId } from "@/content/site";
 import { reqMeta, sendCapi, sendToCrm, str, validateContact } from "@/lib/server";
 import { phase1Order } from "@/lib/orders";
@@ -39,12 +39,14 @@ export async function POST(req: Request) {
   const { id, total } = order;
   const lead = { ...data, background, pathway: p.id, marketingConsent, attribution, extra };
 
-  await sendToCrm("enrollment.form_submitted", { funnel: "B", orderId: id, lead, stage: "Payment Pending", source: "pay_now_popup" });
-  await sendToCrm("checkout.started", { funnel: "B", orderId: id, pathway: p.id, amount: total, currency: "PKR", method: "bank", email: data.email, whatsapp: data.whatsapp });
-  // Same lead event as funnel A (browser fires registration_complete with this event_id).
-  await sendCapi({ eventName: "CompleteRegistration", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
-  // InitiateCheckout: browser fires begin_checkout on /pay with the same ic_<orderId> id.
-  await sendCapi({ eventName: "InitiateCheckout", eventId: `ic_${id}`, email: data.email, phone: data.whatsapp, value: total, currency: "PKR", ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
-
+  // Send the buyer to /pay at once; CRM, automations and CAPI run after the response.
+  after(async () => {
+    await sendToCrm("enrollment.form_submitted", { funnel: "B", orderId: id, lead, stage: "Payment Pending", source: "pay_now_popup" });
+    await sendToCrm("checkout.started", { funnel: "B", orderId: id, pathway: p.id, amount: total, currency: "PKR", method: "bank", email: data.email, whatsapp: data.whatsapp });
+    // Same lead event as funnel A (browser fires registration_complete with this event_id).
+    await sendCapi({ eventName: "CompleteRegistration", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
+    // InitiateCheckout: browser fires begin_checkout on /pay with the same ic_<orderId> id.
+    await sendCapi({ eventName: "InitiateCheckout", eventId: `ic_${id}`, email: data.email, phone: data.whatsapp, value: total, currency: "PKR", ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
+  });
   return NextResponse.json({ ok: true, value: total, next: order.next });
 }

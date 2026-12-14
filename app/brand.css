@@ -1092,3 +1092,8 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 .card.grad-emerald{background-color:var(--emerald-deep);border-color:rgba(255,191,0,.25)}
 .card.grad-emerald .sum-line:not(.total){color:var(--ivory)}
 .card.grad-emerald p,.card.grad-emerald .cta-note{color:rgba(246,241,231,.82)}
+
+/* Enroll popup: single column (no photo); A thank-you state with welcome video */
+.pop-enroll{grid-template-columns:1fr;max-width:620px}
+.pop-welcome{text-align:center}
+.welcome-video{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:14px auto;border-radius:16px;background:#000;object-fit:cover}
