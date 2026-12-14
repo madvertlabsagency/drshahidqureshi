@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request" }, { status: 400 });
   }
-  if (str(body.company)) return NextResponse.json({ ok: true, next: "/b" }); // honeypot
+  if (str(body.hp_gce)) return NextResponse.json({ ok: true, next: "/b" }); // honeypot
 
   const { data, errors } = validateContact(body);
   // Funnel B sells Phase 1 (Discover) only.

@@ -3,7 +3,7 @@ import { reqMeta, sendCapi, sendToCrm, str, validateContact } from "@/lib/server
 
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
-  if (str(body.company)) return NextResponse.json({ ok: true, next: "/consultation?sent=1" });
+  if (str(body.hp_gce)) return NextResponse.json({ ok: true, next: "/consultation?sent=1" });
   const { data, errors } = validateContact(body);
   const question = str(body.question, 1000);
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });

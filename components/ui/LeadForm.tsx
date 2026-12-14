@@ -86,7 +86,8 @@ export function LeadForm({
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999 }} />
+      {/* Bot trap. Not named "company"/"website": phone autofill filled that and real leads were dropped. */}
+      <input type="text" name="hp_gce" tabIndex={-1} autoComplete="new-password" aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />
       <div className={f("fullName")}>
         <label htmlFor="fullName">Full name</label>
         <input id="fullName" name="fullName" autoComplete="name" required placeholder="Your full name" />
