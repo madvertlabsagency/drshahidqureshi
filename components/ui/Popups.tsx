@@ -5,6 +5,7 @@ import { whatsappHref } from "./Button";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { LeadForm } from "./LeadForm";
+import { WelcomeVideo } from "./WelcomeVideo";
 import { track } from "@/lib/tracking";
 import { site, type PathwayId } from "@/content/site";
 
@@ -16,6 +17,10 @@ import { site, type PathwayId } from "@/content/site";
 export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
   const [enroll, setEnroll] = useState<null | PathwayId | "guidance" | "any">(null);
   const [done, setDone] = useState(false);
+  // Thank-you state: bring the welcome video into view (the form was scrolled down).
+  useEffect(() => {
+    if (done) document.querySelector(".pop-enroll")?.scrollTo({ top: 0 });
+  }, [done]);
   const [interest, setInterest] = useState(false);
 
   useEffect(() => {
@@ -76,7 +81,7 @@ export function Popups({ variant = "A" }: { variant?: "A" | "B" }) {
                 <div className="pop-done pop-welcome" role="status">
                   <span className="eyebrow">Application received</span>
                   <h3>JazakAllah! A Personal Welcome From Dr. Shahid</h3>
-                  <video className="welcome-video" src="/video/welcome.mp4" poster="/video/welcome-poster.jpg" controls autoPlay playsInline preload="auto" />
+                  <WelcomeVideo src="/video/welcome.mp4" poster="/video/welcome-poster.jpg" />
                   <p className="pop-sub">Our enrollment team will contact you on WhatsApp to confirm your seat in GCE Batch 10. Have a question? Message us now.</p>
                   <a href={whatsappHref(site.contact.whatsapp, "Assalam o Alaikum, I just applied for GCE Batch 10.")} target="_blank" rel="noopener" className="btn btn-emerald btn-block" onClick={() => track("whatsapp_click", { placement: "apply_done" })}>Chat With Us on WhatsApp</a>
                 </div>
