@@ -2,6 +2,7 @@ import "server-only";
 import { db } from "./db";
 import type { IngestResult } from "./ingest";
 import { sendEmail, sendWhatsAppTemplate, teamAlert } from "./channels";
+import { pushTeam } from "./push";
 
 /* ------------------------------------------------------------------
  * Automation rules. Runs right after an event is stored.
@@ -52,8 +53,11 @@ export async function runAutomations(event: string, payload: Obj, res: IngestRes
   if (!c) return;
   const first = String(c.full_name || "").split(" ")[0] || "there";
 
-  // New person in the CRM → tell the team.
+  // New person in the CRM → tell the team (phone push + optional email).
   if (res.isNew) {
+    const ex = (c.extra || {}) as Record<string, string>;
+    const where = [c.background, ex.city || c.country, c.funnel ? `Funnel ${c.funnel}` : ""].filter(Boolean).join(" · ");
+    await logAutomation(id, "team_push", await pushTeam(`🔔 New lead: ${c.full_name || c.email}`, where || String(c.stage), `/crm/${id}`, `lead-${id}`));
     const r = await teamAlert(`New lead: ${c.full_name || c.email} (${event})`, c);
     await logAutomation(id, "team_alert", r);
   }
@@ -71,6 +75,7 @@ export async function runAutomations(event: string, payload: Obj, res: IngestRes
   if (event === "payment.pending") {
     await cancel(id, "checkout_"); // they've paid / sent a receipt: no "complete your payment" nudges
     const receipt = payload.receiptStored ? ", receipt uploaded" : "";
+    await logAutomation(id, "team_push_payment", await pushTeam(`💰 Payment to verify: ${c.full_name || c.email}`, `${payload.amount ?? "?"} PKR · ${payload.method || "bank"}${receipt}`, `/crm/${id}`, `pay-${id}`));
     const r = await teamAlert(`Payment to verify: ${c.full_name || c.email} (${payload.method || "manual"}, ${payload.amount ?? "?"} PKR${receipt})`, c);
     await logAutomation(id, "team_alert_payment", r);
   }

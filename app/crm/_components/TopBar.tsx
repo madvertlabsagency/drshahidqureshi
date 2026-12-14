@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { logout } from "@/lib/crm/auth";
+import { AppControls } from "./AppControls";
 
 async function doLogout() {
   "use server";
@@ -25,6 +26,7 @@ export function TopBar({ active, exportHref }: { active: "leads" | "pipeline" | 
           <Link href="/crm/pipeline" className={active === "pipeline" ? "on" : ""}>Pipeline</Link>
         </nav>
         <div className="crm-top-actions">
+          <AppControls />
           {exportHref && <a className="crm-btn glass" href={exportHref}>Export CSV</a>}
           <form action={doLogout}><button className="crm-btn glass">Sign out</button></form>
         </div>
