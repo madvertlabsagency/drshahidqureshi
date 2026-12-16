@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   const meta = reqMeta(req);
   const pay = { funnel, orderId: order.id, pathway: p.id, amount: total, currency: "PKR", method, email: order.email, whatsapp: order.whatsapp };
   await sendToCrm("checkout.started", pay);
-  await sendCapi({ eventName: "InitiateCheckout", eventId: str(body.eventId, 60) || order.id, email: order.email, phone: order.whatsapp, value: total, currency: "PKR", ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
+  await sendCapi({ eventName: "InitiateCheckout", eventId: str(body.eventId, 60) || order.id, email: order.email, phone: order.whatsapp, value: total, currency: "PKR", ip: meta.ip, ua: meta.ua, fbp: meta.fbp, fbc: meta.fbc, sourceUrl: meta.url, consent: body.analyticsConsent === true });
 
   const raw = str(body.order, 2000);
   const token = encodeURIComponent(raw);

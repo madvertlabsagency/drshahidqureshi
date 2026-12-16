@@ -95,6 +95,9 @@ export async function sendCapi(opts: {
   sourceUrl?: string;
   ip?: string | null;
   ua?: string | null;
+  /** Meta browser id (_fbp cookie) and click id (_fbc cookie / fbclid): these tie a server event to the ad click. */
+  fbp?: string | null;
+  fbc?: string | null;
   consent: boolean;
 }) {
   const pixel = process.env.NEXT_PUBLIC_META_PIXEL_ID;
@@ -105,6 +108,9 @@ export async function sendCapi(opts: {
   if (opts.phone) user_data.ph = [sha256(opts.phone.replace(/\D/g, ""))];
   if (opts.ip) user_data.client_ip_address = opts.ip;
   if (opts.ua) user_data.client_user_agent = opts.ua;
+  if (opts.fbp) user_data.fbp = opts.fbp;
+  if (opts.fbc) user_data.fbc = opts.fbc;
+  if (opts.email) user_data.external_id = [sha256(opts.email)];
   const body: Record<string, unknown> = {
     data: [
       {
@@ -130,11 +136,30 @@ export async function sendCapi(opts: {
   }
 }
 
+function readCookie(header: string | null, name: string) {
+  const m = header?.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
 export function reqMeta(req: Request) {
+  const cookie = req.headers.get("cookie");
+  const url = req.headers.get("referer") || undefined;
+  // _fbc is set by the Pixel when someone lands from an ad (?fbclid=...). If the Pixel was blocked
+  // (in-app browser, ad blocker), build it from the fbclid in the page URL so Meta can still
+  // attribute the server event to the ad click.
+  let fbc = readCookie(cookie, "_fbc");
+  if (!fbc && url) {
+    try {
+      const fbclid = new URL(url).searchParams.get("fbclid");
+      if (fbclid) fbc = `fb.1.${Date.now()}.${fbclid}`;
+    } catch {}
+  }
   return {
     ip: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
     ua: req.headers.get("user-agent"),
-    url: req.headers.get("referer") || undefined,
+    url,
+    fbp: readCookie(cookie, "_fbp"),
+    fbc,
   };
 }
 

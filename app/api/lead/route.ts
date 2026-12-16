@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   const lead = { ...data, pathway, background, timing, marketingConsent, attribution };
 
   await sendToCrm("enrollment.form_submitted", { lead, stage: pathway === "guidance" ? "Consultation Requested" : "Payment Pending" });
-  await sendCapi({ eventName: "Lead", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
+  await sendCapi({ eventName: "Lead", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, fbp: meta.fbp, fbc: meta.fbc, sourceUrl: meta.url, consent: body.analyticsConsent === true });
 
   if (pathway === "guidance") {
     await sendToCrm("consultation.requested", { lead });

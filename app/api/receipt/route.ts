@@ -63,7 +63,7 @@ export async function POST(req: Request) {
       txnRef: txnRef || undefined,
       stage: "Receipt Uploaded",
     });
-    await sendCapi({ eventName: "Purchase", eventId, email: order.email, phone: order.whatsapp, value: order.total, currency: "PKR", ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: fd.get("analyticsConsent") === "true" });
+    await sendCapi({ eventName: "Purchase", eventId, email: order.email, phone: order.whatsapp, value: order.total, currency: "PKR", ip: meta.ip, ua: meta.ua, fbp: meta.fbp, fbc: meta.fbc, sourceUrl: meta.url, consent: fd.get("analyticsConsent") === "true" });
   });
 
   return NextResponse.json({ ok: true, stored: !!receiptPath });
