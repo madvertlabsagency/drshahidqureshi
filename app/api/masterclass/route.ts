@@ -8,6 +8,6 @@ export async function POST(req: Request) {
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
   const meta = reqMeta(req);
   await sendToCrm("masterclass.registered", { lead: { ...data, marketingConsent: body.marketingConsent === true, attribution: body.attribution }, stage: "Masterclass Registered" });
-  await sendCapi({ eventName: "CompleteRegistration", eventId: str(body.eventId, 60) || `mc_${Date.now()}`, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
+  await sendCapi({ eventName: "CompleteRegistration", eventId: str(body.eventId, 60) || `mc_${Date.now()}`, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, fbp: meta.fbp, fbc: meta.fbc, sourceUrl: meta.url, consent: body.analyticsConsent === true });
   return NextResponse.json({ ok: true, next: "/masterclass/confirmed" });
 }

@@ -27,13 +27,15 @@ export async function POST(req: Request) {
   const attribution = typeof body.attribution === "object" && body.attribution ? (body.attribution as Record<string, string>) : {};
   const eventId = str(body.eventId, 60) || `apply_${Date.now()}`;
   const meta = reqMeta(req);
+  // Ad click id saved on landing (the form page URL may no longer carry ?fbclid).
+  if (!meta.fbc && attribution.fbclid) meta.fbc = `fb.1.${Number(attribution.ts) || Date.now()}.${attribution.fbclid}`;
   const lead = { ...data, background, pathway: pathway || null, extra, marketingConsent: body.marketingConsent === true, attribution, source: "apply_popup" };
 
   // Respond at once; the CRM write, automations and CAPI run after the response so the
   // popup never hangs on a slow database or email provider.
   after(async () => {
     await sendToCrm("application.submitted", { funnel: "A", lead, stage: "New Application" });
-    await sendCapi({ eventName: "CompleteRegistration", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, sourceUrl: meta.url, consent: body.analyticsConsent === true });
+    await sendCapi({ eventName: "CompleteRegistration", eventId, email: data.email, phone: data.whatsapp, ip: meta.ip, ua: meta.ua, fbp: meta.fbp, fbc: meta.fbc, sourceUrl: meta.url, consent: body.analyticsConsent === true });
   });
   // Funnel A has no payment: the popup shows Dr. Shahid's welcome video + WhatsApp button.
   return NextResponse.json({ ok: true, next: null });

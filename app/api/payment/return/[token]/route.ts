@@ -52,7 +52,7 @@ async function handle(req: Request, token: string) {
     whatsapp: base.whatsapp,
     stage: "Paid / Enrolled",
   });
-  await sendCapi({ eventName: "Purchase", eventId: `purchase_${base.id}`, email: base.email, phone: base.whatsapp, value: total, currency: "PKR", ip: meta.ip, ua: meta.ua, consent: true });
+  await sendCapi({ eventName: "Purchase", eventId: `purchase_${base.id}`, email: base.email, phone: base.whatsapp, value: total, currency: "PKR", ip: meta.ip, ua: meta.ua, fbp: meta.fbp, fbc: meta.fbc, consent: true });
 
   const receipt = signOrder({ ...base, total, paid: true, tracker });
   return NextResponse.redirect(`${origin}/welcome?order=${encodeURIComponent(receipt)}`, 303);
